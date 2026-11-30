@@ -1,12 +1,1164 @@
 {
   "feed": "nvd",
-  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-27T23%3A00%3A00.000&pubEndDate=2026-11-30T04%3A34%3A39.000&resultsPerPage=200&startIndex=221",
-  "fetched_at": "2026-11-30T04:34:39+00:00",
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-27T23%3A00%3A00.000&pubEndDate=2026-11-30T11%3A44%3A55.000&resultsPerPage=200&startIndex=349",
+  "fetched_at": "2026-11-30T11:44:55+00:00",
   "window_days": 3,
   "window_start": "2026-11-28",
   "window_end": "2026-11-30",
   "count": 200,
   "items": [
+    {
+      "cve": "CVE-2026-81068",
+      "title": "CVE-2026-81068",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
+      "published": "2026-11-30T11:17:46.143",
+      "last_modified": "2026-11-30T11:17:46.143",
+      "cvss": 9.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81068"
+    },
+    {
+      "cve": "CVE-2026-81067",
+      "title": "CVE-2026-81067",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
+      "published": "2026-11-30T11:17:46.017",
+      "last_modified": "2026-11-30T11:17:46.017",
+      "cvss": 2.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81067"
+    },
+    {
+      "cve": "CVE-2026-81066",
+      "title": "CVE-2026-81066",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Script injection.",
+      "published": "2026-11-30T11:17:45.887",
+      "last_modified": "2026-11-30T11:17:45.887",
+      "cvss": 7.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81066"
+    },
+    {
+      "cve": "CVE-2026-81065",
+      "title": "CVE-2026-81065",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Externally-Controlled Format String vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+      "published": "2026-11-30T11:17:45.760",
+      "last_modified": "2026-11-30T11:17:45.760",
+      "cvss": 2.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81065"
+    },
+    {
+      "cve": "CVE-2026-81064",
+      "title": "CVE-2026-81064",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
+      "published": "2026-11-30T11:17:45.537",
+      "last_modified": "2026-11-30T11:17:45.537",
+      "cvss": 3.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81064"
+    },
+    {
+      "cve": "CVE-2026-81063",
+      "title": "CVE-2026-81063",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Script injection.",
+      "published": "2026-11-30T11:17:45.320",
+      "last_modified": "2026-11-30T11:17:45.320",
+      "cvss": 2.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81063"
+    },
+    {
+      "cve": "CVE-2026-81062",
+      "title": "CVE-2026-81062",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Script injection.",
+      "published": "2026-11-30T11:17:45.180",
+      "last_modified": "2026-11-30T11:17:45.180",
+      "cvss": 8.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81062"
+    },
+    {
+      "cve": "CVE-2026-138417",
+      "title": "CVE-2026-138417",
+      "description": "A vulnerability was determined in Tenda AX9 22.03.01.46. This issue affects the function system of the file /goform/setMacFilterCfg of the component Web Management Backend. Executing a manipulation of the argument macFilterType can lead to os command injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+      "published": "2026-11-30T11:17:44.947",
+      "last_modified": "2026-11-30T11:17:45.107",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138417"
+    },
+    {
+      "cve": "CVE-2026-138416",
+      "title": "CVE-2026-138416",
+      "description": "A vulnerability was found in D-Link R15 1.22.01. This vulnerability affects the function save_CSID_SetDeviceSettings of the file /bin/httpd of the component DHMAPI. Performing a manipulation of the argument TZLocation results in command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used.",
+      "published": "2026-11-30T11:17:44.730",
+      "last_modified": "2026-11-30T11:17:44.897",
+      "cvss": 9.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138416"
+    },
+    {
+      "cve": "CVE-2026-138415",
+      "title": "CVE-2026-138415",
+      "description": "A vulnerability has been found in youseries UReport up to 2.2.9. This affects the function toHtml of the file ureport2-core/src/main/java/com/bstek/ureport/definition/searchform/InputComponent.java of the component Search-Form Input Component. Such manipulation of the argument label leads to cross site scripting. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T11:17:44.520",
+      "last_modified": "2026-11-30T11:17:44.680",
+      "cvss": 3.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138415"
+    },
+    {
+      "cve": "CVE-2026-138414",
+      "title": "CVE-2026-138414",
+      "description": "A flaw has been found in anshikasharma09 Blood-Bank-Management-System up to 39e2aab0cd81a811e520cb63caab68d9dc28583f. Affected by this issue is some unknown functionality of the file bloodbank.sql. This manipulation causes file and directory information exposure. The attack is possible to be carried out remotely. The exploit has been published and may be used. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T11:17:44.160",
+      "last_modified": "2026-11-30T11:17:44.430",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138414"
+    },
+    {
+      "cve": "CVE-2026-133734",
+      "title": "CVE-2026-133734",
+      "description": "Joomla Extension - phoca.cz - Missing authorization for file actions in Phoca Commander 1.0.0-6.1.4 - Missing authorization checks for file actions allow users with access to the component to create, upload, rename, move and delete files without the corresponding create, edit or delete permission.",
+      "published": "2026-11-30T11:17:44.030",
+      "last_modified": "2026-11-30T11:17:44.030",
+      "cvss": 6.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133734"
+    },
+    {
+      "cve": "CVE-2026-133729",
+      "title": "CVE-2026-133729",
+      "description": "Joomla Extension - phoca.cz - Path Traversal vulnerability in Phoca Commander 1.0.0-6.1.4 - Improper limitation of file and folder names for copy, move, delete and rename actions lead to path traversal vulnerabilities. This issue exists because of an incomplete fix for CVE-2026-66493.",
+      "published": "2026-11-30T11:17:43.890",
+      "last_modified": "2026-11-30T11:17:43.890",
+      "cvss": 6.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133729"
+    },
+    {
+      "cve": "CVE-2026-133649",
+      "title": "CVE-2026-133649",
+      "description": "Incorrect authorization vulnerability in Apache Struts. Struts can restrict an action to a set of HTTP methods through annotations declared either on the action class or on the action method. In Struts 6.9.0 a restriction declared only on the action class is not enforced when the action configuration names the method to be invoked, so a request that uses a method the application intended to reject is accepted and the action runs. Applications that do not use these annotations are not affected. Neither are applications that declare the restriction on the invoked method, nor actions left to the default method. Struts 6.8.0 and earlier are not affected, and no release on the 7.x maintenance line is affected.\n\nThis issue affects Apache Struts: 6.9.0.\n\nUsers are recommended to upgrade to version 6.10.0, which fixes the issue.",
+      "published": "2026-11-30T11:17:43.713",
+      "last_modified": "2026-11-30T11:17:43.713",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133649"
+    },
+    {
+      "cve": "CVE-2026-133636",
+      "title": "CVE-2026-133636",
+      "description": "Origin validation error vulnerability in Apache Struts. The Fetch Metadata Interceptor, which is part of the default interceptor stack, did not enforce its documented resource isolation policy: some cross-site requests that the policy rejects were accepted and reached the action. An application relying on the interceptor as a defence against cross-site request forgery and cross-origin information leaks did not receive that protection. Applications that protect their state-changing actions independently of Fetch Metadata, and that do not serve sensitive data in responses that another site could load, are not affected in practice. Releases before 6.0.0 do not include the interceptor and are not affected.\n\nThis issue affects Apache Struts: from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.\n\nUsers are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+      "published": "2026-11-30T11:17:43.590",
+      "last_modified": "2026-11-30T11:17:43.590",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133636"
+    },
+    {
+      "cve": "CVE-2026-126634",
+      "title": "CVE-2026-126634",
+      "description": "Incomplete List of Disallowed Inputs vulnerability in Apache Unomi.\n\n\n\nThis issue affects Apache Unomi: from 1.5.2 before 3.1.0, from 4.0.0-rc1 before 4.0.0.\n\n\n\nUsers are recommended to upgrade to version 3.1.0 or 4.0.0, which fix this issue.",
+      "published": "2026-11-30T11:17:42.040",
+      "last_modified": "2026-11-30T11:17:42.040",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126634"
+    },
+    {
+      "cve": "CVE-2026-126628",
+      "title": "CVE-2026-126628",
+      "description": "Missing Authentication for Critical Function vulnerability in Apache Unomi.\n\n\n\nThis issue affects Apache Unomi: from 2.0.0 before 3.1.0, from 4.0.0-rc1 before 4.0.0. Only deployments with GraphQL enabled are affected; GraphQL is disabled by default.\n\n\n\nUsers are recommended to upgrade to version 3.1.0 or 4.0.0, which fix this issue.",
+      "published": "2026-11-30T11:17:41.880",
+      "last_modified": "2026-11-30T11:17:41.880",
+      "cvss": 9.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126628"
+    },
+    {
+      "cve": "CVE-2026-115406",
+      "title": "CVE-2026-115406",
+      "description": "An out-of-bounds read in the BACnet NPDU parser of the bacrouter service allows an unauthenticated remote attacker to crash the service via a single crafted, truncated NPDU sent to UDP port 47808, resulting in a denial of service of BACnet routing.",
+      "published": "2026-11-30T11:17:41.737",
+      "last_modified": "2026-11-30T11:17:41.737",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115406"
+    },
+    {
+      "cve": "CVE-2026-115405",
+      "title": "CVE-2026-115405",
+      "description": "An out-of-bounds read in the BACnet NPDU parser of the bacrouter service allows an unauthenticated remote attacker to crash the service via a crafted BACnet Network Layer message of type 0x14 with an empty or truncated payload, resulting in a denial of service of BACnet routing.",
+      "published": "2026-11-30T11:17:41.587",
+      "last_modified": "2026-11-30T11:17:41.587",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115405"
+    },
+    {
+      "cve": "CVE-2026-115404",
+      "title": "CVE-2026-115404",
+      "description": "An OS command injection in the ubr_restore endpoint allows a remote attacker with administrative privileges to inject arbitrary OS commands via a crafted filename, which are executed with root privileges, resulting in full compromise of the device.",
+      "published": "2026-11-30T11:17:39.900",
+      "last_modified": "2026-11-30T11:17:39.900",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115404"
+    },
+    {
+      "cve": "CVE-2026-81061",
+      "title": "CVE-2026-81061",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+      "published": "2026-11-30T10:16:48.507",
+      "last_modified": "2026-11-30T10:16:48.507",
+      "cvss": 4.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81061"
+    },
+    {
+      "cve": "CVE-2026-81060",
+      "title": "CVE-2026-81060",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Filesystem access for attacker.",
+      "published": "2026-11-30T10:16:48.360",
+      "last_modified": "2026-11-30T10:16:48.360",
+      "cvss": 7.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81060"
+    },
+    {
+      "cve": "CVE-2026-81059",
+      "title": "CVE-2026-81059",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure and Unauthorized access.",
+      "published": "2026-11-30T10:16:48.220",
+      "last_modified": "2026-11-30T10:16:48.220",
+      "cvss": 3.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81059"
+    },
+    {
+      "cve": "CVE-2026-81058",
+      "title": "CVE-2026-81058",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Restriction of XML External Entity Reference vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution.",
+      "published": "2026-11-30T10:16:48.080",
+      "last_modified": "2026-11-30T10:16:48.080",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81058"
+    },
+    {
+      "cve": "CVE-2026-81057",
+      "title": "CVE-2026-81057",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Privilege Management vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Elevation of privileges.",
+      "published": "2026-11-30T10:16:47.943",
+      "last_modified": "2026-11-30T10:16:47.943",
+      "cvss": 7.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81057"
+    },
+    {
+      "cve": "CVE-2026-81056",
+      "title": "CVE-2026-81056",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
+      "published": "2026-11-30T10:16:47.790",
+      "last_modified": "2026-11-30T10:16:47.790",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81056"
+    },
+    {
+      "cve": "CVE-2026-138413",
+      "title": "CVE-2026-138413",
+      "description": "A vulnerability was detected in DarkMatter-999 college-management-system up to ad939821801b51a27cbcf7cf105c1346b62bbd2e. Affected by this vulnerability is an unknown functionality of the file admin/api/course-edit.php of the component Admin Course Management. The manipulation of the argument course_code results in cross site scripting. The attack can be executed remotely. The exploit is now public and may be used. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T10:16:47.263",
+      "last_modified": "2026-11-30T10:16:47.447",
+      "cvss": 2.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138413"
+    },
+    {
+      "cve": "CVE-2026-138412",
+      "title": "CVE-2026-138412",
+      "description": "A security vulnerability has been detected in 0957822 reserve-system ad5e485ad450fdf51485ff4753fbd63e40699152. Affected is an unknown function of the file includes/reserve.inc.php. The manipulation of the argument first leads to sql injection. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T10:16:47.043",
+      "last_modified": "2026-11-30T10:16:47.217",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138412"
+    },
+    {
+      "cve": "CVE-2026-138410",
+      "title": "CVE-2026-138410",
+      "description": "A weakness has been identified in BookStackApp BookStack up to 26.09.1. This impacts the function restrictEntityRelationQuery of the file app/Permissions/PermissionApplicator.php of the component Comments API. Executing a manipulation can lead to incorrect authorization. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 26.09.2 will fix this issue. This patch is called 7ae9a4e08f4d9c7dba0e0fa4cce84b0e901f2e60. It is recommended to upgrade the affected component.",
+      "published": "2026-11-30T10:16:46.830",
+      "last_modified": "2026-11-30T10:16:46.997",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138410"
+    },
+    {
+      "cve": "CVE-2026-136042",
+      "title": "CVE-2026-136042",
+      "description": "Missing Authorization vulnerability in Haptiq picu picu allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects picu: from n/a through 3.10.2.",
+      "published": "2026-11-30T10:16:46.660",
+      "last_modified": "2026-11-30T10:16:46.787",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136042"
+    },
+    {
+      "cve": "CVE-2026-136005",
+      "title": "CVE-2026-136005",
+      "description": "Missing Authorization vulnerability in theMarketer theMarketer themarketer allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects theMarketer: from n/a through 1.5.9.",
+      "published": "2026-11-30T10:16:46.500",
+      "last_modified": "2026-11-30T10:16:46.617",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136005"
+    },
+    {
+      "cve": "CVE-2026-127054",
+      "title": "CVE-2026-127054",
+      "description": "XML external entity injection (XXE) in the parser for requests to a REST interface. During testing with an authenticated session, the server resolved an external entity and made an HTTP request to an external resource. Tests involving references to local files generated different errors depending on the resource requested. An authenticated attacker could exploit this behaviour to trigger server-side requests (SSRF) and obtain information about local files.",
+      "published": "2026-11-30T10:16:46.330",
+      "last_modified": "2026-11-30T10:16:46.330",
+      "cvss": 7.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127054"
+    },
+    {
+      "cve": "CVE-2025-27758",
+      "title": "CVE-2025-27758",
+      "description": "An improper access control vulnerability was discovered in Nokia BMC versions earlier than R14.0. Successful exploitation could potentially lead to data exfiltration.",
+      "published": "2026-11-30T10:16:44.417",
+      "last_modified": "2026-11-30T10:16:44.417",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-27758"
+    },
+    {
+      "cve": "CVE-2026-93583",
+      "title": "CVE-2026-93583",
+      "description": "A stored Cross-Site Scripting (XSS) vulnerability has been identified in EV Observe before 2026.2. An authenticated user with low privileges can inject malicious JavaScript code into a user profile field. The injected code is stored persistently in the application's database and executed when an administrator accesses the affected application configuration page. \n\nSuccessful exploitation allows an attacker to execute arbitrary JavaScript in the security context of the administrator's browser session. This may enable the attacker to access sensitive information, manipulate application data, and perform unauthorized administrative actions using the privileges of the affected administrator. As a result, the vulnerability may lead to privilege escalation, compromise of application integrity, and unauthorized changes to security-relevant configurations.\n\nExploitation requires an authenticated",
+      "published": "2026-11-30T09:17:24.050",
+      "last_modified": "2026-11-30T09:17:24.050",
+      "cvss": 7.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93583"
+    },
+    {
+      "cve": "CVE-2026-79626",
+      "title": "CVE-2026-79626",
+      "description": "The affected products contain a use-after-free vulnerability in the WebSocket handling of the web server component. An unauthenticated remote attacker can send a specially crafted WebSocket frame that triggers access to an already released connection object, causing a denial-of-service condition and potentially crashing the affected device.",
+      "published": "2026-11-30T09:17:23.843",
+      "last_modified": "2026-11-30T09:17:23.843",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-79626"
+    },
+    {
+      "cve": "CVE-2026-138678",
+      "title": "CVE-2026-138678",
+      "description": "The AIL Framework (ail-project/ail-framework) allowed authenticated users to configure arbitrary outbound HTTP/HTTPS destinations for MISP event export and WebHook notifications. The prior validation only verified that the URL used an http or https scheme and contained a netloc, without checking whether the resolved IP address was public. This permitted a user to direct the server to make requests to internal or private network addresses (loopback, RFC 1918, link-local, cloud metadata endpoints, etc.), effectively enabling a Server-Side Request Forgery (SSRF) attack against the deployment's internal network.\n\nAdditionally, the application followed HTTP redirects and permitted proxy connections, providing two further paths to reach internal services even when the initially configured URL appeared public. DNS resolution was performed only at configuration time and not re-verified at connec",
+      "published": "2026-11-30T09:17:23.537",
+      "last_modified": "2026-11-30T10:16:47.500",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138678"
+    },
+    {
+      "cve": "CVE-2026-138407",
+      "title": "CVE-2026-138407",
+      "description": "A vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. This issue affects some unknown processing of the component Router Management Console. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-11-30T09:17:23.320",
+      "last_modified": "2026-11-30T09:17:23.480",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138407"
+    },
+    {
+      "cve": "CVE-2026-138402",
+      "title": "CVE-2026-138402",
+      "description": "A vulnerability was determined in anshikasharma09 Blood-Bank-Management-System up to 39e2aab0cd81a811e520cb63caab68d9dc28583f. Affected by this issue is some unknown functionality of the file deleteit.php. Executing a manipulation of the argument Search can lead to sql injection. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases.",
+      "published": "2026-11-30T09:17:23.120",
+      "last_modified": "2026-11-30T09:17:23.270",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138402"
+    },
+    {
+      "cve": "CVE-2026-138401",
+      "title": "CVE-2026-138401",
+      "description": "A vulnerability was found in KarthikNarla Restaurant-Management-System 1.0. Affected by this vulnerability is an unknown functionality of the file delete.php. Performing a manipulation of the argument ID results in sql injection. The attack may be initiated remotely. The GitHub repository of this project is not available anymore.",
+      "published": "2026-11-30T09:17:22.910",
+      "last_modified": "2026-11-30T09:17:23.077",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138401"
+    },
+    {
+      "cve": "CVE-2026-138400",
+      "title": "CVE-2026-138400",
+      "description": "A vulnerability has been found in itsourcecode Stock Management System 1.0. Affected is an unknown function of the file /php_action/createCategories.php. Such manipulation of the argument categoriesName leads to sql injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used.",
+      "published": "2026-11-30T09:17:22.707",
+      "last_modified": "2026-11-30T09:17:22.860",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138400"
+    },
+    {
+      "cve": "CVE-2026-138399",
+      "title": "CVE-2026-138399",
+      "description": "A flaw has been found in itsourcecode Stock Management System 1.0. This impacts an unknown function of the file php_action/createOrder.php of the component Order Creation Handler. This manipulation of the argument totalAmountValue causes sql injection. The attack can be initiated remotely. The exploit has been published and may be used.",
+      "published": "2026-11-30T09:17:22.507",
+      "last_modified": "2026-11-30T09:17:22.660",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138399"
+    },
+    {
+      "cve": "CVE-2026-138035",
+      "title": "CVE-2026-138035",
+      "description": "Missing Authorization vulnerability in ExpressTech Quiz And Survey Master quiz-master-next allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Quiz And Survey Master: from n/a through 11.3.2.",
+      "published": "2026-11-30T09:17:21.950",
+      "last_modified": "2026-11-30T09:17:22.063",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138035"
+    },
+    {
+      "cve": "CVE-2026-137988",
+      "title": "CVE-2026-137988",
+      "description": "Missing Authorization vulnerability in SpeedyCache SpeedyCache speedycache allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects SpeedyCache: from n/a through 1.4.3.",
+      "published": "2026-11-30T09:17:21.800",
+      "last_modified": "2026-11-30T09:17:21.920",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137988"
+    },
+    {
+      "cve": "CVE-2026-136010",
+      "title": "CVE-2026-136010",
+      "description": "Insertion of Sensitive Information into Externally-Accessible File or Directory vulnerability in Bold Grid weForms weforms allows Retrieve Embedded Sensitive Data.This issue affects weForms: from n/a through 1.6.29.",
+      "published": "2026-11-30T09:17:21.647",
+      "last_modified": "2026-11-30T09:17:21.763",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136010"
+    },
+    {
+      "cve": "CVE-2026-136009",
+      "title": "CVE-2026-136009",
+      "description": "Missing Authorization vulnerability in Bold Grid weForms weforms allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects weForms: from n/a through 1.6.29.",
+      "published": "2026-11-30T09:17:21.490",
+      "last_modified": "2026-11-30T09:17:21.613",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136009"
+    },
+    {
+      "cve": "CVE-2026-135011",
+      "title": "CVE-2026-135011",
+      "description": "Missing Authorization vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LA-Studio Element Kit for Elementor: from n/a through 1.6.3.",
+      "published": "2026-11-30T09:17:21.327",
+      "last_modified": "2026-11-30T09:17:21.453",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135011"
+    },
+    {
+      "cve": "CVE-2026-129005",
+      "title": "CVE-2026-129005",
+      "description": "Insertion of Sensitive Information Into Debugging Code vulnerability in iHomefinder, Inc. Optima Express optima-express allows Retrieve Embedded Sensitive Data.This issue affects Optima Express: from n/a through 9.0.2.",
+      "published": "2026-11-30T09:17:21.027",
+      "last_modified": "2026-11-30T09:17:21.147",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129005"
+    },
+    {
+      "cve": "CVE-2026-129004",
+      "title": "CVE-2026-129004",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in iHomefinder, Inc. Optima Express optima-express allows Cross Site Request Forgery.This issue affects Optima Express: from n/a through 9.0.2.",
+      "published": "2026-11-30T09:17:20.863",
+      "last_modified": "2026-11-30T09:17:20.990",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129004"
+    },
+    {
+      "cve": "CVE-2026-127170",
+      "title": "CVE-2026-127170",
+      "description": "The affected products contain a memory leak in the packet processing of the network stack. An unauthenticated remote attacker can send specially crafted UDP packets to exhaust available packet buffers. Successful exploitation results in a denial-of-service condition in which the affected device no longer processes any network traffic.",
+      "published": "2026-11-30T09:17:20.717",
+      "last_modified": "2026-11-30T09:17:20.717",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127170"
+    },
+    {
+      "cve": "CVE-2026-127169",
+      "title": "CVE-2026-127169",
+      "description": "The affected products do not properly handle certain return values generated during TCP connection processing. An unauthenticated remote attacker can send specially crafted TCP connection requests that cause the affected service to stop listening for new connections, resulting in a denial-of-service condition.",
+      "published": "2026-11-30T09:17:20.553",
+      "last_modified": "2026-11-30T09:17:20.553",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127169"
+    },
+    {
+      "cve": "CVE-2026-127168",
+      "title": "CVE-2026-127168",
+      "description": "The SysModule component of the CODESYS Control runtime system for Linux writes limited internal system information to a log file, allowing an authenticated, low-privileged remote attacker to read this information.",
+      "published": "2026-11-30T09:17:20.370",
+      "last_modified": "2026-11-30T09:17:20.370",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127168"
+    },
+    {
+      "cve": "CVE-2026-127167",
+      "title": "CVE-2026-127167",
+      "description": "The CmpLinuxRTDiag component of the CODESYS Control runtime system for Linux performs improper length checking when handling PLC shell requests. By sending a specially crafted request, an authenticated, high-privileged remote attacker can exploit this flaw, which may result in arbitrary code execution on the affected Linux device.",
+      "published": "2026-11-30T09:17:20.183",
+      "last_modified": "2026-11-30T09:17:20.183",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127167"
+    },
+    {
+      "cve": "CVE-2026-127150",
+      "title": "CVE-2026-127150",
+      "description": "The CmpOpenSSL component of the CODESYS Control runtime system does not sufficiently check file names for path traversal when processing component-specific online service requests. An authenticated, high-privileged remote attacker can exploit this vulnerability to trigger read access checks on arbitrary files outside the intended directory. Successful exploitation may disclose whether selected files exist on the system and result in a denial-of-service condition.",
+      "published": "2026-11-30T09:17:19.920",
+      "last_modified": "2026-11-30T09:17:19.920",
+      "cvss": 7.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127150"
+    },
+    {
+      "cve": "CVE-2026-127149",
+      "title": "CVE-2026-127149",
+      "description": "The CmpRedundancy component of the CODESYS Control runtime system does not sufficiently verify authorization for redundancy-related operations. An authenticated, low-privileged remote attacker can exploit this flaw to modify the redundancy-specific configuration or cause the affected CODESYS Control runtime system based PLCs to stop controlling the process.",
+      "published": "2026-11-30T09:17:19.673",
+      "last_modified": "2026-11-30T09:17:19.673",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127149"
+    },
+    {
+      "cve": "CVE-2026-127148",
+      "title": "CVE-2026-127148",
+      "description": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.",
+      "published": "2026-11-30T09:17:19.433",
+      "last_modified": "2026-11-30T09:17:19.433",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148"
+    },
+    {
+      "cve": "CVE-2026-127147",
+      "title": "CVE-2026-127147",
+      "description": "The CmpSettings component of the CODESYS Control runtime system performs improper length checking when handling online service requests, resulting in an integer underflow. An authenticated, low-privileged remote attacker can exploit this vulnerability by sending a specially crafted request, causing a denial-of-service condition in the affected products.",
+      "published": "2026-11-30T09:17:19.197",
+      "last_modified": "2026-11-30T09:17:19.197",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127147"
+    },
+    {
+      "cve": "CVE-2026-127146",
+      "title": "CVE-2026-127146",
+      "description": "The CmpAppBP component of the CODESYS Control runtime system does not sufficiently verify authorization for some debug operations. An authenticated, low-privileged remote attacker can exploit this vulnerability to modify the persistence of debug breakpoints set by a legitimate user, resulting in a limited loss of integrity in the affected CODESYS Control runtime system based PLCs.",
+      "published": "2026-11-30T09:17:18.950",
+      "last_modified": "2026-11-30T09:17:18.950",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127146"
+    },
+    {
+      "cve": "CVE-2026-127072",
+      "title": "CVE-2026-127072",
+      "description": "The affected products perform insufficient validation of length values when processing WebVisu HTTP or WebSocket requests, resulting in an integer underflow. An unauthenticated remote attacker can exploit this flaw to trigger an out-of-bounds read to disclose process memory contents on the affected device.",
+      "published": "2026-11-30T09:17:18.740",
+      "last_modified": "2026-11-30T09:17:18.740",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127072"
+    },
+    {
+      "cve": "CVE-2026-127071",
+      "title": "CVE-2026-127071",
+      "description": "The affected products contain a use-after-free vulnerability in the WebSocket handling of the web server component. An unauthenticated remote attacker can send specially crafted WebSocket frames to trigger access to a previously released connection object. Successful exploitation may result in remote code execution if the attacker has previously obtained sufficient information about the memory layout of the runtime process on the targeted device.",
+      "published": "2026-11-30T09:17:18.507",
+      "last_modified": "2026-11-30T09:17:18.507",
+      "cvss": 9.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127071"
+    },
+    {
+      "cve": "CVE-2026-124264",
+      "title": "CVE-2026-124264",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in silverplugins217 Dynamic Text Field For Contact Form 7 dynamic-text-field-for-contact-form-7 allows Code Injection.This issue affects Dynamic Text Field For Contact Form 7: from n/a through 1.0.",
+      "published": "2026-11-30T09:17:18.323",
+      "last_modified": "2026-11-30T09:17:18.457",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124264"
+    },
+    {
+      "cve": "CVE-2025-27757",
+      "title": "CVE-2025-27757",
+      "description": "A reflected cross-site scripting (XSS) vulnerability was discovered in Nokia BMC versions earlier than R14. Unvalidated input from an HTTP request could potentially be sent back to the response page without proper validation.",
+      "published": "2026-11-30T09:17:17.713",
+      "last_modified": "2026-11-30T09:17:17.713",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-27757"
+    },
+    {
+      "cve": "CVE-2025-0983",
+      "title": "CVE-2025-0983",
+      "description": "A stored cross-site scripting (XSS) vulnerability was discovered in BMC versions earlier than R14. In a successful exploit, an authenticated attacker could potentially inject scripts that are stored on the server.",
+      "published": "2026-11-30T09:17:16.713",
+      "last_modified": "2026-11-30T09:17:16.713",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-0983"
+    },
+    {
+      "cve": "CVE-2026-99821",
+      "title": "CVE-2026-99821",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: fix off-by-one NUL termination in decode_encrypted_symlink()\n\ndecode_encrypted_symlink() allocates enclen + 1 bytes but writes the NUL\nterminator at sym[declen + 1] instead of sym[declen].  A malicious MDS can\nreport symlink_len == 0 for an encrypted inode, and base64_decode() returns\n0 for a zero-length input, so the store lands one byte past a kmalloc(1)\nallocation.\n\nTerminate at sym[declen], which is always within the allocation.\n\n  BUG: KASAN: slab-out-of-bounds in ceph_fill_inode (fs/ceph/inode.c:996)\n  Write of size 1 at addr ffff888020aad361 by task kworker/0:0/9\n  Workqueue: ceph-msgr ceph_con_workfn\n  Call Trace:\n   kasan_report (mm/kasan/report.c:595)\n   ceph_fill_inode (fs/ceph/inode.c:996 fs/ceph/inode.c:1277)\n   ceph_fill_trace (fs/ceph/inode.c:1716)\n   ceph_con_process_message (net/ceph/messenger.c:1",
+      "published": "2026-11-30T08:18:03.057",
+      "last_modified": "2026-11-30T08:18:03.057",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99821"
+    },
+    {
+      "cve": "CVE-2026-99820",
+      "title": "CVE-2026-99820",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: fix array out of bound access in __ocfs2_find_path()\n\n__ocfs2_find_path() walks down the extent tree and records path by calling\nfind_path_ins(), which appends entry to path->p_node[].  It only has 5\nspots.\n\nA corrupted ocfs2 image whose extent block is pointing to itself causes\n__ocfs2_find_path() descent endlessly, writing past the end of\npath->p_node[] array.\n\n UBSAN: array-index-out-of-bounds in fs/ocfs2/alloc.c:677:14\n index 5 is out of range for type 'ocfs2_path_item [5]'\n Call Trace:\n  <TASK>\n  find_path_ins (fs/ocfs2/alloc.c:677 fs/ocfs2/alloc.c:1914)\n  __ocfs2_find_path.constprop.0 (fs/ocfs2/alloc.c:1882)\n  ocfs2_commit_truncate (fs/ocfs2/alloc.c:1924 fs/ocfs2/alloc.c:7286)\n  ocfs2_truncate_file (fs/ocfs2/file.c:515)\n  ocfs2_setattr (fs/ocfs2/file.c:1224)\n  notify_change (fs/attr.c:556)\n  do_truncate (fs",
+      "published": "2026-11-30T08:18:02.913",
+      "last_modified": "2026-11-30T08:18:02.913",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99820"
+    },
+    {
+      "cve": "CVE-2026-99819",
+      "title": "CVE-2026-99819",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs3: fix out-of-bounds read in ntfs_read_mft()\n\nntfs_read_mft() walks the attributes of an MFT record and, for each\nFILE_NAME attribute, compares the resident on-disk name with the name\nbeing looked up.  The only size check before the compare is\nrsize >= SIZEOF_ATTRIBUTE_FILENAME, which covers the fixed header up to\nand including name_len, but not the variable-length name that follows it.\n\nname_len comes straight from disk and is not validated against the\nresident data_size.  A crafted image can set name_len large while keeping\ndata_size at the header size, so ntfs_cmp_names_cpu() reads name_len\nle16 characters past the end of the MFT record buffer:\n\n  BUG: KASAN: slab-out-of-bounds in ntfs_cmp_names_cpu (fs/ntfs3/upcase.c:84)\n  Read of size 2 at addr ffff888031879c00 by task a.out\n   ntfs_cmp_names_cpu (fs/ntfs3/upca",
+      "published": "2026-11-30T08:18:02.770",
+      "last_modified": "2026-11-30T08:18:02.770",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99819"
+    },
+    {
+      "cve": "CVE-2026-99818",
+      "title": "CVE-2026-99818",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: do not mark frame pages uptodate on read error\n\nni_read_frame() ends with a loop that marks every page of a compressed\nframe uptodate regardless of whether the read succeeded:\n\n\tout:\n\t\tfor (i = 0; i < pages_per_frame; i++) {\n\t\t\tpg = pages[i];\n\t\t\tSetPageUptodate(pg);\n\t\t}\n\nNon-critical frame pages come from __filemap_get_folio(FGP_CREAT) and are\nnot zeroed. On an error path that reaches out: before frame_mem is\nwritten, these pages keep uninitialized page-allocator contents but are\nstill marked uptodate. A later read() is then served from the page cache\nand returns that stale kernel memory to user space.\n\nFor an unprivileged user mounting a crafted NTFS image this is a\nrepeatable kernel memory disclosure.\n\nMark the pages uptodate only on success; on error leave them !uptodate so\nthe read path re-reads them or re",
+      "published": "2026-11-30T08:18:02.660",
+      "last_modified": "2026-11-30T08:18:02.660",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99818"
+    },
+    {
+      "cve": "CVE-2026-99817",
+      "title": "CVE-2026-99817",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: zero frame pages on read error\n\nni_read_frame() marks every frame page uptodate at the 'out:' label\nregardless of the return value. The pages come from ntfs_lock_new_page()\nand are not zeroed, and several error paths reach 'out:' before anything\nis written to them (e.g. a failed decompress_lznt()/decompress_lzx_xpress()\non a corrupted chunk, or an allocation failure).\n\nA page marked uptodate is served directly from the page cache, so a later\nread() of the file returns the uninitialized page contents to userspace.\nOn a crafted compressed image this leaks kernel memory, including pointers.\n\nZero each page on the error path before marking it uptodate. The success\npath is unchanged.",
+      "published": "2026-11-30T08:18:02.530",
+      "last_modified": "2026-11-30T08:18:02.530",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99817"
+    },
+    {
+      "cve": "CVE-2026-99816",
+      "title": "CVE-2026-99816",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: take run_lock when freeing offs_folio in ni_decompress_file\n\nattr_wof_frame_info() allocates, caches and dereferences\nni->file.offs_folio under down_write(&ni->file.run_lock).\nni_decompress_file() frees the same folio with folio_put() without\ntaking run_lock. When a WOF externally-compressed file is opened for\nwrite, ni_decompress_file() can drop the last reference while a\nconcurrent O_RDONLY reader is dereferencing the folio in\nattr_wof_frame_info(), leading to a use-after-free:\n\n BUG: KASAN: use-after-free in attr_wof_frame_info (fs/ntfs3/attrib.c:1619)\n Read of size 4 at addr ffff8880120c9000 by task exploit\n Call Trace:\n  attr_wof_frame_info (fs/ntfs3/attrib.c:1619)\n  ni_read_frame (fs/ntfs3/frecord.c:2421)\n  ni_read_folio_cmpr (fs/ntfs3/frecord.c:1916)\n  ntfs_read_folio (fs/ntfs3/inode.c:648)\n  read_pages",
+      "published": "2026-11-30T08:18:02.397",
+      "last_modified": "2026-11-30T08:18:02.397",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99816"
+    },
+    {
+      "cve": "CVE-2026-99815",
+      "title": "CVE-2026-99815",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: validate EA entry layout against ef->size in ntfs_read_ea\n\nIn ntfs_read_ea(), the ef->size branch only checks that the declared\nentry size fits the remaining buffer; unlike the zero-size branch it\nnever verifies that the entry's own name and value fit inside ef->size.\nA crafted image can thus present an in-bounds ef->size with an arbitrary\nelength, which find_ea()/ntfs_get_ea() later use as the memcpy length,\nreading past the allocation and leaking adjacent heap memory:\n\n  BUG: KASAN: slab-out-of-bounds in ntfs_get_ea (fs/ntfs3/xattr.c:302)\n  Read of size 65535 at addr ffff888010770b0f by task exploit/142\n   ...\n   __asan_memcpy (mm/kasan/shadow.c:105)\n   ntfs_get_ea (fs/ntfs3/xattr.c:302)\n   ntfs_getxattr (fs/ntfs3/xattr.c:848)\n   __vfs_getxattr (fs/xattr.c:446)\n   vfs_getxattr (fs/xattr.c:479)\n   do_getxattr",
+      "published": "2026-11-30T08:18:02.257",
+      "last_modified": "2026-11-30T08:18:02.257",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99815"
+    },
+    {
+      "cve": "CVE-2026-99814",
+      "title": "CVE-2026-99814",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: validate $SDH entry size in ntfs_insert_security\n\nntfs_insert_security() walks the $Secure::$SDH index and reads\ne->sec_hdr.size for every entry returned by indx_find()/indx_find_sort().\nThose only guarantee the NTFS_DE envelope (e->size), so a crafted $SDH\nentry shorter than a full NTFS_DE_SDH at the tail of an index buffer makes\nthe read of e->sec_hdr.size run past the allocation. Triggerable by an\nunprivileged setxattr(2) on a crafted NTFS image.\n\n  BUG: KASAN: slab-out-of-bounds in ntfs_insert_security (fs/ntfs3/fsntfs.c:2148)\n  Read of size 4 at addr ffff88800fa1de00 by task exploit/142\n   ntfs_insert_security (fs/ntfs3/fsntfs.c:2148)\n   ntfs_setxattr (fs/ntfs3/xattr.c:947)\n   __vfs_setxattr (fs/xattr.c:223)\n   __vfs_setxattr_noperm (fs/xattr.c:257)\n   vfs_setxattr (fs/xattr.c:344)\n   filename_setxattr (f",
+      "published": "2026-11-30T08:18:02.123",
+      "last_modified": "2026-11-30T08:18:02.123",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99814"
+    },
+    {
+      "cve": "CVE-2026-99813",
+      "title": "CVE-2026-99813",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: check INDEX_ROOT resident size before use in ntfs_read_mft()\n\nWhen ntfs_read_mft() parses an ATTR_ROOT attribute it computes\n\n\troot = Add2Ptr(attr, roff);\n\nusing the on-disk resident data offset (roff = attr->res.data_off) and\nthen dereferences root->type and root->rule, and later passes root on to\nindx_init(). Unlike the ATTR_STD and ATTR_NAME cases, which validate that\nthe resident data is large enough (asize >= sizeof(struct X) + roff and\nrsize >= sizeof(struct X)) before accessing it, the ATTR_ROOT case has no\nsuch check.\n\nmi_enum_attr() only guarantees data_off + data_size <= attribute size, so\na crafted image can set data_off such that root lands at (or past) the end\nof the MFT record's slab allocation while still passing that check (e.g.\ndata_size == 0). The subsequent read of root->type is then a\nslab-",
+      "published": "2026-11-30T08:18:01.967",
+      "last_modified": "2026-11-30T08:18:01.967",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99813"
+    },
+    {
+      "cve": "CVE-2026-99812",
+      "title": "CVE-2026-99812",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix slab-out-of-bounds write in attr_insert_range()\n\nWhen fallocate(FALLOC_FL_INSERT_RANGE) grows a still-resident ntfs3\nattribute, attr_insert_range() shifts the inline data using the insert\nlength 'bytes' as both the destination offset and the copy size:\n\n  memmove(data + bytes, data, bytes);\n\nBoth are wrong: the shift must start at the insertion point 'vbo' and\nmove only the data past it (data_size - vbo). When bytes > data_size the\nmemmove runs off the end of the data_size + bytes buffer and overflows\nthe adjacent slab object.\n\nSince vbo < data_size is already enforced above, the reworked offsets stay\nwithin the data_size + bytes buffer and cannot under/overflow.\n\n  BUG: KASAN: slab-out-of-bounds in attr_insert_range (fs/ntfs3/attrib.c:2581)\n  Write of size 512 at addr ffff8880135e8b10 by task exploit/142\n",
+      "published": "2026-11-30T08:18:01.827",
+      "last_modified": "2026-11-30T08:18:01.827",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-99812"
+    },
+    {
+      "cve": "CVE-2026-92840",
+      "title": "CVE-2026-92840",
+      "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nA room participant with WHITEBOARD or PRESENTER rights can plant a whiteboard object that references another user's file id. The download endpoint fetches the file by unscoped id and only checks that the attacker's own whiteboard contains a matching reference, allowing the attacker to download private files.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:01.677",
+      "last_modified": "2026-11-30T08:18:01.677",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92840"
+    },
+    {
+      "cve": "CVE-2026-92089",
+      "title": "CVE-2026-92089",
+      "description": "External control of Assumed-Immutable web parameter vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 5.0.1 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAuthenticated attacker with PRESENTER right in any room can upload file to the \n\n\n\n\n\n  *  private room files of any user\n  *  room private files of any room\n  *  group specific files of any group\n\n\n\n\n\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:01.550",
+      "last_modified": "2026-11-30T08:18:01.550",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92089"
+    },
+    {
+      "cve": "CVE-2026-90638",
+      "title": "CVE-2026-90638",
+      "description": "An uncontrolled memory access in the PDF export code of Apache OpenOffice versions through 4.1.16 allows a crafted CFF font to cause an out-of-bounds write, causing program crash or memory corruption.\n\nUsers are recommended to upgrade to version 4.1.17, which fixes this issue.",
+      "published": "2026-11-30T08:18:01.257",
+      "last_modified": "2026-11-30T08:18:01.363",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90638"
+    },
+    {
+      "cve": "CVE-2026-90625",
+      "title": "CVE-2026-90625",
+      "description": "A missing control over program settings in the HSQLDB module of Apache OpenOffice versions through 4.1.16 allows a crafted database file to create arbitrary files with arbitrary contents.\nUsers are recommended to upgrade to version 4.1.17, which fixes this issue.",
+      "published": "2026-11-30T08:18:01.080",
+      "last_modified": "2026-11-30T08:18:01.190",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90625"
+    },
+    {
+      "cve": "CVE-2026-89194",
+      "title": "CVE-2026-89194",
+      "description": "Improper Authentication vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAn attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by \"guessing\"  their ID.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.960",
+      "last_modified": "2026-11-30T08:18:00.960",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-89194"
+    },
+    {
+      "cve": "CVE-2026-88468",
+      "title": "CVE-2026-88468",
+      "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAny authenticated user can read private appointment details for arbitrary appointments by id, bypassing the calendar visibility model.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.847",
+      "last_modified": "2026-11-30T08:18:00.847",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-88468"
+    },
+    {
+      "cve": "CVE-2026-87728",
+      "title": "CVE-2026-87728",
+      "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0.\n\n\n\nAny OM user can take ownership of any calendar appointment via crafted webservice call\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.733",
+      "last_modified": "2026-11-30T08:18:00.733",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87728"
+    },
+    {
+      "cve": "CVE-2026-86549",
+      "title": "CVE-2026-86549",
+      "description": "Cross-Site request forgery (CSRF) vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nWhen OAuth2 login is enabled,  `state` value for the authorization request is not used. An attacker can force a victim browser to complete login into an attacker-controlled OAuth-linked account. This is login CSRF and can support phishing, data confusion, or actions performed under the wrong account context.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.617",
+      "last_modified": "2026-11-30T08:18:00.617",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86549"
+    },
+    {
+      "cve": "CVE-2026-86459",
+      "title": "CVE-2026-86459",
+      "description": "Improper neutralization of CRLF sequences ('CRLF injection') vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nIf server has active Asterisk integration. An attacker can inject custom command via extension number with CRLF delimited payload\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.500",
+      "last_modified": "2026-11-30T08:18:00.500",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86459"
+    },
+    {
+      "cve": "CVE-2026-81037",
+      "title": "CVE-2026-81037",
+      "description": "Incorrect Authorization vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAny user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.180",
+      "last_modified": "2026-11-30T08:18:00.180",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81037"
+    },
+    {
+      "cve": "CVE-2026-80334",
+      "title": "CVE-2026-80334",
+      "description": "Incomplete filtering of special elements vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAny authenticated user can export and delete any other user's entire private-chat history\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:18:00.067",
+      "last_modified": "2026-11-30T08:18:00.067",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80334"
+    },
+    {
+      "cve": "CVE-2026-80310",
+      "title": "CVE-2026-80310",
+      "description": "An attacker-controlled IP address or file name value in the EYE-SV600 (EyeM4 logger) web interface is passed into a system command without adequate sanitization, allowing an authenticated attacker to execute arbitrary OS commands on the device.",
+      "published": "2026-11-30T08:17:59.940",
+      "last_modified": "2026-11-30T08:17:59.940",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80310"
+    },
+    {
+      "cve": "CVE-2026-80309",
+      "title": "CVE-2026-80309",
+      "description": "The EYE-SV600 (EyeM4 logger) does not validate the length of a field in attacker-supplied XML input before copying it into a fixed-size buffer, allowing an authenticated attacker to reliably crash the service (denial of service) and, depending on exploitation, potentially gain control of program execution.",
+      "published": "2026-11-30T08:17:59.820",
+      "last_modified": "2026-11-30T08:17:59.820",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80309"
+    },
+    {
+      "cve": "CVE-2026-80308",
+      "title": "CVE-2026-80308",
+      "description": "A communication-related request handler in the EYE-SV600 (EyeM4 logger) copies attacker-supplied data into a fixed-size stack buffer without adequate bounds checking, allowing an authenticated attacker to corrupt the stack and potentially achieve arbitrary code execution or cause a denial of service.",
+      "published": "2026-11-30T08:17:59.697",
+      "last_modified": "2026-11-30T08:17:59.697",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80308"
+    },
+    {
+      "cve": "CVE-2026-80307",
+      "title": "CVE-2026-80307",
+      "description": "A file-handling function in the EYE-SV600 (EyeM4 logger) web interface passes an attacker-controlled file name into a system command without adequate sanitization, allowing an authenticated attacker to execute arbitrary OS commands on the device.",
+      "published": "2026-11-30T08:17:59.573",
+      "last_modified": "2026-11-30T08:17:59.573",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80307"
+    },
+    {
+      "cve": "CVE-2026-80306",
+      "title": "CVE-2026-80306",
+      "description": "A configuration function in the EYE-SV600 (EyeM4 logger) web interface passes attacker-supplied parameters into a system command without adequate sanitization, allowing an authenticated attacker to execute arbitrary OS commands on the device.",
+      "published": "2026-11-30T08:17:59.450",
+      "last_modified": "2026-11-30T08:17:59.450",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80306"
+    },
+    {
+      "cve": "CVE-2026-80305",
+      "title": "CVE-2026-80305",
+      "description": "A diagnostic test function in the EYE-SV600 (EyeM4 logger) web interface passes attacker-supplied input into a system command without adequate sanitization, allowing an authenticated attacker to execute arbitrary OS commands on the device.",
+      "published": "2026-11-30T08:17:59.323",
+      "last_modified": "2026-11-30T08:17:59.323",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80305"
+    },
+    {
+      "cve": "CVE-2026-80304",
+      "title": "CVE-2026-80304",
+      "description": "The EYE-SV600 (EyeM4 logger) web management interface uses an HMAC-based request authentication mechanism whose signing key is inadequately secured. An attacker with network access to the device can crack the signing key and forge valid request signatures, bypassing authentication to access protected API functions.",
+      "published": "2026-11-30T08:17:59.197",
+      "last_modified": "2026-11-30T08:17:59.197",
+      "cvss": 9.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80304"
+    },
+    {
+      "cve": "CVE-2026-80279",
+      "title": "CVE-2026-80279",
+      "description": "Due to missing authorization on Elecq’s cloud platform, the PIN code of a charging station could be retrieved based on its serial number. The issues were identified through coordinated testing by ElaadNL. There is no indication of exploitation in the wild prior to remediation. The affected Elecq Cloud Platform API has since been fixed in production for all users. The platform is operated by Elecq as a managed service and does not expose a public version number to customers.",
+      "published": "2026-11-30T08:17:59.067",
+      "last_modified": "2026-11-30T08:17:59.067",
+      "cvss": 9.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80279"
+    },
+    {
+      "cve": "CVE-2026-80278",
+      "title": "CVE-2026-80278",
+      "description": "The Bluetooth connection is secured by a secret retrieved from Elecq’s cloud platform. Due to missing authorization, this secret could be retrieved for a charging station based on its serial number. The issues were identified through coordinated testing by ElaadNL. There is no indication of exploitation in the wild prior to remediation. The affected Elecq Cloud Platform API has since been fixed in production for all users. The platform is operated by Elecq as a managed service and does not expose a public version number to customers.",
+      "published": "2026-11-30T08:17:58.850",
+      "last_modified": "2026-11-30T08:17:58.850",
+      "cvss": 9.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80278"
+    },
+    {
+      "cve": "CVE-2026-80257",
+      "title": "CVE-2026-80257",
+      "description": "Authentication bypass by capture-replay vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAttacker can use \"Generate URL\" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:58.730",
+      "last_modified": "2026-11-30T08:17:58.730",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80257"
+    },
+    {
+      "cve": "CVE-2026-80232",
+      "title": "CVE-2026-80232",
+      "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 3.3.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nA regular authenticated user can list private-room root file metadata for a room they are not authorized to enter by requesting the room file listing endpoint with parentId=-2. File contents can be retrieved by calling room file web service with manually changed uid field\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:58.613",
+      "last_modified": "2026-11-30T08:17:58.613",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80232"
+    },
+    {
+      "cve": "CVE-2026-79096",
+      "title": "CVE-2026-79096",
+      "description": "Improper neutralization of alternate XSS syntax vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 3.3.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nThe attacker can create an appointment with XSS in description and it will be imported to OM as-is via CalDAV import. XSS may bypass the same-origin policy and can steal sensitive browser data like cookies or session tokens, redirect users, or let attackers rewrite page content. Severity is low due this functionality seems to be (almost) unused (no feedback/issues since it was introduced).\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:58.480",
+      "last_modified": "2026-11-30T08:17:58.480",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-79096"
+    },
+    {
+      "cve": "CVE-2026-59349",
+      "title": "CVE-2026-59349",
+      "description": "SaajSoapMessageFactory , AxiomSoapMessageFactory , and DomPoxMessageFactory do not limit the size of the incoming message they parse.\n\n\n\nA remote client that sends an oversized message to a Spring Web Services endpoint can cause the application to consume an amount of memory proportional to the data it sends, which may result in an OutOfMemoryError for the request being processed.\n\n\n\n Limiting the size of incoming requests is commonly the responsibility of the infrastructure in front of the application, such as a reverse proxy or an API gateway.\n\n\n\nFor the JMS, Mail, and XMPP transports, the message is already fully received by the underlying client library before Spring Web Services processes it, and its size is subject to the limits of the broker or server.\n\n\n\nOn the client side, an oversized response requires the application to call a malicious or compromised server.\n\n\n\n This issue on",
+      "published": "2026-11-30T08:17:58.333",
+      "last_modified": "2026-11-30T08:17:58.333",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59349"
+    },
+    {
+      "cve": "CVE-2026-138398",
+      "title": "CVE-2026-138398",
+      "description": "A vulnerability was detected in FusionPBX up to 5.6.5. This affects the function button::escape_href of the file app/voicemails/voicemail_messages.php of the component Voicemails Module. The manipulation of the argument back results in cross site scripting. It is possible to launch the attack remotely. The patch is identified as 44248ff7c898bb386734c01cf8fccea06660571e. Applying a patch is advised to resolve this issue.",
+      "published": "2026-11-30T08:17:57.860",
+      "last_modified": "2026-11-30T08:17:58.010",
+      "cvss": 5.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138398"
+    },
+    {
+      "cve": "CVE-2026-138397",
+      "title": "CVE-2026-138397",
+      "description": "A security vulnerability has been detected in anshikasharma09 Blood-Bank-Management-System 1.0. The impacted element is an unknown function of the file hospitalReg.php of the component Hospital Registration. The manipulation of the argument hemail leads to sql injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T08:17:57.673",
+      "last_modified": "2026-11-30T08:17:57.817",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138397"
+    },
+    {
+      "cve": "CVE-2026-138396",
+      "title": "CVE-2026-138396",
+      "description": "A weakness has been identified in Black-Coffe easy-php-cms 4ca1f761d05fd819b202daf1355ff46881a8f93a/acbb257b2afbf148c8e193d26f277183773572b5. The affected element is the function selectOne of the file db.php. Executing a manipulation of the argument mail can lead to sql injection. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T08:17:57.490",
+      "last_modified": "2026-11-30T08:17:57.630",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138396"
+    },
+    {
+      "cve": "CVE-2026-135119",
+      "title": "CVE-2026-135119",
+      "description": "Improper Restriction of Communication Channel to Intended Endpoints vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker.\n\n\n\nThis issue affects Apache OpenMeetings: from 6.0.0 before 9.2.0; Apache OpenMeetings Docker: from 6.0.0 before 9.2.0.\n\n\n\nKnowledge of a valid stream UID is sufficient to access the media stream. Because UIDs are unguessable, this affects anyone with prior room access — a current participant, a user who left the room, or one who was kicked.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:57.367",
+      "last_modified": "2026-11-30T08:17:57.367",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135119"
+    },
+    {
+      "cve": "CVE-2026-134903",
+      "title": "CVE-2026-134903",
+      "description": "baserCMS contains a cross-site scripting vulnerability in the redirection process after mail form submission, which may allow an attacker to execute arbitrary scripts in the web browser of a user who accesses a website using the affected product.",
+      "published": "2026-11-30T08:17:57.220",
+      "last_modified": "2026-11-30T08:17:57.327",
+      "cvss": 4.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134903"
+    },
+    {
+      "cve": "CVE-2026-134747",
+      "title": "CVE-2026-134747",
+      "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nAny OM user can modify any Room in a system via crafted webservice call.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:57.097",
+      "last_modified": "2026-11-30T08:17:57.097",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134747"
+    },
+    {
+      "cve": "CVE-2026-133728",
+      "title": "CVE-2026-133728",
+      "description": "Joomla Extension - solidres.com - Unauthenticated information disclosure in variant lookup in Solidshop extension 1.0.0-1.8.0 - The variant lookup of the product page did not restrict results to the published product being viewed, disclosing the price and stock of variants of any product, including unpublished ones.",
+      "published": "2026-11-30T08:17:56.973",
+      "last_modified": "2026-11-30T08:17:56.973",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133728"
+    },
+    {
+      "cve": "CVE-2026-133397",
+      "title": "CVE-2026-133397",
+      "description": "Joomla Extension - solidres.com - Unauthenticated cross-product variant price manipulation in Solidshop extension 1.0.0-1.8.0 - The cart add and update tasks did not verify that a requested variant belongs to the product being added, allowing unauthenticated users to order a product at the price and stock of another product's variant.",
+      "published": "2026-11-30T08:17:56.827",
+      "last_modified": "2026-11-30T08:17:56.827",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133397"
+    },
+    {
+      "cve": "CVE-2026-129076",
+      "title": "CVE-2026-129076",
+      "description": "Missing Authorization vulnerability in WPExperts APIExperts Square for WooCommerce woosquare allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects APIExperts Square for WooCommerce: from n/a through 4.7.6.",
+      "published": "2026-11-30T08:17:56.460",
+      "last_modified": "2026-11-30T08:17:56.597",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129076"
+    },
+    {
+      "cve": "CVE-2026-120962",
+      "title": "CVE-2026-120962",
+      "description": "baserCMS contains a cross-site scripting vulnerability in site search results, which may allow an attacker to execute arbitrary scripts in the web browser of a user who accesses a website using the affected product.",
+      "published": "2026-11-30T08:17:56.297",
+      "last_modified": "2026-11-30T08:17:56.417",
+      "cvss": 5.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120962"
+    },
+    {
+      "cve": "CVE-2026-120268",
+      "title": "CVE-2026-120268",
+      "description": "baserCMS allows an authenticated attacker to spoof the operator ID recorded in operation logs, causing actions to be logged under an arbitrary user ID, due to improper reliance on user-controlled input.",
+      "published": "2026-11-30T08:17:56.147",
+      "last_modified": "2026-11-30T08:17:56.257",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120268"
+    },
+    {
+      "cve": "CVE-2026-116089",
+      "title": "CVE-2026-116089",
+      "description": "A server-side request forgery (SSRF) vulnerability exists in baserCMS that may expose information about internal network systems reachable from the affected server.",
+      "published": "2026-11-30T08:17:55.967",
+      "last_modified": "2026-11-30T08:17:56.103",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116089"
+    },
+    {
+      "cve": "CVE-2026-115626",
+      "title": "CVE-2026-115626",
+      "description": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in Apache OpenMeetings, Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0\n\n\n\nPrerequisite: Attacker got SOAP level access and set pictureUri of any user to have javascript in it.\n\n\n\nAs a result injected javascript will be executed in browser of any loggen-in OM user\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:55.847",
+      "last_modified": "2026-11-30T08:17:55.847",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115626"
+    },
+    {
+      "cve": "CVE-2026-115625",
+      "title": "CVE-2026-115625",
+      "description": "Relative path traversal vulnerability in Apache OpenMeetings, Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nPrerequisite: Attacker got SOAP level access and set pictureUri of any user to be relative path to desired resource.\n\n\n\nA logged-in user can read arbitrary files readable by the JVM once a traversal `pictureUri` is present, including configuration files, database files, keystores, and other secrets.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:55.723",
+      "last_modified": "2026-11-30T08:17:55.723",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115625"
+    },
+    {
+      "cve": "CVE-2026-112162",
+      "title": "CVE-2026-112162",
+      "description": "Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nPrecondition: this works only against a directory that accepts an unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN, zero-length password). An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:55.597",
+      "last_modified": "2026-11-30T08:17:55.597",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-112162"
+    },
+    {
+      "cve": "CVE-2026-107933",
+      "title": "CVE-2026-107933",
+      "description": "Incorrect Authorization vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0.\n\n\n\nUser with GROUP_ADMIN rights can edit any user in managed group including: remove ADMIN rights, remove user from any group (included unmanaged), change personal data.\n\n\n\nUsers are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "published": "2026-11-30T08:17:54.960",
+      "last_modified": "2026-11-30T08:17:54.960",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107933"
+    },
+    {
+      "cve": "CVE-2026-138651",
+      "title": "CVE-2026-138651",
+      "description": "Property Management System developed by ChanGate has a SQL Injection vulnerability, allowing authenticated remote attackers to inject arbitrary SQL commands to read, modify, and delete database contents.",
+      "published": "2026-11-30T07:16:47.773",
+      "last_modified": "2026-11-30T07:16:47.773",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138651"
+    },
+    {
+      "cve": "CVE-2026-138650",
+      "title": "CVE-2026-138650",
+      "description": "Property Management System developed by ChanGate has a SQL Injection vulnerability. Authenticated remote attackers can inject arbitrary SQL commands to read, modify, and delete database contents.",
+      "published": "2026-11-30T07:16:47.600",
+      "last_modified": "2026-11-30T07:16:47.600",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138650"
+    },
+    {
+      "cve": "CVE-2026-138395",
+      "title": "CVE-2026-138395",
+      "description": "A security flaw has been discovered in Black-coffe easy-php-cms 4ca1f761d05fd819b202daf1355ff46881a8f93a/acbb257b2afbf148c8e193d26f277183773572b5. Impacted is the function selectPostFromPostsWithUsersOnSingle of the file single.php. Performing a manipulation of the argument post results in sql injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T07:16:47.363",
+      "last_modified": "2026-11-30T07:16:47.550",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138395"
+    },
+    {
+      "cve": "CVE-2026-138394",
+      "title": "CVE-2026-138394",
+      "description": "A vulnerability was identified in romzes13 WorkOrderCMS 0.1.0. This issue affects the function deleteWorkorder of the file WorkorderImpl.php. Such manipulation of the argument ID leads to sql injection. The attack can be executed remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T07:16:47.140",
+      "last_modified": "2026-11-30T07:16:47.313",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138394"
+    },
+    {
+      "cve": "CVE-2026-138393",
+      "title": "CVE-2026-138393",
+      "description": "A vulnerability was determined in SciSharp BotSharp. This vulnerability affects the function ExecuteSqlQuery of the file src/Plugins/BotSharp.Plugin.SqlDriver/Controllers/SqlDriverController.cs. This manipulation of the argument conversationId causes missing authorization. Remote exploitation of the attack is possible. Patch name: 576df239d810553b1b4f79eb470e4d6e694cc76d. To fix this issue, it is recommended to deploy a patch.",
+      "published": "2026-11-30T07:16:46.880",
+      "last_modified": "2026-11-30T07:16:47.093",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138393"
+    },
+    {
+      "cve": "CVE-2026-138392",
+      "title": "CVE-2026-138392",
+      "description": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely.",
+      "published": "2026-11-30T07:16:46.450",
+      "last_modified": "2026-11-30T07:16:46.797",
+      "cvss": 9.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138392"
+    },
+    {
+      "cve": "CVE-2026-137691",
+      "title": "CVE-2026-137691",
+      "description": "A reflected cross-site scripting (XSS) vulnerability exists in the web interface of the GeoVision GV-FR2020 IP Camera due to improper neutralization of user-supplied input in the 404 error page. An attacker may exploit this vulnerability by crafting a malicious URL and enticing a victim to access it, potentially allowing execution of arbitrary JavaScript in the victim's browser context.",
+      "published": "2026-11-30T07:16:45.230",
+      "last_modified": "2026-11-30T07:16:45.230",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137691"
+    },
+    {
+      "cve": "CVE-2026-138391",
+      "title": "CVE-2026-138391",
+      "description": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "published": "2026-11-30T06:17:25.487",
+      "last_modified": "2026-11-30T06:17:25.660",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391"
+    },
+    {
+      "cve": "CVE-2026-138390",
+      "title": "CVE-2026-138390",
+      "description": "A flaw has been found in agent0ai agent-zero up to 2.16. Affected by this vulnerability is the function InfectionChecker.gate of the file plugins/_infection_check/helpers/checker.py. Executing a manipulation can lead to protection mechanism failure. The attack can be launched remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
+      "published": "2026-11-30T06:17:25.263",
+      "last_modified": "2026-11-30T06:17:25.423",
+      "cvss": 3.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138390"
+    },
+    {
+      "cve": "CVE-2026-138389",
+      "title": "CVE-2026-138389",
+      "description": "A vulnerability was detected in agent0ai agent-zero up to 2.16. Affected is the function requires_auth of the file helpers/api.py of the component Authentication middleware. Performing a manipulation results in missing authentication. The attack can be initiated remotely. The exploit is now public and may be used. The pull request to fix this issue awaits acceptance.",
+      "published": "2026-11-30T06:17:25.027",
+      "last_modified": "2026-11-30T06:17:25.200",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138389"
+    },
+    {
+      "cve": "CVE-2026-138388",
+      "title": "CVE-2026-138388",
+      "description": "A security vulnerability has been detected in matt1398 claude-devtools up to 0.5.0. This impacts the function registerSshRoutes of the file src/main/http/ssh.ts of the component HTTP Sidecar Server. Such manipulation leads to missing authentication. The attack can only be performed from a local environment. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T06:17:24.030",
+      "last_modified": "2026-11-30T06:17:24.923",
+      "cvss": 3.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138388"
+    },
+    {
+      "cve": "CVE-2026-134923",
+      "title": "CVE-2026-134923",
+      "description": "Rejected reason: Red Hat Product Security has come to the conclusion that this CVE is not needed.",
+      "published": "2026-11-30T06:17:22.883",
+      "last_modified": "2026-11-30T06:17:22.883",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134923"
+    },
+    {
+      "cve": "CVE-2026-138387",
+      "title": "CVE-2026-138387",
+      "description": "A weakness has been identified in matt1398 claude-devtools up to 0.5.0. This affects the function HttpServer.start of the file src/main/services/infrastructure/HttpServer.ts of the component HTTP Server. This manipulation causes missing authentication. The attack can only be executed locally. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T05:18:06.953",
+      "last_modified": "2026-11-30T05:18:07.393",
+      "cvss": 3.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138387"
+    },
+    {
+      "cve": "CVE-2026-138386",
+      "title": "CVE-2026-138386",
+      "description": "A security flaw has been discovered in Aider-AI Aider up to 0.86.2. The impacted element is the function confirm_ask of the file aider/io.py of the component Shell Command Confirmation Handler. The manipulation results in protection mechanism failure. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
+      "published": "2026-11-30T05:18:04.807",
+      "last_modified": "2026-11-30T05:18:06.237",
+      "cvss": 4.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138386"
+    },
+    {
+      "cve": "CVE-2026-138385",
+      "title": "CVE-2026-138385",
+      "description": "A vulnerability was identified in matt1398 claude-devtools up to 0.5.0. The affected element is an unknown function of the file src/main/http/validation.ts of the component Fastify HTTP API. The manipulation of the argument projectPath leads to missing authentication. Local access is required to approach this attack. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-30T05:18:04.397",
+      "last_modified": "2026-11-30T05:18:04.747",
+      "cvss": 3.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138385"
+    },
+    {
+      "cve": "CVE-2026-138384",
+      "title": "CVE-2026-138384",
+      "description": "A vulnerability was determined in continuedev continue up to 1.5.47. Impacted is the function loadPermissionsYaml of the file permissionsYamlLoader.ts of the component Tool Permission Handler. Executing a manipulation can lead to improper authorization. The attack can be executed remotely. Attacks of this nature are highly complex. The exploitability is considered difficult. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
+      "published": "2026-11-30T05:17:58.073",
+      "last_modified": "2026-11-30T05:18:03.820",
+      "cvss": 5.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138384"
+    },
     {
       "cve": "CVE-2026-138600",
       "title": "CVE-2026-138600",
@@ -654,1162 +1806,10 @@
       "last_modified": "2026-11-30T04:17:11.000",
       "cvss": null,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33949"
-    },
-    {
-      "cve": "CVE-2025-33948",
-      "title": "CVE-2025-33948",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.940",
-      "last_modified": "2026-11-30T04:17:10.940",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33948"
-    },
-    {
-      "cve": "CVE-2025-33947",
-      "title": "CVE-2025-33947",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.887",
-      "last_modified": "2026-11-30T04:17:10.887",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33947"
-    },
-    {
-      "cve": "CVE-2025-33946",
-      "title": "CVE-2025-33946",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.823",
-      "last_modified": "2026-11-30T04:17:10.823",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33946"
-    },
-    {
-      "cve": "CVE-2025-33945",
-      "title": "CVE-2025-33945",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.763",
-      "last_modified": "2026-11-30T04:17:10.763",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33945"
-    },
-    {
-      "cve": "CVE-2025-33944",
-      "title": "CVE-2025-33944",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.703",
-      "last_modified": "2026-11-30T04:17:10.703",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33944"
-    },
-    {
-      "cve": "CVE-2025-33943",
-      "title": "CVE-2025-33943",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.643",
-      "last_modified": "2026-11-30T04:17:10.643",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33943"
-    },
-    {
-      "cve": "CVE-2025-33942",
-      "title": "CVE-2025-33942",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.583",
-      "last_modified": "2026-11-30T04:17:10.583",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33942"
-    },
-    {
-      "cve": "CVE-2025-33941",
-      "title": "CVE-2025-33941",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.520",
-      "last_modified": "2026-11-30T04:17:10.520",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33941"
-    },
-    {
-      "cve": "CVE-2025-33940",
-      "title": "CVE-2025-33940",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.440",
-      "last_modified": "2026-11-30T04:17:10.440",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33940"
-    },
-    {
-      "cve": "CVE-2025-33939",
-      "title": "CVE-2025-33939",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.383",
-      "last_modified": "2026-11-30T04:17:10.383",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33939"
-    },
-    {
-      "cve": "CVE-2025-33938",
-      "title": "CVE-2025-33938",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.320",
-      "last_modified": "2026-11-30T04:17:10.320",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33938"
-    },
-    {
-      "cve": "CVE-2025-33937",
-      "title": "CVE-2025-33937",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.267",
-      "last_modified": "2026-11-30T04:17:10.267",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33937"
-    },
-    {
-      "cve": "CVE-2025-33936",
-      "title": "CVE-2025-33936",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.203",
-      "last_modified": "2026-11-30T04:17:10.203",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33936"
-    },
-    {
-      "cve": "CVE-2025-33935",
-      "title": "CVE-2025-33935",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.150",
-      "last_modified": "2026-11-30T04:17:10.150",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33935"
-    },
-    {
-      "cve": "CVE-2025-33934",
-      "title": "CVE-2025-33934",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.090",
-      "last_modified": "2026-11-30T04:17:10.090",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33934"
-    },
-    {
-      "cve": "CVE-2025-33933",
-      "title": "CVE-2025-33933",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:10.033",
-      "last_modified": "2026-11-30T04:17:10.033",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33933"
-    },
-    {
-      "cve": "CVE-2025-33932",
-      "title": "CVE-2025-33932",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.973",
-      "last_modified": "2026-11-30T04:17:09.973",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33932"
-    },
-    {
-      "cve": "CVE-2025-33931",
-      "title": "CVE-2025-33931",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.913",
-      "last_modified": "2026-11-30T04:17:09.913",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33931"
-    },
-    {
-      "cve": "CVE-2025-33930",
-      "title": "CVE-2025-33930",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.850",
-      "last_modified": "2026-11-30T04:17:09.850",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33930"
-    },
-    {
-      "cve": "CVE-2025-33929",
-      "title": "CVE-2025-33929",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.790",
-      "last_modified": "2026-11-30T04:17:09.790",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33929"
-    },
-    {
-      "cve": "CVE-2025-33928",
-      "title": "CVE-2025-33928",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.730",
-      "last_modified": "2026-11-30T04:17:09.730",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33928"
-    },
-    {
-      "cve": "CVE-2025-33927",
-      "title": "CVE-2025-33927",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.670",
-      "last_modified": "2026-11-30T04:17:09.670",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33927"
-    },
-    {
-      "cve": "CVE-2025-33926",
-      "title": "CVE-2025-33926",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.613",
-      "last_modified": "2026-11-30T04:17:09.613",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33926"
-    },
-    {
-      "cve": "CVE-2025-33925",
-      "title": "CVE-2025-33925",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.553",
-      "last_modified": "2026-11-30T04:17:09.553",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33925"
-    },
-    {
-      "cve": "CVE-2025-33924",
-      "title": "CVE-2025-33924",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.493",
-      "last_modified": "2026-11-30T04:17:09.493",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33924"
-    },
-    {
-      "cve": "CVE-2025-33923",
-      "title": "CVE-2025-33923",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.430",
-      "last_modified": "2026-11-30T04:17:09.430",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33923"
-    },
-    {
-      "cve": "CVE-2025-33922",
-      "title": "CVE-2025-33922",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.367",
-      "last_modified": "2026-11-30T04:17:09.367",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33922"
-    },
-    {
-      "cve": "CVE-2025-33921",
-      "title": "CVE-2025-33921",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.307",
-      "last_modified": "2026-11-30T04:17:09.307",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33921"
-    },
-    {
-      "cve": "CVE-2025-33920",
-      "title": "CVE-2025-33920",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.253",
-      "last_modified": "2026-11-30T04:17:09.253",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33920"
-    },
-    {
-      "cve": "CVE-2025-33919",
-      "title": "CVE-2025-33919",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.193",
-      "last_modified": "2026-11-30T04:17:09.193",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33919"
-    },
-    {
-      "cve": "CVE-2025-33918",
-      "title": "CVE-2025-33918",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.140",
-      "last_modified": "2026-11-30T04:17:09.140",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33918"
-    },
-    {
-      "cve": "CVE-2025-33917",
-      "title": "CVE-2025-33917",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.077",
-      "last_modified": "2026-11-30T04:17:09.077",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33917"
-    },
-    {
-      "cve": "CVE-2025-33916",
-      "title": "CVE-2025-33916",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:09.017",
-      "last_modified": "2026-11-30T04:17:09.017",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33916"
-    },
-    {
-      "cve": "CVE-2025-33915",
-      "title": "CVE-2025-33915",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.957",
-      "last_modified": "2026-11-30T04:17:08.957",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33915"
-    },
-    {
-      "cve": "CVE-2025-33914",
-      "title": "CVE-2025-33914",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.903",
-      "last_modified": "2026-11-30T04:17:08.903",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33914"
-    },
-    {
-      "cve": "CVE-2025-33913",
-      "title": "CVE-2025-33913",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.843",
-      "last_modified": "2026-11-30T04:17:08.843",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33913"
-    },
-    {
-      "cve": "CVE-2025-33912",
-      "title": "CVE-2025-33912",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.783",
-      "last_modified": "2026-11-30T04:17:08.783",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33912"
-    },
-    {
-      "cve": "CVE-2025-33911",
-      "title": "CVE-2025-33911",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.727",
-      "last_modified": "2026-11-30T04:17:08.727",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33911"
-    },
-    {
-      "cve": "CVE-2025-33910",
-      "title": "CVE-2025-33910",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.663",
-      "last_modified": "2026-11-30T04:17:08.663",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33910"
-    },
-    {
-      "cve": "CVE-2025-33909",
-      "title": "CVE-2025-33909",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.610",
-      "last_modified": "2026-11-30T04:17:08.610",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33909"
-    },
-    {
-      "cve": "CVE-2025-33908",
-      "title": "CVE-2025-33908",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.550",
-      "last_modified": "2026-11-30T04:17:08.550",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33908"
-    },
-    {
-      "cve": "CVE-2025-33907",
-      "title": "CVE-2025-33907",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.490",
-      "last_modified": "2026-11-30T04:17:08.490",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33907"
-    },
-    {
-      "cve": "CVE-2025-33906",
-      "title": "CVE-2025-33906",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.430",
-      "last_modified": "2026-11-30T04:17:08.430",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33906"
-    },
-    {
-      "cve": "CVE-2025-33905",
-      "title": "CVE-2025-33905",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.373",
-      "last_modified": "2026-11-30T04:17:08.373",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33905"
-    },
-    {
-      "cve": "CVE-2025-33904",
-      "title": "CVE-2025-33904",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.313",
-      "last_modified": "2026-11-30T04:17:08.313",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33904"
-    },
-    {
-      "cve": "CVE-2025-33903",
-      "title": "CVE-2025-33903",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.260",
-      "last_modified": "2026-11-30T04:17:08.260",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33903"
-    },
-    {
-      "cve": "CVE-2025-33902",
-      "title": "CVE-2025-33902",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.197",
-      "last_modified": "2026-11-30T04:17:08.197",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33902"
-    },
-    {
-      "cve": "CVE-2025-33901",
-      "title": "CVE-2025-33901",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.137",
-      "last_modified": "2026-11-30T04:17:08.137",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33901"
-    },
-    {
-      "cve": "CVE-2025-33900",
-      "title": "CVE-2025-33900",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.080",
-      "last_modified": "2026-11-30T04:17:08.080",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33900"
-    },
-    {
-      "cve": "CVE-2025-33899",
-      "title": "CVE-2025-33899",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:08.020",
-      "last_modified": "2026-11-30T04:17:08.020",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33899"
-    },
-    {
-      "cve": "CVE-2025-33898",
-      "title": "CVE-2025-33898",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.970",
-      "last_modified": "2026-11-30T04:17:07.970",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33898"
-    },
-    {
-      "cve": "CVE-2025-33897",
-      "title": "CVE-2025-33897",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.903",
-      "last_modified": "2026-11-30T04:17:07.903",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33897"
-    },
-    {
-      "cve": "CVE-2025-33896",
-      "title": "CVE-2025-33896",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.843",
-      "last_modified": "2026-11-30T04:17:07.843",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33896"
-    },
-    {
-      "cve": "CVE-2025-33895",
-      "title": "CVE-2025-33895",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.783",
-      "last_modified": "2026-11-30T04:17:07.783",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33895"
-    },
-    {
-      "cve": "CVE-2025-33894",
-      "title": "CVE-2025-33894",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.727",
-      "last_modified": "2026-11-30T04:17:07.727",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33894"
-    },
-    {
-      "cve": "CVE-2025-33893",
-      "title": "CVE-2025-33893",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.667",
-      "last_modified": "2026-11-30T04:17:07.667",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33893"
-    },
-    {
-      "cve": "CVE-2025-33892",
-      "title": "CVE-2025-33892",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.610",
-      "last_modified": "2026-11-30T04:17:07.610",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33892"
-    },
-    {
-      "cve": "CVE-2025-33891",
-      "title": "CVE-2025-33891",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.553",
-      "last_modified": "2026-11-30T04:17:07.553",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33891"
-    },
-    {
-      "cve": "CVE-2025-33890",
-      "title": "CVE-2025-33890",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.490",
-      "last_modified": "2026-11-30T04:17:07.490",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33890"
-    },
-    {
-      "cve": "CVE-2025-33889",
-      "title": "CVE-2025-33889",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.437",
-      "last_modified": "2026-11-30T04:17:07.437",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33889"
-    },
-    {
-      "cve": "CVE-2025-33888",
-      "title": "CVE-2025-33888",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.377",
-      "last_modified": "2026-11-30T04:17:07.377",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33888"
-    },
-    {
-      "cve": "CVE-2025-33887",
-      "title": "CVE-2025-33887",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.323",
-      "last_modified": "2026-11-30T04:17:07.323",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33887"
-    },
-    {
-      "cve": "CVE-2025-33886",
-      "title": "CVE-2025-33886",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.260",
-      "last_modified": "2026-11-30T04:17:07.260",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33886"
-    },
-    {
-      "cve": "CVE-2025-33885",
-      "title": "CVE-2025-33885",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.203",
-      "last_modified": "2026-11-30T04:17:07.203",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33885"
-    },
-    {
-      "cve": "CVE-2025-33884",
-      "title": "CVE-2025-33884",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.143",
-      "last_modified": "2026-11-30T04:17:07.143",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33884"
-    },
-    {
-      "cve": "CVE-2025-33883",
-      "title": "CVE-2025-33883",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.087",
-      "last_modified": "2026-11-30T04:17:07.087",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33883"
-    },
-    {
-      "cve": "CVE-2025-33882",
-      "title": "CVE-2025-33882",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:07.020",
-      "last_modified": "2026-11-30T04:17:07.020",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33882"
-    },
-    {
-      "cve": "CVE-2025-33881",
-      "title": "CVE-2025-33881",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.953",
-      "last_modified": "2026-11-30T04:17:06.953",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33881"
-    },
-    {
-      "cve": "CVE-2025-33880",
-      "title": "CVE-2025-33880",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.900",
-      "last_modified": "2026-11-30T04:17:06.900",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33880"
-    },
-    {
-      "cve": "CVE-2025-33879",
-      "title": "CVE-2025-33879",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.837",
-      "last_modified": "2026-11-30T04:17:06.837",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33879"
-    },
-    {
-      "cve": "CVE-2025-33878",
-      "title": "CVE-2025-33878",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.777",
-      "last_modified": "2026-11-30T04:17:06.777",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33878"
-    },
-    {
-      "cve": "CVE-2025-33877",
-      "title": "CVE-2025-33877",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.717",
-      "last_modified": "2026-11-30T04:17:06.717",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33877"
-    },
-    {
-      "cve": "CVE-2025-33876",
-      "title": "CVE-2025-33876",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.650",
-      "last_modified": "2026-11-30T04:17:06.650",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33876"
-    },
-    {
-      "cve": "CVE-2025-33875",
-      "title": "CVE-2025-33875",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.590",
-      "last_modified": "2026-11-30T04:17:06.590",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33875"
-    },
-    {
-      "cve": "CVE-2025-33874",
-      "title": "CVE-2025-33874",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.523",
-      "last_modified": "2026-11-30T04:17:06.523",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33874"
-    },
-    {
-      "cve": "CVE-2025-33873",
-      "title": "CVE-2025-33873",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.470",
-      "last_modified": "2026-11-30T04:17:06.470",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33873"
-    },
-    {
-      "cve": "CVE-2025-33872",
-      "title": "CVE-2025-33872",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.403",
-      "last_modified": "2026-11-30T04:17:06.403",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33872"
-    },
-    {
-      "cve": "CVE-2025-33871",
-      "title": "CVE-2025-33871",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.343",
-      "last_modified": "2026-11-30T04:17:06.343",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33871"
-    },
-    {
-      "cve": "CVE-2025-33870",
-      "title": "CVE-2025-33870",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.287",
-      "last_modified": "2026-11-30T04:17:06.287",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33870"
-    },
-    {
-      "cve": "CVE-2025-33869",
-      "title": "CVE-2025-33869",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.223",
-      "last_modified": "2026-11-30T04:17:06.223",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33869"
-    },
-    {
-      "cve": "CVE-2025-33868",
-      "title": "CVE-2025-33868",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.163",
-      "last_modified": "2026-11-30T04:17:06.163",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33868"
-    },
-    {
-      "cve": "CVE-2025-33867",
-      "title": "CVE-2025-33867",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.110",
-      "last_modified": "2026-11-30T04:17:06.110",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33867"
-    },
-    {
-      "cve": "CVE-2025-33866",
-      "title": "CVE-2025-33866",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:06.050",
-      "last_modified": "2026-11-30T04:17:06.050",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33866"
-    },
-    {
-      "cve": "CVE-2025-33865",
-      "title": "CVE-2025-33865",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.993",
-      "last_modified": "2026-11-30T04:17:05.993",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33865"
-    },
-    {
-      "cve": "CVE-2025-33864",
-      "title": "CVE-2025-33864",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.930",
-      "last_modified": "2026-11-30T04:17:05.930",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33864"
-    },
-    {
-      "cve": "CVE-2025-33863",
-      "title": "CVE-2025-33863",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.873",
-      "last_modified": "2026-11-30T04:17:05.873",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33863"
-    },
-    {
-      "cve": "CVE-2025-33862",
-      "title": "CVE-2025-33862",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.820",
-      "last_modified": "2026-11-30T04:17:05.820",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33862"
-    },
-    {
-      "cve": "CVE-2025-33861",
-      "title": "CVE-2025-33861",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.757",
-      "last_modified": "2026-11-30T04:17:05.757",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33861"
-    },
-    {
-      "cve": "CVE-2025-33860",
-      "title": "CVE-2025-33860",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.693",
-      "last_modified": "2026-11-30T04:17:05.693",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33860"
-    },
-    {
-      "cve": "CVE-2025-33859",
-      "title": "CVE-2025-33859",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.630",
-      "last_modified": "2026-11-30T04:17:05.630",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33859"
-    },
-    {
-      "cve": "CVE-2025-33858",
-      "title": "CVE-2025-33858",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.567",
-      "last_modified": "2026-11-30T04:17:05.567",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33858"
-    },
-    {
-      "cve": "CVE-2025-33857",
-      "title": "CVE-2025-33857",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.503",
-      "last_modified": "2026-11-30T04:17:05.503",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33857"
-    },
-    {
-      "cve": "CVE-2025-33856",
-      "title": "CVE-2025-33856",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.447",
-      "last_modified": "2026-11-30T04:17:05.447",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33856"
-    },
-    {
-      "cve": "CVE-2025-33855",
-      "title": "CVE-2025-33855",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.377",
-      "last_modified": "2026-11-30T04:17:05.377",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33855"
-    },
-    {
-      "cve": "CVE-2025-33854",
-      "title": "CVE-2025-33854",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.317",
-      "last_modified": "2026-11-30T04:17:05.317",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33854"
-    },
-    {
-      "cve": "CVE-2025-33853",
-      "title": "CVE-2025-33853",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.250",
-      "last_modified": "2026-11-30T04:17:05.250",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33853"
-    },
-    {
-      "cve": "CVE-2025-33852",
-      "title": "CVE-2025-33852",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:05.183",
-      "last_modified": "2026-11-30T04:17:05.183",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33852"
-    },
-    {
-      "cve": "CVE-2025-33851",
-      "title": "CVE-2025-33851",
-      "description": "Rejected reason: Rejected via bulk action",
-      "published": "2026-11-30T04:17:04.453",
-      "last_modified": "2026-11-30T04:17:04.453",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-33851"
-    },
-    {
-      "cve": "CVE-2026-138363",
-      "title": "CVE-2026-138363",
-      "description": "A flaw has been found in Open5GS 2.8.0. The affected element is the function pcf_metrics_inst_by_slice_add of the file src/pcf/metrics.c of the component PCF. This manipulation of the argument allowedSnssais causes resource consumption. Remote exploitation of the attack is possible. The exploit has been published and may be used. Patch name: 48c0cc03740f1c36e5d868c94d21774a86bd8512. Applying a patch is the recommended action to fix this issue.",
-      "published": "2026-11-30T03:17:28.983",
-      "last_modified": "2026-11-30T03:17:29.140",
-      "cvss": 5.5,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138363"
-    },
-    {
-      "cve": "CVE-2026-138362",
-      "title": "CVE-2026-138362",
-      "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
-      "published": "2026-11-30T03:17:28.790",
-      "last_modified": "2026-11-30T03:17:28.937",
-      "cvss": 10.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138362"
-    },
-    {
-      "cve": "CVE-2026-138361",
-      "title": "CVE-2026-138361",
-      "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.",
-      "published": "2026-11-30T03:17:28.590",
-      "last_modified": "2026-11-30T03:17:28.740",
-      "cvss": 10.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138361"
-    },
-    {
-      "cve": "CVE-2026-138360",
-      "title": "CVE-2026-138360",
-      "description": "A weakness has been identified in itsourcecode Stock Management System 1.0. This vulnerability affects unknown code of the file /php_action/editCategories.php. Executing a manipulation of the argument editCategoriesName can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks.",
-      "published": "2026-11-30T03:17:28.380",
-      "last_modified": "2026-11-30T03:17:28.540",
-      "cvss": 6.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138360"
-    },
-    {
-      "cve": "CVE-2026-138359",
-      "title": "CVE-2026-138359",
-      "description": "A security flaw has been discovered in itsourcecode Stock Management System 1.0. This affects an unknown part of the file /php_action/editBrand.php. Performing a manipulation of the argument editBrandName results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks.",
-      "published": "2026-11-30T03:17:28.180",
-      "last_modified": "2026-11-30T03:17:28.330",
-      "cvss": 6.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138359"
-    },
-    {
-      "cve": "CVE-2026-138358",
-      "title": "CVE-2026-138358",
-      "description": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
-      "published": "2026-11-30T02:17:49.133",
-      "last_modified": "2026-11-30T02:17:49.277",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138358"
-    },
-    {
-      "cve": "CVE-2026-138357",
-      "title": "CVE-2026-138357",
-      "description": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
-      "published": "2026-11-30T02:17:48.933",
-      "last_modified": "2026-11-30T02:17:49.087",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138357"
-    },
-    {
-      "cve": "CVE-2026-138356",
-      "title": "CVE-2026-138356",
-      "description": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
-      "published": "2026-11-30T02:17:48.737",
-      "last_modified": "2026-11-30T02:17:48.887",
-      "cvss": 9.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138356"
-    },
-    {
-      "cve": "CVE-2026-131924",
-      "title": "CVE-2026-131924",
-      "description": "LiteSpeed Web Server (LSWS) before 6.3.7 build 10 allows a shared-hosting tenant to execute code under a specific unintended account, which might have important privileges. Specifically, it mishandles PHP script handler selection after a per-directory configuration file (.htaccess) is removed or renamed, letting a low-privileged tenant execute code as the server-level script handler account instead of their own.",
-      "published": "2026-11-30T02:17:48.567",
-      "last_modified": "2026-11-30T02:17:48.567",
-      "cvss": 6.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131924"
-    },
-    {
-      "cve": "CVE-2026-138355",
-      "title": "CVE-2026-138355",
-      "description": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
-      "published": "2026-11-30T01:17:04.677",
-      "last_modified": "2026-11-30T01:17:04.847",
-      "cvss": 10.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138355"
-    },
-    {
-      "cve": "CVE-2026-138354",
-      "title": "CVE-2026-138354",
-      "description": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.",
-      "published": "2026-11-30T01:17:04.463",
-      "last_modified": "2026-11-30T01:17:04.620",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138354"
-    },
-    {
-      "cve": "CVE-2026-138337",
-      "title": "CVE-2026-138337",
-      "description": "A vulnerability was found in jarun buku up to 5.1. Affected by this issue is the function BookmarkModelView of the file bukuserver/views.py. Performing a manipulation results in cross-site request forgery. It is possible to initiate the attack remotely. A maintainer disputed the CSRF report, arguing the app \"effectively delegates its security to the hosting server\" and that a missing CSRF check on the reorder operation is \"not much of an issue\" in that context. The issue was closed without a fix.",
-      "published": "2026-11-30T01:17:04.257",
-      "last_modified": "2026-11-30T01:17:04.413",
-      "cvss": 4.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138337"
-    },
-    {
-      "cve": "CVE-2026-120362",
-      "title": "CVE-2026-120362",
-      "description": "Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains \"=?\".\n\nThe formatter treats any display name or group name containing \"=?\" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as \"=? <admin@example.com>, x\" is emitted as address-list syntax.\n\nAn attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.",
-      "published": "2026-11-30T01:17:04.000",
-      "last_modified": "2026-11-30T03:17:28.053",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120362"
-    },
-    {
-      "cve": "CVE-2026-120361",
-      "title": "CVE-2026-120361",
-      "description": "FindBin::Bin versions from 4.0.1 before 5.4.0 for Perl execute code from the script's directory name via a string eval.\n\nThe module defines Bin by interpolating the script's directory, or the current directory for perl -e, into a single-quoted literal inside a string eval, without escaping. A single quote in any directory name ends the literal and the rest of the name is compiled as Perl code. FindBin::Bin is installed only on Perl 5.40 and later, and FindBin::libs loads it.\n\nAn attacker who can name a directory can run code as any user who runs a script inside it.",
-      "published": "2026-11-30T01:17:03.823",
-      "last_modified": "2026-11-30T01:17:03.823",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120361"
-    },
-    {
-      "cve": "CVE-2026-120359",
-      "title": "CVE-2026-120359",
-      "description": "FindBin::libs versions from 4.1.0 before 5.4.0 for Perl add the current directory to LD_LIBRARY_PATH with the ld_lib option.\n\nWhen LD_LIBRARY_PATH is unset, ld_lib sets it to the directories found followed by a trailing colon. The dynamic linker reads the empty element after it as the current directory. The option exists only in the module installed on Perl 5.40 and later.\n\nA local attacker who can write to the working directory of a program the script runs can plant a shared library that runs as the script's user.",
-      "published": "2026-11-30T01:17:03.670",
-      "last_modified": "2026-11-30T01:17:03.670",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120359"
-    },
-    {
-      "cve": "CVE-2026-138546",
-      "title": "CVE-2026-138546",
-      "description": "In NTFS-3G before 2026.11.23, a heap-based buffer over-read exists in ntfs_ea_check_wsldev() in libntfs-3g/ea.c. A crafted $EA attribute could make the functionality of looking for a $LXDEV record mishandle a memcpy and make 8 out-of-bounds bytes readable in user space.",
-      "published": "2026-11-30T00:18:00.600",
-      "last_modified": "2026-11-30T00:18:00.600",
-      "cvss": 7.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138546"
-    },
-    {
-      "cve": "CVE-2026-138336",
-      "title": "CVE-2026-138336",
-      "description": "A vulnerability has been found in xxyopen/201206030 novel up to 3.5.0. Affected by this vulnerability is the function uploadImage of the file src/main/java/io/github/xxyopen/novel/service/impl/ResourceServiceImpl.java of the component Image Upload. Such manipulation leads to missing authentication. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. The name of the patch is 119319c2101b6d157e39c0a13602a51356316145. It is advisable to implement a patch to correct this issue.",
-      "published": "2026-11-30T00:18:00.397",
-      "last_modified": "2026-11-30T00:18:00.553",
-      "cvss": 6.5,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138336"
-    },
-    {
-      "cve": "CVE-2026-138335",
-      "title": "CVE-2026-138335",
-      "description": "A flaw has been found in cshum imagor up to 1.9.12. Affected is the function Path of the file storage/filestorage/filestorage.go. This manipulation causes path traversal. The attack is possible to be carried out remotely. Upgrading to version 1.9.13 is able to address this issue. Patch name: ee774fc7cab381b21f75055686489046741fa3a7. The affected component should be upgraded.",
-      "published": "2026-11-30T00:18:00.197",
-      "last_modified": "2026-11-30T00:18:00.350",
-      "cvss": 7.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138335"
-    },
-    {
-      "cve": "CVE-2026-138334",
-      "title": "CVE-2026-138334",
-      "description": "A vulnerability was detected in zellij-org zellij up to 0.45.1. This impacts the function delete_dead_session/delete_dead_session_and_reply of the file zellij-server/src/plugins/zellij_exports.rs of the component WASM Plugin Host. The manipulation of the argument session_name results in path traversal. The attack can be executed remotely. The exploit is now public and may be used. Upgrading to version 0.46.0 will fix this issue. The patch is identified as a655b438ac495eb5d14bcbfd48874f3b1deae1a8. You should upgrade the affected component.",
-      "published": "2026-11-30T00:17:59.993",
-      "last_modified": "2026-11-30T00:18:00.150",
-      "cvss": 5.4,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138334"
-    },
-    {
-      "cve": "CVE-2026-138333",
-      "title": "CVE-2026-138333",
-      "description": "A security vulnerability has been detected in dailydotdev daily up to d8fc89d978eb4a454992349adafa283700c52e31. This affects the function render of the file statusline/statusline.mjs of the component Statusline Handler. The manipulation leads to improper neutralization of escape, meta, or control sequences. Remote exploitation of the attack is possible. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The identifier of the patch is 5ec8dbe53359f5e322006d251a0cef280ccd3017. It is suggested to install a patch to address this issue.",
-      "published": "2026-11-30T00:17:59.790",
-      "last_modified": "2026-11-30T00:17:59.940",
-      "cvss": 6.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138333"
-    },
-    {
-      "cve": "CVE-2026-135843",
-      "title": "CVE-2026-135843",
-      "description": "Net::Server::PSGI versions through 2.018 for Perl allow a client that stops reading a response to hold a server process indefinitely, as the timeout_idle alarm cannot end a blocked write.\n\nprocess_request bounds each request with an alarm whose handler dies, and print_psgi_body writes the response to the blocking client socket. When the alarm interrupts a write that has already sent part of its buffer, perl's I/O layer returns the partial count without running the handler and blocks again on the rest, so the handler runs only once the write ends.\n\nA remote attacker who requests a response larger than the socket buffers and then stops reading holds one server process per connection. Enough such connections to reach max_servers stop the server from answering new requests.",
-      "published": "2026-11-30T00:17:59.663",
-      "last_modified": "2026-11-30T00:17:59.663",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135843"
-    },
-    {
-      "cve": "CVE-2026-132784",
-      "title": "CVE-2026-132784",
-      "description": "Improper Certificate Validation (CWE-295) and Improper Authentication (CWE-287) in server TLS session resumption (ServerSessionContext and NativeSsl) in Google Conscrypt versions prior to 2.10.0 (Maven packages org.conscrypt:conscrypt-openjdk-uber, org.conscrypt:conscrypt-openjdk, and org.conscrypt:conscrypt-android) allow a remote client to bypass per-connection client certificate trust verification or mTLS client-authentication requirements via TLS 1.2 session resumption (session IDs or session tickets) or TLS 1.3 session tickets when a server shares a single SSLContext across SSLEngine or SSLSocket connections with distinct trust policies. Previously, all server connections created from the same SSLContext inherited a single static session ID context, permitting BoringSSL to resume sessions across connections with different SNI hostnames, client-authentication modes (NONE, WANT, NEED)",
-      "published": "2026-11-30T00:17:59.480",
-      "last_modified": "2026-11-30T00:17:59.480",
-      "cvss": 7.6,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132784"
-    },
-    {
-      "cve": "CVE-2026-124306",
-      "title": "CVE-2026-124306",
-      "description": "Net::Server::HTTP versions through 2.018 for Perl allow a remote client to reach an app handler that a reverse proxy blocks, via dot segments that app dispatch does not remove.\n\nThe app setting maps path prefixes to CGI scripts or code references. Dispatch matches each prefix against the request path as received, without removing \".\" and \"..\" segments, so GET /admin/../pub runs the handler configured for /admin.\n\nWhere a reverse proxy enforces access rules on the normalised path and forwards the original request path, a remote client can run a handler the proxy was meant to block.",
-      "published": "2026-11-30T00:17:59.357",
-      "last_modified": "2026-11-30T00:17:59.357",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124306"
-    },
-    {
-      "cve": "CVE-2026-124305",
-      "title": "CVE-2026-124305",
-      "description": "Net::Server::PreFork versions through 2.018 for Perl let local users stop the server accepting connections by locking a lock_file that other users can read.\n\nWith lock_file set, each PreFork and PreForkSimple child opens the file for writing with default permissions, mode 0666 less the umask, which is usually readable by other users. Outside Windows the children serialize accept with an exclusive flock on that file, and flock needs only a read-only handle.\n\nA local user who can open the file and hold the lock keeps every child from accepting connections for as long as they hold it. A server without lock_file uses a temporary lock file with mode 0600 and is not affected.",
-      "published": "2026-11-30T00:17:59.243",
-      "last_modified": "2026-11-30T00:17:59.243",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124305"
-    },
-    {
-      "cve": "CVE-2026-124304",
-      "title": "CVE-2026-124304",
-      "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl allow a remote client to hold a server process at full CPU by disconnecting, via a getline that returns an empty string instead of undef at end of stream.\n\ngetline ignores the failure status of the underlying read, so once the peer has closed the connection every call returns a defined empty string. STDIN is tied to the client, so a handler that reads with while (<STDIN>), as the default process_request does, never sees end of file and loops without blocking. The default handler re-arms its 30-second alarm on every pass, so the alarm never fires.\n\nA client that completes a TLS handshake and disconnects keeps one server process busy indefinitely, and repeating this takes every process.",
-      "published": "2026-11-30T00:17:59.130",
-      "last_modified": "2026-11-30T00:17:59.130",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124304"
-    },
-    {
-      "cve": "CVE-2026-124303",
-      "title": "CVE-2026-124303",
-      "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl allow a remote client to kill the server process by ending a connection without a clean TLS session, via stale OpenSSL errors that close treats as fatal.\n\nRead and write failures are classified with Net::SSLeay::get_error, which leaves the OpenSSL error queue as it is. When the connection is closed after the request, close dies if the queue holds any error, and the exception ends the process. A handshake that fails during post_accept dies the same way. Connections rejected by the allow and deny rules are closed through the same path.\n\nA remote client that sends plaintext or a malformed handshake, or with OpenSSL 3 simply connects and closes, kills the PreFork worker handling it or stops a Single server.",
-      "published": "2026-11-30T00:17:59.020",
-      "last_modified": "2026-11-30T00:17:59.020",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124303"
-    },
-    {
-      "cve": "CVE-2026-124302",
-      "title": "CVE-2026-124302",
-      "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl free the TLS session twice when a client socket is closed a second time, as a PSGI streaming response does.\n\nclose frees the session handle stored on the client socket but leaves the stale pointer in place, so a second close shuts down and frees it again. Net::Server::PSGI hands the client socket to the application as the streaming writer. Closing the writer, as the PSGI specification asks, is the first close, and the server closes the client again after the request.\n\nA remote client that requests a streaming endpoint of a PSGI server on proto ssleay corrupts the heap of the server process, which then crashes. A Single server stops.",
-      "published": "2026-11-30T00:17:58.907",
-      "last_modified": "2026-11-30T00:17:58.907",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124302"
-    },
-    {
-      "cve": "CVE-2026-124301",
-      "title": "CVE-2026-124301",
-      "description": "Net::Server::HTTP versions through 2.018 for Perl allow process exhaustion via a forked child that returns to the accept loop when a trusted script dies in exec_trusted_perl.\n\nexec_trusted_perl forks and the child loads the script with require. When the script dies before any header is sent, the child re-throws the error instead of exiting. The error unwinds into the request handler the child inherited from the worker, which sends a 500 response and returns to the accept loop. The child is now an extra worker that the server never forked, counts or signals, and it keeps running after the server is stopped.\n\nUnder the PreFork and Single server types, every request the script rejects with die adds one such process, past max_servers. Each extra worker inherits the failed require, so it fails later requests for that script and spawns another.",
-      "published": "2026-11-30T00:17:58.793",
-      "last_modified": "2026-11-30T00:17:58.793",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124301"
-    },
-    {
-      "cve": "CVE-2026-124300",
-      "title": "CVE-2026-124300",
-      "description": "Net::Server::Thread versions through 2.018 for Perl terminate the whole server when a request timeout alarm fires in a handler thread.\n\nNet::Server::HTTP and Net::Server::PSGI time each request with alarm() and a local ALRM handler. Under the Thread server type that code runs in a handler thread, but the alarm is process-wide and the main thread installs no ALRM handler, so SIGALRM ends the server process.\n\nA remote client that connects and sends an incomplete request, or nothing, stops the server once the header timeout expires.",
-      "published": "2026-11-30T00:17:58.680",
-      "last_modified": "2026-11-30T00:17:58.680",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124300"
-    },
-    {
-      "cve": "CVE-2026-124299",
-      "title": "CVE-2026-124299",
-      "description": "Net::Server versions through 2.018 for Perl allow file access outside the chroot jail via relative paths when post_bind calls chroot without chdir.\n\nThe working directory stays wherever the server was started, outside the new root. Relative paths, and paths climbing from it with .., resolve against the real filesystem.\n\nA request handler that opens a request-influenced relative path can read or write files outside the jail with the run-as user's permissions, which the chroot option exists to prevent.",
-      "published": "2026-11-30T00:17:58.563",
-      "last_modified": "2026-11-30T00:17:58.563",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124299"
     }
   ],
-  "total_results": 421,
+  "total_results": 549,
   "truncated": true,
   "selection": "latest_published",
-  "start_index": 221
+  "start_index": 349
 }
