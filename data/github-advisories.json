@@ -1,12 +1,210 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-02T00:13:27+00:00",
+  "fetched_at": "2026-12-02T18:36:58+00:00",
   "window_days": 3,
   "window_start": "2026-11-30",
   "window_end": "2026-12-02",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-140230",
+      "ghsa": "GHSA-xm6h-2993-3ch9",
+      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "description": "### Summary\n\nnode-tar's PathReservations.getDirs() materializes every parent-directory prefix of a given path as individual strings — an O(N²) operation. The existing maxDepth guard applies only to entry.path, not to entry.linkpath. A crafted archive with a shallow entry.path and a deeply-nested linkpath bypasses the guard entirely, forcing a catastrophic heap allocation. The resulting V8 OOM is uncatchable — try/catch, Promise .catch(), and process.on('uncaughtException') all fail to intercept it. A 181-byte gzip archive is sufficient to instantly kill any Node.js process attempting extraction.\n\n### Details\n\nROOT CAUSE\n\nnode-tar enforces a maxDepth=1024 segment cap on entry.path via its CHECKPATH routine. This guard is entirely absent for entry.linkpath — the target path of a symlink entry. PathReservations.reserve() unconditionally pushes entry.linkpath into its path list without any d",
+      "severity": "high",
+      "published": "2026-12-02T18:33:13+00:00",
+      "link": "https://github.com/advisories/GHSA-xm6h-2993-3ch9"
+    },
+    {
+      "cve": "CVE-2026-140231",
+      "ghsa": "GHSA-9hmx-4f52-v64x",
+      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "description": "### Summary\n\nThe GHSA-23hp-3jrh-7fp fix (7.5.19, commit 2812e93) aborts when the total decompressed size exceeds `maxDecompressionRatio` times the compressed size. That limits total work, not how much is held in memory at once. When reading from a file, each read chunk is inflated synchronously and its output is buffered in a paused `ReadEntry`, so memory use isn't bounded while staying under the ratio. In the same write, zero-size entries are queued without any limit.\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-008 | `src/parse.ts:576-577, 551-555, 343` → `src/read-entry.ts:131` | Yes (`x({file})`, `t({file})`) |\n| VULN-011 | `src/parse.ts:268-273` (same root cause) | Yes |\n\n### Proof of concept\n\n`exploit_tests/test_vuln_008_*` and `_011_` measure memory for a control archive and an attack archive against the unmodified 7.5.22 build. Output is in `exploit_tests",
+      "severity": "high",
+      "published": "2026-12-02T18:28:28+00:00",
+      "link": "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
+    },
+    {
+      "cve": "CVE-2026-140234",
+      "ghsa": "GHSA-wpwg-r92p-fjjh",
+      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "description": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data.\n\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-006 | `src/header.ts:358` (ustar names); `src/parse.ts:390` (GNU `L`), `:397` (GNU `K`, same regex, not tested separately) | Yes (crash in async `x`); `strip` for the differential |\n| VULN-021 | `src/pax.ts:179` (the GHSA-gvwx fix site): CR, U+2028 and U+2029 still end the match | Yes (crash); `strip` for the differential |\n\n\n### Proof of concept\n\n`exploit_tests/t",
+      "severity": "high",
+      "published": "2026-12-02T01:45:20+00:00",
+      "link": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
+    },
+    {
+      "cve": "CVE-2026-140235",
+      "ghsa": "GHSA-rgjp-p5j7-w36x",
+      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "description": "### Summary\nnode-tar parses POSIX pax extended headers by splitting the header body on every newline and validating each resulting line's length prefix, instead of consuming length-delimited records as the format specifies. A record whose value contains a newline (which occurs legitimately whenever an archived filename contains a newline) is mishandled two ways: the true record is dropped (the entry falls back to its truncated 100-byte header name), and any post-newline fragment that itself forms a self-valid `<length> key=value` line is applied as a real extended-header field. This is a cross-implementation divergence and an arbitrary PAX-field injection primitive (`path`, `size`, `linkpath`, `mode`, `uid`, `gid`, `mtime`) driven by a single attacker-controlled filename or crafted archive.\n\n### Details\n```ts\n// src/pax.ts:151-167\nconst parseKV = (str) =>\n  str.replace(/\\n$/, '').split('",
+      "severity": "high",
+      "published": "2026-12-02T01:38:49+00:00",
+      "link": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
+    },
+    {
+      "cve": "CVE-2026-140236",
+      "ghsa": "GHSA-qv2w-fc3h-pm27",
+      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "description": "### Summary\n\nThe GHSA-vmf3 fix (7.5.16, commit 21a8220) stopped `Header.decode` from applying extended-header values to non-file blocks. `ReadEntry`, however, still copies the PAX `size` onto meta entries (GNU long-name/long-link and PAX headers), and the parser uses that value to decide how many bytes belong to the meta entry. node-tar can therefore frame an archive differently from other tar implementations. Three related places in the same code take sizes or precedence from inconsistent sources.\n\n\n### Details\n\n| # | Issue | Location | Default options |\n|---|---|---|---|\n| VULN-001 | `ReadEntry` applies `ex`/`gex` `size` to meta entries, and the parser uses it to frame the meta body. This is what GHSA-vmf3 meant to prevent, through a different code path | `src/read-entry.ts:105-110` → `src/parse.ts:241,246` | Yes (`x`, `t`, `Parser`, `Unpack`, `UnpackSync`) |\n| VULN-004 | `maxMetaEntry",
+      "severity": "high",
+      "published": "2026-12-02T01:38:09+00:00",
+      "link": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
+    },
+    {
+      "cve": "CVE-2026-140237",
+      "ghsa": "GHSA-p96f-8xj2-g85p",
+      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+      "description": "### Summary\n\nA crafted tar archive containing consecutive PAX headers can make node-tar interpret a block inside a PAX metadata body as a real filesystem entry. Under default options, both `tar.list()` and `tar.extract()` expose the hidden entry, and extraction can truncate an existing file inside the destination directory.\n\nThe issue remains in `tar@7.5.22` and current commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb`. It is a residual path around the PAX intermediary-entry fix released in `7.5.16`.\n\n### Details\n\nThe archive uses this sequence:\n\n```text\nblock 0: local PAX header, physical body size 10\nblock 1: PAX body containing \"10 size=0\\n\", padded to 512 bytes\nblock 2: second local PAX header, physical body size 512\nblock 3: second PAX metadata body containing a valid header for hidden.txt\nblocks 4-5: end-of-archive blocks\n```\n\n`Header.decode()` now checks the raw type flag and corr",
+      "severity": "medium",
+      "published": "2026-12-02T01:33:14+00:00",
+      "link": "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
+    },
+    {
+      "cve": "CVE-2026-140238",
+      "ghsa": "GHSA-mpg7-vg3p-wc3m",
+      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "description": "### Summary\n\nnode-tar's PAX extended-header **record framing is not enforced by byte length**, so a newline embedded in any PAX value is reinterpreted on extraction as a record boundary. This lets an attacker forge arbitrary PAX records (`path`, `linkpath`, `size`, `uid`, ...) for an entry, overriding its real header-derived attributes. In the most damaging case this rewrites an entry's `path`, writing content to a location the archive's structure did not declare.\n\nThis is distinct from the already-published PAX issues: `GHSA-gvwx-54wh-qm9j` is NUL-byte-in-PAX causing a DoS crash; this report is **newline-in-PAX causing silent record forgery / attribute override** — an integrity/path-overwrite primitive, not a crash. Verified end-to-end: overwriting `package.json` inside an installed npm package and executing an injected `postinstall` on a real Windows machine.\n\n### Details\n\n## Affected ",
+      "severity": "high",
+      "published": "2026-12-02T01:26:18+00:00",
+      "link": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
+    },
+    {
+      "cve": "CVE-2026-140239",
+      "ghsa": "GHSA-ffhw-4r4q-5cwv",
+      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "description": "## Summary\n\nA tar archive with a **Global Extended Header** (PAX type `g`) with a `linkpath` field injects that value into every entry returned by `tar.Parser` , including plain `File` and `Directory` entries, with **zero warnings under `strict: true`**. This happens because `header.js`'s `#slurp()` correctly excludes `linkpath` from global headers, but `read-entry.js`'s `#slurp()` does not apply the same filter. Any application that consumes `tar.Parser` or `tar.list()` directly and uses `entry.linkpath` to build paths or create symlinks, without revalidating the value, can be made to read or write files outside the intended directory via a crafted symlink.\n\n---\n\n## Details\n\nThere are two separate `#slurp()` implementations apply Global Extended Header (`g`-type) fields to parsed state, and they filter different fields.\n\nIn `src/header.js`, `#slurp(ex, gex = false)` **correctly** exclud",
+      "severity": "high",
+      "published": "2026-12-02T01:25:07+00:00",
+      "link": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
+    },
+    {
+      "cve": "CVE-2026-140240",
+      "ghsa": "GHSA-7c32-79xj-j3jp",
+      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "description": "### Summary\n\nThe GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply to `linkpath`, nor to long components within the depth limit. Reservation state and some caches are also never released for the life of an extraction.\n\n\n### Details\n\n| # | Issue | Location | Default options |\n|---|---|---|---|\n| VULN-002 | `linkpath` has no depth or length bound and is reserved for every entry type. `getDirs` cost is quadratic in its length, so an archive of a few hundred bytes compressed aborts the Node process | `src/path-reservations.ts:25-38`, via `src/unpack.ts:729-734` | Yes (async `x`/`Unpack`) |\n| VULN-023 | Within `maxDepth`, very long components make the same `getDi",
+      "severity": "high",
+      "published": "2026-12-02T01:23:10+00:00",
+      "link": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+    },
+    {
+      "cve": "CVE-2026-140241",
+      "ghsa": "GHSA-72fp-85cc-g945",
+      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "description": "### Summary\nAn unauthenticated remote-input denial of service allows a four-byte file to crash any process that lists or extracts it with node-tar's asynchronous file API, on any Node runtime without native zlib zstd support (Node 18.x, 20.x, 21.x, 22.0-22.14, 23.0-23.7, all of which satisfy the package's declared `engines: node >= 18`). node-tar's default-enabled compression sniffing detects the zstd magic (`28 b5 2f fd`) and constructs `new ZstdDecompress({})` with no error handling. On a runtime without the zstd binding, minizlib's constructor throws a `TypeError` synchronously inside the file-read stream's data callback, so the async `tar.t()` / `tar.x()` promise never settles and the exception is uncaught, killing the process.\n\n### Details\n`Parser.write()` sniffs the first bytes of every input and, on the zstd magic, constructs the decompressor unguarded:\n\n```ts\n// src/parse.ts:547-",
+      "severity": "high",
+      "published": "2026-12-02T01:15:55+00:00",
+      "link": "https://github.com/advisories/GHSA-72fp-85cc-g945"
+    },
+    {
+      "cve": "CVE-2026-140242",
+      "ghsa": "GHSA-ph3c-p786-j4rp",
+      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "description": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `>= 0` check and `Infinity >= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric header encoding. Any process that parses, extracts, lists, or re-packs an attacker-supplied archive is affected; no authentication or non-default configuration is required.\n\n## Root Cause\n\nThe PAX key/value parser assigns the `size` field after a check that was designed only to reject negative values. It never checks that the coerced number is finite or a safe integer, so `Infinity` (and other non-fini",
+      "severity": "high",
+      "published": "2026-12-02T01:14:32+00:00",
+      "link": "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+    },
+    {
+      "cve": "CVE-2026-140244",
+      "ghsa": "GHSA-mhqm-9wj8-w7r4",
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "description": "### Summary\n\nnode-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -> .` is accepted because its target is cwd. Entry 2 `s2 -> s1/../secret.txt` resolves lexically to `<cwd>/secret.txt` and is accepted too. On disk the kernel resolves `s1` to cwd first and then applies `..`, so `s2` points to `<cwd>/../secret.txt`, outside the extraction root. Repeating `s1/` climbs further. node-tar rejects the direct form (`../secret.txt` gives TAR_ENTRY_ERROR), so it treats outside-pointing symlinks as in scope. This bypasses the linkpath containment added for GHSA-8qq5-rm4j-mr97 and related advisories.\n\n### Affected\n\ntar 7.5.22 (latest). `src/unpack.ts`, the `[STRIPABSOLUTEPATH]` normalize/startsWith('../') check and the `[SYMLINK]` path (`dist/esm/unpack.js` around ",
+      "severity": "high",
+      "published": "2026-12-02T01:10:55+00:00",
+      "link": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+    },
+    {
+      "cve": "CVE-2026-140245",
+      "ghsa": "GHSA-jmj2-9c5q-vw73",
+      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "description": "### Summary\n\nA relative symlink linkpath is validated against path.posix.dirname(entry.path) but created at path.resolve(cwd, entry.path). An entry named 'x/.' shifts the check's base one level shallower, so one '..' is absorbed by the check and the link still escapes the extraction directory, with default options and no warning. Regression in 7.5.5-7.5.22 (introduced by the #450 fix).\n\n### Details\n\n### Mechanism\n\n`[STRIPABSOLUTEPATH]` resolves a relative `linkpath` against `path.posix.dirname(entry.path)` (`src/unpack.ts:286`), but the link is created at `path.resolve(cwd, entry.path)` (`src/unpack.ts:359`).\n\nFor an entry name ending in `/.`, `dirname` returns a base one level shallower than the directory the link is actually created in. The check therefore normalises `x/../outside/secret.txt` to `outside/secret.txt`, which passes `startsWith('../')` at `:291`, while the kernel resolves",
+      "severity": "high",
+      "published": "2026-12-02T01:09:38+00:00",
+      "link": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
+    },
+    {
+      "cve": "CVE-2026-140246",
+      "ghsa": "GHSA-hqgx-p3r3-2cfg",
+      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "description": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). \nConfirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync), including reading /etc/passwd. It is distinct from, and survives, the drive-relative fixes (GHSA-9ppj-qmqm-q256 / CVE-2026-31802, GHSA-qffp-2rhf-9h96).\n\n### Details\n\nRoot cause is a separator-handling difference between the containment CHECK and the symlink CREATE.\n\nIn Unpack[STRIPABSOLUTEPATH] (src/unpack.ts), the symlink linkpath is split for the \"..\" containment check AFTER stripped.replaceAl",
+      "severity": "high",
+      "published": "2026-12-02T01:09:07+00:00",
+      "link": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
+    },
+    {
+      "cve": "CVE-2026-140247",
+      "ghsa": "GHSA-gvrf-jx37-rjv5",
+      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "description": "## Summary\nWith default options, `tar.x()` / `Unpack` / `UnpackSync` can be made to create `SymbolicLink` entries whose targets resolve outside the extraction directory, although the README states that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder\". The trick is a `..` segment that follows a symlink created earlier by the same archive:\n\n    l1      SymbolicLink -> .\n    esc     SymbolicLink -> l1/../outside.txt   (lexically \"outside.txt\", actually <cwd>/../outside.txt)\n    escdir  SymbolicLink -> l1/..               (lexically \".\",           actually the parent of cwd)\n\nor, to go further up (one level per in-archive directory):\n\n    p/q/r/s SymbolicLink -> ../../..                     (= cwd)\n    x       SymbolicLink -> p/q/r/s/../../../victim.txt  (lexically \"p/victim.txt\", actually <cwd>/../../../victim.txt)\n\nNone of these entri",
+      "severity": "high",
+      "published": "2026-12-02T01:01:59+00:00",
+      "link": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
+    },
+    {
+      "cve": "CVE-2026-140248",
+      "ghsa": "GHSA-6wwr-g865-f46r",
+      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "description": "## Summary\n\nWith default `preservePaths: false`, `tar` 7.5.22 can extract a symbolic link whose effective target is outside the extraction directory. A crafted archive first creates one in-root symlink and then a second symlink whose target contains that symlink followed by `..`. The containment check simplifies the target lexically before checking filesystem symlinks, but the stored target is resolved by the OS through the first symlink. A later consumer following the extracted link can access a file outside the intended root.\n\nThis was reproduced locally on commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb` (package version 7.5.22). Earlier versions were not assessed. The PoC only reads a marker that it creates in its own temporary directory. No preexisting file is touched.\n\n## Root cause\n\n`STRIPABSOLUTEPATH` accepts a symlink `linkpath` containing `..` if `path.posix.normalize(path.pos",
+      "severity": "high",
+      "published": "2026-12-02T00:58:18+00:00",
+      "link": "https://github.com/advisories/GHSA-6wwr-g865-f46r"
+    },
+    {
+      "cve": "CVE-2026-140249",
+      "ghsa": "GHSA-4pf9-5fpx-xmr6",
+      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "description": "### Summary\n\nSummary\nWith default options, tar.x() in tar 7.5.5 through 7.5.23 (the latest release) creates a symbolic link that points outside the extraction directory, and raises no warning. The archive needs only a directory and two symlinks. This breaks the README's listed protection that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder.\"\n\nThis is not the TOCTOU case (no one but tar touches the extraction folder) and not an old version: it reproduces on 7.5.23 and on main (eb92e17), with default options.\n\n### Details\n\nx/        Directory\nx/y   ->  ..                    (resolves to cwd: allowed)\nl     ->  x/y/../secret.txt     (checked as cwd/x/secret.txt; really cwd/../secret.txt)\n\n\n - [STRIPABSOLUTEPATH] validates the lexically normalized linkpath, x/secret.txt, which is inside cwd.\n - [SYMLINK] runs ENSURE_NO_SYMLINK on path.resol",
+      "severity": "high",
+      "published": "2026-12-02T00:57:44+00:00",
+      "link": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
+    },
+    {
+      "cve": "CVE-2026-140250",
+      "ghsa": "GHSA-3wwj-8j6r-q339",
+      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "description": "### Summary\n\nWith default options, `tar.x()` in `tar@7.5.22` (and every release since 7.5.5) extracts a symbolic link that resolves outside the extraction directory when the link target passes through another symlink from the same archive and then uses `..` — for example `sub/up -> ..` followed by `esc -> sub/up/..`. Both symlink-target checks collapse `..` lexically before considering symlinks, so the intermediate symlink is never seen, while the kernel resolves it before applying `..`. With enough nesting the extracted link resolves to `/`.\n\nThis breaks the README guarantee that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder\", and gives any application that later reads or writes extracted paths file read/write outside the extraction root (the same impact model as GHSA-9ppj-qmqm-q256). It is a regression of the containment added f",
+      "severity": "high",
+      "published": "2026-12-02T00:54:08+00:00",
+      "link": "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
+    },
+    {
+      "cve": "CVE-2026-140251",
+      "ghsa": "GHSA-98v3-7xjr-fg83",
+      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "description": "### Summary\nAn unauthenticated remote-input denial of service allows a crafted tar archive of about 1.5 KB to permanently and silently hang node-tar's default asynchronous extraction. When a `Link` or `SymbolicLink` entry has a `linkpath` that is an ancestor (or descendant) directory of the entry's own `path`, the internal path-reservation queue enters an unsatisfiable state. The promise returned by `tar.x()` / `tar.extract()` never resolves or rejects, the stream never emits `end` / `finish` / `close`, and no warning is raised. Every entry after the poison entry is silently skipped.\n\n### Details\nAsync `Unpack` serialises filesystem work through `PathReservations` (`src/path-reservations.ts`). `reserve([entry.path, entry.linkpath], fn)` registers each reserved path as a plain function at that path's queue key, and every ancestor directory of each path as a `Set<Handler>` at that director",
+      "severity": "high",
+      "published": "2026-12-02T00:50:20+00:00",
+      "link": "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
+    },
+    {
+      "cve": "CVE-2026-141468",
+      "ghsa": "GHSA-pj28-6c95-2682",
+      "title": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
+      "description": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Toggler plugin (Bootstrap 6) rejects only the attribute name `id` and then calls `setAttribute(attribute, value)` for any other attribute named by `data-bs-attribute`, with the value taken from `data-bs-value`.\nAn application that renders sanitized untrusted HTML keeps `data-bs-*` attributes, because DOMPurify preserves `data-*` in its default configuration, so a button carrying `data-bs-toggle=\"toggler\" data-bs-attribute=\"onclick\" data-bs-value=\"<js>\"` passes the sanitizer with no executable attribute.\nWhen a victim clicks that button, the Toggler data API writes the attacker's string into an inline `onclick` handler, and the browser runs it on the application's own origin.\n\n- Affected: `bootstrap` on the Bootstrap 6 line, including the published prerelease `6.0.0-alpha.1` (npm `next` tag, released 2026-10-08) and the defa",
+      "severity": "medium",
+      "published": "2026-12-02T00:48:17+00:00",
+      "link": "https://github.com/advisories/GHSA-pj28-6c95-2682"
+    },
+    {
+      "cve": "CVE-2026-141416",
+      "ghsa": "GHSA-hhp5-vh47-5858",
+      "title": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
+      "description": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Datepicker plugin (Bootstrap 6) is documented to take any Vanilla Calendar Pro setting through the data attribute `data-bs-vcp-options`, holding a JSON object.\nBootstrap's data API JSON-decodes that attribute, and the Datepicker spreads the decoded object straight into Vanilla Calendar Pro, which renders its `layouts` option with `innerHTML` under an identity default sanitizer.\nBootstrap's own security model promises that content is sanitized unless the integrator disables or modifies that sanitization, and scopes out only \"vulnerabilities caused solely by disabling or modifying content sanitization\".\nThis report disables and modifies nothing: an application that renders untrusted HTML through default DOMPurify keeps the inert `data-bs-*` attributes (DOMPurify preserves `data-*` by default), so a single input carrying `data",
+      "severity": "medium",
+      "published": "2026-12-02T00:30:38+00:00",
+      "link": "https://github.com/advisories/GHSA-hhp5-vh47-5858"
+    },
+    {
+      "cve": "CVE-2026-141532",
+      "ghsa": "GHSA-cwmp-x65r-27fv",
+      "title": "Addressable URI#origin= takes the host from the userinfo",
+      "description": "### Impact\n\n`Addressable::URI#origin=` extracts the host from the assigned origin with a pattern that stops at the first `:`. When the assigned value contains userinfo with a colon, the host is taken from the userinfo instead of the authority. `Addressable::URI.parse` reads the same string correctly, so an application that validates with `parse` and assigns with `origin=` (or the reverse) checks one host and uses another. Applications that don't pass untrusted values to `origin=` are unaffected.\n\n`origin=` also truncated IPv6 hosts (`[::1]` became `[`) and dropped the port when a path followed. While this is not expected to have security impact, the same change fixes this bug as well.\n\n### Affected Versions\n\n`URI#origin=` was introduced in Addressable 2.4.0, and the vulnerability is present in all versions with this method up through 2.9.2. It is fixed in 2.10.0.\n\n### Workarounds\n\n- Don'",
+      "severity": "low",
+      "published": "2026-12-02T00:28:21+00:00",
+      "link": "https://github.com/advisories/GHSA-cwmp-x65r-27fv"
+    },
     {
       "cve": "CVE-2026-141536",
       "ghsa": "GHSA-qg8x-qm93-fw27",
@@ -708,204 +906,6 @@
       "severity": "medium",
       "published": "2026-12-01T00:47:36+00:00",
       "link": "https://github.com/advisories/GHSA-r2qv-x3rg-p49m"
-    },
-    {
-      "cve": "CVE-2026-114496",
-      "ghsa": "GHSA-2vj2-hwgx-6f23",
-      "title": "codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project",
-      "description": "### Summary\n\nBefore 0.9.0 the `base_branch` argument of the `detect_changes` tool was checked for shell metacharacters but not for a leading dash. The value was placed in the revision position of a `git diff` invocation, so a value shaped like a git option was honoured by git. An option such as `--output=<path>` made git write its diff to a caller-chosen file.\n\n### Impact\n\nA caller of detect_changes can create or overwrite a file with Git diff output at a caller-chosen path, subject to the server process's permissions. This is the demonstrated integrity impact; arbitrary code execution was not demonstrated.\n\n### Patches\n\nFixed in stable 0.9.0. Option-like values are rejected before Git is invoked. In the verified v0.12.1 release, both since and its base_branch alias pass through the leading-dash check, and the regression verifies rejection.\n\n### Workarounds\n\nUpgrade to a fixed release. c",
-      "severity": "medium",
-      "published": "2026-12-01T00:41:55+00:00",
-      "link": "https://github.com/advisories/GHSA-2vj2-hwgx-6f23"
-    },
-    {
-      "cve": "CVE-2026-114495",
-      "ghsa": "GHSA-8xwq-xv2x-853r",
-      "title": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "description": "### Summary\n\nWhen a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge `size_t`, and the decompressor wrote the frame's full content past the real allocation.\n\n### Impact\n\nIndexing a malicious repository could corrupt heap memory with attacker-controlled bytes: a reliable crash and potentially code execution. No extra interaction beyond indexing the repository is needed.\n\n### Patches\n\nFixed in stable 0.9.0. The import path takes the decompressed size from the Zstandard frame header, validates it against the metadata and a size cap, and uses the same size_t capacit",
-      "severity": "high",
-      "published": "2026-12-01T00:39:56+00:00",
-      "link": "https://github.com/advisories/GHSA-8xwq-xv2x-853r"
-    },
-    {
-      "cve": "CVE-2026-114494",
-      "ghsa": "GHSA-vpgh-g3jg-ggx9",
-      "title": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
-      "description": "### Summary\n\nBefore 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query_graph` tool wrote past those arrays. A related path read uninitialized stack slots when building result columns, even when no node matched.\n\n### Impact\n\nStack memory corruption in the server process from a single tool argument: a reliable crash, and potentially worse depending on layout. Reachable by any caller of `query_graph`, including an agent whose queries are influenced by untrusted content.\n\n### Patches\n\nFixed in stable 0.9.0. Projection counts are checked before execution. In the verified v0.12.1 release, RETURN is bounded to 32 items and WITH to 16 items; oversized clauses are reject",
-      "severity": "high",
-      "published": "2026-12-01T00:37:12+00:00",
-      "link": "https://github.com/advisories/GHSA-vpgh-g3jg-ggx9"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-hrpp-p4fc-wwf8",
-      "title": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation",
-      "description": "## Summary\n\nThere is a high severity authentication vulnerability in Traefik's ForwardAuth middleware when the authentication server uses a connection-bound scheme such as NTLM or SPNEGO/Kerberos \"Negotiate\" (for example IIS Windows Authentication). ForwardAuth sends its authentication subrequests through a connection pool shared by every client of the middleware, so an auth-server connection already authenticated by one user can be reused for the subrequest of an unrelated client. An unauthenticated client on a separate frontend connection can then receive a successful authentication response carrying the victim's identity, which Traefik forwards to the backend through `authResponseHeaders`, and access the backend as that user. In Traefik v3.7 the same applies to the external authentication requests issued for the Kubernetes Ingress NGINX provider's `auth-url` annotation.\n\nThis is a dis",
-      "severity": "high",
-      "published": "2026-11-30T23:26:38+00:00",
-      "link": "https://github.com/advisories/GHSA-hrpp-p4fc-wwf8"
-    },
-    {
-      "cve": "CVE-2026-135388",
-      "ghsa": "GHSA-7c2r-jhm9-43vf",
-      "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
-      "description": "### Summary\n\nPion DTLS did not consistently validate that a handshake signature scheme matched the certificate's public key type and required hash algorithm. An attacker could exploit this mismatch to bypass proof of possession of a certificate's private key and impersonate that certificate's owner.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `0Q4PYECH`.\n\n### Details\n\nThe vulnerable implementation selected the signature verification primitive from the certificate's public key type, while deriving the digest from the peer-controlled handshake signature scheme.\n\nA signature constructed solely from an ECDSA P-256 certificate's public key was accepted by both vulnerable verification functions:\n- verifyKeySignature, used for ServerKeyExchange.\n- verifyCertificateVerify, used for CertificateVerify.\n\nThe same forged signature was accepted for two different handshake messages, confirming",
-      "severity": "critical",
-      "published": "2026-11-30T21:51:12+00:00",
-      "link": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-r73q-gwx2-fpxm",
-      "title": "Hugo theme-defined module replacements bypass mount restrictions and widen the Node.js read sandbox",
-      "description": "### Summary\n\nA theme or module could define its own `module.replacements` and mount directories anywhere on the host.\n\n### Details\n\nA theme or module could define its own `module.replacements`. If the project didn't set any replacements, Hugo applied the theme's replacements as if the project had set them. The theme could then import and mount a directory anywhere on the host, either by absolute path or by escaping `themesDir` with `../`. This got around the rule that theme mount sources must be local paths.\n\nMounting such a directory as `assets` also added it to the Node.js `--allow-fs-read` roots. That widened the `security.node.permissions` sandbox. For example, Node tools such as `css.PostCSS` could read files from that directory and load JavaScript modules from it.\n\nOnly sites that use an untrusted theme or module are affected.\n\n### Proof of concept\n\nCreate a theme as outlined in th",
-      "severity": "medium",
-      "published": "2026-11-30T21:49:32+00:00",
-      "link": "https://github.com/advisories/GHSA-r73q-gwx2-fpxm"
-    },
-    {
-      "cve": "CVE-2026-134019",
-      "ghsa": "GHSA-3r7g-mq96-7hhc",
-      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
-      "description": "### Summary\nPyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` file and reading a metadata attribute can execute attacker-controlled code. HDF5 is widely perceived as a safe, code-free data format (like `.npy` / Parquet), so consumers do not expect that reading metadata runs code.\n\n### Affected\n`tables` (PyTables) `<= 3.12`. `pandas.read_hdf()` builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below.\n\n### Root cause (`tables/attributeset.py`)\n- `maybe_pickled` heuristic (~lines 326-330): any `np.bytes_` attribute ending in `b'.'` is assumed\n  to be a pickl",
-      "severity": "critical",
-      "published": "2026-11-30T21:47:58+00:00",
-      "link": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc"
-    },
-    {
-      "cve": "CVE-2026-94599",
-      "ghsa": "GHSA-3q6c-wfxw-7hj6",
-      "title": "NukeViet CMS: Reflected XSS in news module search via double URL decoding of the q parameter",
-      "description": "### Impact\n\nThis is a reflected Cross-Site Scripting (XSS) vulnerability in the search function of the `news` module.\nIt is caused by the search keyword being URL-decoded after it has already been sanitized (CWE-174: Double Decoding of the Same Data).\n\nThe `q` parameter is read with `$nv_Request->get_title()`, which neutralizes `'`, `\"`, `<` and `>`.\nDuring that filtering, `%XX` sequences are resolved once more, so a value such as `%2522` becomes the literal text `%22` and passes the filter untouched.\n`modules/news/funcs/search.php` then called `urldecode()` on the filtered value, turning `%22` into a real `\"` after all sanitization had run.\nThe resulting raw keyword was passed to `search_theme()` and `search_result_theme()` and printed without escaping into:\n\n- the `value=\"{KEY}\"` attribute of the search input (attribute breakout, e.g. `autofocus onfocus=...`);\n- the `<strong>{KEY}</str",
-      "severity": "medium",
-      "published": "2026-11-30T21:13:33+00:00",
-      "link": "https://github.com/advisories/GHSA-3q6c-wfxw-7hj6"
-    },
-    {
-      "cve": "CVE-2026-94598",
-      "ghsa": "GHSA-p7cw-whjw-crcm",
-      "title": "NukeViet CMS: Stored XSS via internal marker injection in iframe srcdoc sanitization",
-      "description": "### Impact\n\nA stored cross-site scripting (XSS) vulnerability exists in the HTML sanitizer of `NukeViet\\Core\\Request` (`filterTags()` and `filterAttr()`).\n\nWhen an attribute contains HTML content (the `srcdoc` attribute of `<iframe>`), the sanitizer decodes its value and filters it again with `filterTags()`. Internally, `filterTags()` rebuilds allowed tags with placeholder markers (`{@[`, `]@}`, `[@{`, `}@]`) and converts them back to `<`, `>` and `\"` at the end. The input was never checked for these markers.\n\nThe characters `[` and `]` can be sent as HTML entities (for example `&#91;`, `&#x5b;` or `&lbrack;`), and they are decoded before the recursive call.\n\nAn attacker can therefore place markers inside a `srcdoc` value. These markers skip all tag and attribute filtering and are turned into real HTML tags.\n\nA marker can also be formed by joining a marker generated by the sanitizer with",
-      "severity": "high",
-      "published": "2026-11-30T21:09:47+00:00",
-      "link": "https://github.com/advisories/GHSA-p7cw-whjw-crcm"
-    },
-    {
-      "cve": "CVE-2026-94597",
-      "ghsa": "GHSA-2cvj-x8hg-6wcq",
-      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
-      "description": "### Impact\n\nThis is a Remote Code Execution (RCE) vulnerability (`CWE-434`) reachable through NukeViet's file-upload pipeline (`NukeViet\\Files\\Upload::save_file()`).\nThe pipeline is used by the admin uploader and by user-facing endpoints: avatar, banner, and comment attachments (when enabled).\n\nAn attacker uploads a valid image (for example a GIF) with PHP code appended after the image data - a polyglot - and passes every upload check by chaining four weaknesses:\n\n1. `verify_image()` scanned only for the `<?php` and `<?=` tags and missed the `<?` short-open tag (`CWE-184`).\n2. The filename sanitizer preserved dots, so `shell.php.jpg` kept its embedded `.php`.\n3. Extension validation inspected only the last extension.\n4. The generated `.htaccess` rule blocked `.php` only at the end of the URI, so `shell.php.jpg` was not blocked (`CWE-184`).\n\nOn servers configured with `short_open_tag = On",
-      "severity": "high",
-      "published": "2026-11-30T21:05:01+00:00",
-      "link": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq"
-    },
-    {
-      "cve": "CVE-2026-94567",
-      "ghsa": "GHSA-cp55-wmv6-wxpp",
-      "title": "NukeViet CMS: Stored XSS via internal DTD entities in SVG uploads",
-      "description": "### Impact\n\nThis is a **stored cross-site scripting (XSS)** vulnerability. An uploaded SVG can carry a `<script>` element hidden inside an internal DTD entity; the server-side sanitizer never sees it, stores the file byte-for-byte, and serves it as `image/svg+xml`, so the script executes in the site's own origin when the file URL is opened in a browser.\n\nThe SVG sanitizer `sanitize_svg_dom()` enumerates elements with `DOMXPath::query('//*')` and rejects any tag outside an allow-list, so a plain scripted SVG is correctly blocked. The check is bypassed by declaring the script inside an internal DTD entity, because `DOMDocument` is loaded **without** `LIBXML_NOENT`; libxml therefore keeps the reference as a `DOMEntityReference` node (node type 5, not an element), `//*` never returns the `<script>`, and the file passes validation. Browsers parsing `image/svg+xml` do expand internal entities,",
-      "severity": "critical",
-      "published": "2026-11-30T21:03:40+00:00",
-      "link": "https://github.com/advisories/GHSA-cp55-wmv6-wxpp"
-    },
-    {
-      "cve": "CVE-2026-134024",
-      "ghsa": "GHSA-rfq9-vxwf-vmg8",
-      "title": "TastyIgniter: Unrestricted outbound URL fetch in Media::addFromUrl() is a latent SSRF gadget",
-      "description": "### Summary\nThe framework-level media-attachment helper `Media::addFromUrl()` performs an outbound HTTP GET against a caller-supplied URL with no host/scheme validation — no protection against loopback, link-local/cloud-metadata, or private-network targets. No shipped feature in the current codebase currently calls this method, so there is no live attack path today, but any future first-party or marketplace-extension feature (e.g. \"import image from URL\") that naturally reaches for this existing public method would inherit an unprotected SSRF primitive.\n\n### Details\n`src/Flame/Database/Attach/Media.php` (lines 157-175):\n\n    public function addFromUrl(string $url, $filename = null, ?string $tag = null): self\n    {\n        $response = Http::get($url);\n        ...\n    }\n\nA full grep of `tastyigniter/core` and all currently bundled first-party extensions found no caller of this method anywh",
-      "severity": "medium",
-      "published": "2026-11-30T20:57:01+00:00",
-      "link": "https://github.com/advisories/GHSA-rfq9-vxwf-vmg8"
-    },
-    {
-      "cve": "CVE-2026-134023",
-      "ghsa": "GHSA-46f8-hgf3-9p6m",
-      "title": "TastyIgniter: Password reset code comparison is not constant-time (timing side-channel)",
-      "description": "### Summary\nThe password-reset code verification compares the submitted code to the stored value using PHP's `!=` operator instead of a constant-time comparison function, creating a theoretical timing side-channel on a security-sensitive token comparison.\n\n### Details\n`checkResetPasswordCode()` (`src/Auth/Models/User.php`, ~lines 160-175):\n\n    if ($this->reset_code != $resetCode) {\n        return false;\n    }\n\nPHP's `!=` on strings short-circuits on the first differing byte, which is a textbook timing side-channel for a security token comparison, versus using `hash_equals()`.\n\n### PoC\nNot exploited live. The login/reset endpoint is protected by a `throttle:6,1` rate limit (6 requests/minute/IP, confirmed live on the `Login` controller), which makes practical timing-based recovery of a 42-character random token computationally infeasible over a real network in any reasonable timeframe. T",
-      "severity": "high",
-      "published": "2026-11-30T20:55:51+00:00",
-      "link": "https://github.com/advisories/GHSA-46f8-hgf3-9p6m"
-    },
-    {
-      "cve": "CVE-2026-134022",
-      "ghsa": "GHSA-w5x6-r6v9-m8mg",
-      "title": "TastyIgniter: Password-reset request endpoint leaks account existence via response-time side channel",
-      "description": "### Summary\nWhile the \"forgot password\" endpoint returns an identical response body regardless of whether an account exists, it performs measurably more work (a database write plus sending an email) on the \"account exists\" path than on the \"no such account\" path, allowing account enumeration via response timing under a real mail configuration.\n\n### Details\n`onRequestResetPassword()` (`src/Http/Controllers/Login.php`, ~lines 164-183) only calls `resetPassword()` and `mailSendResetPasswordRequest()` inside the branch where a matching user is found. The shipped `.env.example` defaults to `QUEUE_CONNECTION=sync`, meaning \"queued\" mail is actually sent inline within the request in a typical out-of-the-box deployment — with a real SMTP backend, the connect+send round-trip (commonly 100ms-2s) creates a measurable timing difference versus the \"no such account\" path, which does no such work.\n\n###",
-      "severity": "low",
-      "published": "2026-11-30T20:50:44+00:00",
-      "link": "https://github.com/advisories/GHSA-w5x6-r6v9-m8mg"
-    },
-    {
-      "cve": "CVE-2026-134021",
-      "ghsa": "GHSA-whc7-2g23-hfwj",
-      "title": "TastyIgniter: Mollie payment confirmation does not verify payment-to-order binding or amount, allowing order status forgery",
-      "description": "### Summary\nThe Mollie payment gateway's server-to-server payment confirmation endpoint marks an order as paid based solely on whether a Mollie payment ID is \"paid,\" without verifying that the payment actually belongs to that order or that its amount matches the order total. This allows a customer to mark an order as fully paid without paying its actual price.\n\n### Details\n`processNotifyUrl()` in `src/Payments/Mollie.php` (around lines 158-194) looks up the order by a URL hash and, independently, fetches a Mollie payment object using a client-supplied `id` request parameter:\n\n    $order = $this->createOrderModel()->whereHash($hash)->first();\n    $payment = $this->createClient()->payments->get(request()->input('id', ''));\n    if ($payment->isPaid()) {\n        $order->updateOrderStatus($paymentMethod->order_status, ...);\n        $order->markAsPaymentProcessed();\n    }\n\nNo check is performe",
-      "severity": "high",
-      "published": "2026-11-30T20:48:51+00:00",
-      "link": "https://github.com/advisories/GHSA-whc7-2g23-hfwj"
-    },
-    {
-      "cve": "CVE-2026-137184",
-      "ghsa": "GHSA-mf4q-589h-8gwx",
-      "title": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line",
-      "description": "The winrm_exec tool constructed a PowerShell script containing the caller-supplied WinRM username and plaintext password, then passed that full script as the literal value of the PowerShell -Command process argument. Local users, privileged monitoring agents, process-creation audit logs, EDR, or SIEM tooling with access to process command lines could recover the credential while the child ran or from retained telemetry. Exploitation requires use of explicit WinRM credentials plus local process-command-line or log visibility on the MCP host. ssh_exec is not affected because it uses ssh2 in-process.\n\nThe issue is fixed in @imrrd/powershell-mcp 0.5.3 by keeping a fixed non-sensitive PowerShell bootstrap in argv and transporting all caller-controlled WinRM data through child stdin. The deprecated unscoped powershell-mcp package will not receive a patched legacy release; remove it and install",
-      "severity": "high",
-      "published": "2026-11-30T20:47:44+00:00",
-      "link": "https://github.com/advisories/GHSA-mf4q-589h-8gwx"
-    },
-    {
-      "cve": "CVE-2026-137189",
-      "ghsa": "GHSA-f8rf-rcrx-h6r9",
-      "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-      "description": "## Summary\n\nThe fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check.\n\n## Details\n\n- `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file).\n- Confirmed against the actual pin",
-      "severity": "critical",
-      "published": "2026-11-30T20:39:44+00:00",
-      "link": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9"
-    },
-    {
-      "cve": "CVE-2026-94564",
-      "ghsa": "GHSA-7pv3-g7fw-7xhq",
-      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module via HTML Sanitizer Bypass",
-      "description": "## Summary\n\nAn unauthenticated stored Cross-Site Scripting (XSS) vulnerability exists in the **Contact** module of NukeViet CMS. An anonymous visitor can submit crafted HTML through the message content (`fcon`) field. The payload survives the server-side HTML sanitizer and is later rendered in the administration panel when an administrator (or the staff member responsible for Contact) opens the message, causing arbitrary JavaScript to execute in the admin origin.\n\n## Description\n\nThe root cause is in the HTML sanitizer `unhtmlentities()` / `filterAttr()` inside `vendor/vinades/nukeviet/Core/Request.php`.\n\nThe sanitizer decodes numeric HTML entities before checking attribute values for dangerous URL schemes such as `javascript:`. The decoding regular expression only tolerated a fixed number of leading zeros:\n\n```php\n$search = '/&#[xX]0{0,8}(...|6a|...);?/i';\n```\n\nBecause `0{0,8}` matches ",
-      "severity": "high",
-      "published": "2026-11-30T20:37:39+00:00",
-      "link": "https://github.com/advisories/GHSA-7pv3-g7fw-7xhq"
-    },
-    {
-      "cve": "CVE-2026-94565",
-      "ghsa": "GHSA-662q-v5rm-78gm",
-      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module",
-      "description": "### Summary\nA stored-XSS vulnerability in the Contact module allows any unauthenticated user to inject malicious Javascript.\n\n### Details\nNukeViet's central input filter (`NukeViet\\Core\\Request::filterTags`), applied to virtually all `POST` data, is a denylist HTML sanitizer. Its most important rule strips any attribute whose name matches `/^on/i` (event handlers). This rule is bypassable through an **HTML parser differential**: the filter tokenizes a tag's attributes by splitting on ASCII space (`0x20`) only, whereas browsers also separate attributes on `/`. By inserting a `/` immediately before an event-handler name, the attacker makes the filter read the attribute name as `/onerror` — which does **not** start with `on`, so the denylist misses it — while the browser parses it as `onerror` and fires it.\n\nThe payload survives the entire filter chain unmodified and is stored and served **",
-      "severity": "critical",
-      "published": "2026-11-30T20:33:42+00:00",
-      "link": "https://github.com/advisories/GHSA-662q-v5rm-78gm"
-    },
-    {
-      "cve": "CVE-2026-94562",
-      "ghsa": "GHSA-hjxg-4v29-j33c",
-      "title": "NukeViet CMS: Remote Code Execution via unrestricted custom field validation callback in the `users` module",
-      "description": "### Impact\n\n_What kind of vulnerability is it? Who is impacted?_\n\nThe `users` module lets an administrator define custom profile fields. When a field uses the `callback` validation type, the supplied function name (`func_callback`) was accepted after only a `function_exists()` check — with **no allow-list and no restriction on which functions may be used**.\n\nAs a result, a function such as `system`, `exec`, `shell_exec` or `passthru` could be stored as the field's validator. The value is later passed to `call_user_func($func_callback, $value)` in `modules/users/fields.check.php` when the field is submitted (e.g. via `editinfo`, `register`, or admin edit), causing **arbitrary command execution on the server** under the web-server account (e.g. `www-data`).\n\n**Type:** Unsafe reflection / code injection leading to OS command execution (RCE).\n\n**Who is impacted / preconditions:**\n\n- Creating",
-      "severity": "high",
-      "published": "2026-11-30T20:32:58+00:00",
-      "link": "https://github.com/advisories/GHSA-hjxg-4v29-j33c"
-    },
-    {
-      "cve": "CVE-2026-94566",
-      "ghsa": "GHSA-ccf2-6mf6-j78j",
-      "title": "NukeViet: Login Lockout Bypass via Untrusted Forwarded-IP Headers",
-      "description": "## Summary\n\nNukeViet 4.6.00 unconditionally trusts client-controlled proxy headers, including `X-Forwarded-For`, when determining the client IP. It does not verify that the request came from a trusted reverse proxy.\n\nAn unauthenticated attacker can therefore rotate the header to bypass the built-in login-attempt blocker. The same spoofable IP is also used by admin and API IP restrictions, IP bans, flood protection, and security logging.\n\n## Affected Version\n\n- **Version:** NukeViet 4.6.00\n- **Commit:** `f47de5cd6577d0d49449754be9bafe9081be4981`\n- **Authentication:** Not required\n\n## Root Cause\n\n[`Ips.php`](https://github.com/nukeviet/nukeviet/blob/f47de5cd6577d0d49449754be9bafe9081be4981/vendor/vinades/nukeviet/Core/Ips.php#L128-L190) accepts `HTTP_CLIENT_IP`, `HTTP_X_FORWARDED_FOR`, and similar headers before falling back to the connection's `REMOTE_ADDR`. There is no trusted-proxy chec",
-      "severity": "medium",
-      "published": "2026-11-30T20:31:31+00:00",
-      "link": "https://github.com/advisories/GHSA-ccf2-6mf6-j78j"
-    },
-    {
-      "cve": "CVE-2026-94561",
-      "ghsa": "GHSA-8xch-674f-grqr",
-      "title": "NukeViet: Pre-authentication SSRF via incomplete X-Forwarded-Host fix",
-      "description": "## Summary\n\nNukeViet 4.6.00 remains vulnerable to pre-authentication SSRF despite the fix for CVE-2026-55372 / GHSA-4chg-4752-w88r.\n\nThe fix validates the host derived from `X-Forwarded-Host`, but NukeViet separately retains the ordinary `Host` header as `NV_SERVER_NAME`. During server-information cache initialization, `set_ini_file()` constructs a cURL URL from this unvalidated value and sends the request before validating it.\n\nAn unauthenticated attacker can supply the legitimate configured domain in `X-Forwarded-Host` while placing an attacker-selected destination in `Host`.\n\n## Affected version\n\n- NukeViet 4.6.00\n- Commit: `f47de5cd6577d0d49449754be9bafe9081be4981`\n- No authentication required\n\n## Root cause\n\n- `Server.php` stores `Host` and `X-Forwarded-Host` separately.\n- `mainfile.php` performs the early allowlist check only on the value derived from `X-Forwarded-Host`.\n- `ini.php",
-      "severity": "high",
-      "published": "2026-11-30T20:30:45+00:00",
-      "link": "https://github.com/advisories/GHSA-8xch-674f-grqr"
     }
   ]
 }
