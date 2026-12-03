@@ -1,12 +1,138 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-03T00:37:40+00:00",
+  "fetched_at": "2026-12-03T05:30:38+00:00",
   "window_days": 3,
   "window_start": "2026-12-01",
   "window_end": "2026-12-03",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-140000",
+      "ghsa": "GHSA-j7r2-xppq-m353",
+      "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+      "description": "### Summary\n\nWith the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial memory inflation and lead to the server running out of memory and crashing.\n\n### Details\n\n`websocket-driver` handles incoming TCP input via a `pipe()` call that feeds `Buffer` objects read from a TCP stream into the driver. A class named `StreamReader` stores the sequence of received buffers in an array and its `read(length)` method is used by the parser to consume arbitrary-sized chunks of the input stream.\n\nIf the requested `length` is smaller than the length of the first `Buffer` in the input queue, the `Buffer.slice()` method is used to take a reference to a slice of that `Buffer` without c",
+      "severity": "high",
+      "published": "2026-12-03T02:45:03+00:00",
+      "link": "https://github.com/advisories/GHSA-j7r2-xppq-m353"
+    },
+    {
+      "cve": "CVE-2026-141556",
+      "ghsa": "GHSA-5gvf-7wqf-r4cv",
+      "title": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
+      "description": "## Summary\n\nWhen `safe_attrs_only=False`, the Cleaner still tries to remove JavaScript (`javascript=True` is the default): it deletes `on*` attributes (`lxml_html_clean/clean.py:381-389` in 0.4.6) and blanks `javascript:` URLs through `doc.rewrite_links(self._remove_javascript_link)` (`clean.py:390`). `rewrite_links` only visits the attributes listed in `lxml.html.defs.link_attrs`, and two kinds of attributes that can carry script are not on that list:\n\n1. `srcdoc` on `<iframe>`. Its value is a complete HTML document that the browser renders inside the frame. With `host_whitelist` set, the `<iframe>` itself is kept, and `srcdoc` takes priority over `src`, so the whitelisted `src` no longer matters.\n2. `to`, `values` (and `from`, `by`) on the SVG animation elements `<set>` and `<animate>`. With `attributeName=\"href\"` they set the `href` of the enclosing SVG `<a>` at runtime, so `javascrip",
+      "severity": "medium",
+      "published": "2026-12-03T02:41:48+00:00",
+      "link": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv"
+    },
+    {
+      "cve": "CVE-2026-141555",
+      "ghsa": "GHSA-vfhw-gfwp-vxfj",
+      "title": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
+      "description": "## Summary\n\nWith `comments=False`, the Cleaner removes only IE conditional comments (`lxml_html_clean/clean.py:363-366`, `kill_conditional_comments` at `599-607`) and keeps every other comment (`421-422`, `511-513`). libxml2 parses the content of `<noscript>` as markup, so `<!--</noscript><img src=x onerror=...>-->` is a single comment node and is returned unchanged. A browser with scripting enabled treats `<noscript>` as raw text, closes it at the first `</noscript>`, and parses the rest as live markup. The `<img onerror>` handler runs when the cleaned output is rendered in a page, with no click.\n\nThe default `Cleaner()` is not affected, because it removes all comments. The same comment outside `<noscript>` stays an inert comment in the browser.\n\nThis is the parser difference from GHSA-5jfw-gq64-q45f. The `</noscript` check added for it (`clean.py:668-670`) is applied to `<style>` text ",
+      "severity": "medium",
+      "published": "2026-12-03T02:40:18+00:00",
+      "link": "https://github.com/advisories/GHSA-vfhw-gfwp-vxfj"
+    },
+    {
+      "cve": "CVE-2026-14534",
+      "ghsa": "GHSA-m6fh-58r7-x697",
+      "title": "Fickling safety checks can miss dangerous standard-library imports",
+      "description": "# Analysis\n\nThe fix adds `_posixsubprocess`, `site` and `atexit` to the blocklist (https://github.com/trailofbits/fickling/commit/e8408615b63adf034f891f653692ab9b51f0f5af).\n\n# Original report\n\n_posixsubprocess, site, and atexit are missing from UNSAFE_IMPORTS in fickle.py. This shares the same root cause as CVE-2026-22607 and GHSA-5cxw-w2xg-2m8h.\n\n_posixsubprocess.fork_exec:  C-level process spawner. check_safety() returns LIKELY_SAFE with 0 findings on 0.1.10.\n\nOvertlyBadEvals skips them because they're in likely_safe_imports (stdlib). UnsafeImports doesn't catch them because they're not in the denylist. SETITEMS pattern defeats UnusedVariables.\n\nPoC (tested against 0.1.10 from PyPI):\n\n#!/usr/bin/env python3\n\nimport sys\n\nfrom fickling.analysis import check_safety\nfrom fickling.fickle import UNSAFE_IMPORTS, Pickled\nimport fickling.fickle as op\n\n\nBYPASS_TARGETS = [\n    {\n        \"module\":",
+      "severity": "high",
+      "published": "2026-12-03T02:37:49+00:00",
+      "link": "https://github.com/advisories/GHSA-m6fh-58r7-x697"
+    },
+    {
+      "cve": "CVE-2026-141553",
+      "ghsa": "GHSA-x9x8-xcv7-5x5g",
+      "title": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
+      "description": "## Summary\n\n`termux-sync restore` extracts each archive into the parent of the directory that archive is supposed to hold. The containment check then compares members against that wider directory, so an archive declared as `usr_etc` or `usr_lib` can write anywhere under `$PREFIX`, including `$PREFIX/bin`.\n\nThis is a residual gap in the fix for GHSA-259w-wmqg-fp76 / CVE-2026-86046. The guards that advisory added all work. What survives is the choice of destination they are checked against.\n\n## Affected versions\n\nTested on:\n\n- Package version: `termux-sync` 1.3.6 installed from PyPI (`termux_sync-1.3.6-py3-none-any.whl`)\n- Repository commit: `054e6d88acf16c7d9b025846bcc2652b2975c68a` on main\n- Python: 3.12.16, where `tarfile.data_filter` is available\n- Dependencies: `rich==15.0.0`, `markdown-it-py==4.3.0`, `mdurl==0.1.2`, `Pygments==2.21.0`\n- OS: Debian in a container, non-root, no network",
+      "severity": "medium",
+      "published": "2026-12-03T02:36:05+00:00",
+      "link": "https://github.com/advisories/GHSA-x9x8-xcv7-5x5g"
+    },
+    {
+      "cve": "CVE-2026-141546",
+      "ghsa": "GHSA-wfmg-598x-58c5",
+      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+      "description": "## Summary\n\nThe three variant export tools build their output path by joining an unvalidated tool argument onto the output directory, so the write lands wherever that argument points. `KICAD_MCP_WORKSPACE_ROOT` does not contain it.\n\nBoth `variant` and `output_name` work. `variant` has a suffix appended (`_bom.csv`, `_gerber`), while `output_name` has none, so with `output_name` the caller controls the entire final path component.\n\nIt overwrote a pre-existing file outside the workspace root, wrote to an absolute path outside it, and created directories outside it with no KiCad installed at all.\n\nThis is the same class as GHSA-h93v-ccrj-58fw, which was fixed in 4.15.1, in a module that fix did not touch. PR #1720 changed only `src/kicad_mcp/project/creation.py` and two test files, and added no shared guard, so the pattern survives in 4.20.0.\n\n## Affected versions\n\nTested on:\n\n- Repository:",
+      "severity": "medium",
+      "published": "2026-12-03T02:28:48+00:00",
+      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5"
+    },
+    {
+      "cve": "CVE-2026-135390",
+      "ghsa": "GHSA-cqhp-ggp7-58qj",
+      "title": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "description": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass the listener's authentication requirements. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-ALO2G36N`\n\n### Details\n\nThe attacker must have completed an outbound connection initiated by the application, retain that connection's session secret, and be able to reach the application's listener. No credentials accepted by the listener are required.\n\nDuring DTLS 1.2 resumption, the listener looks up the peer-supplied session ID and accepts the returned session without checking which role created it. Client sessions are stored under a key derived from the remote ad",
+      "severity": "high",
+      "published": "2026-12-03T01:53:00+00:00",
+      "link": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
+    },
+    {
+      "cve": "CVE-2026-135389",
+      "ghsa": "GHSA-hhpj-h56m-9f2p",
+      "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "description": "### Summary\n\nPion DTLS saves resumable sessions before the original handshake has completed client authentication. An unauthenticated attacker can create an unfinished session and then resume it to bypass required client-certificate authentication. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-8ECSI13S`\n\n### Details\n\nAffected servers must enable a SessionStore, negotiate a certificate-based cipher suite, and require client certificates through RequireAnyClientCert or RequireAndVerifyClientCert. The same mechanism can bypass a rejecting VerifyConnection callback.\n\nThe server stores the session ID and master secret after processing ClientKeyExchange, before receiving and validating the client's Finished message and enforcing the final authentication checks.\n\n### Impact\n\nAn attacker can omit the client Certificate message, send ClientKeyExchange, and lea",
+      "severity": "critical",
+      "published": "2026-12-03T01:50:44+00:00",
+      "link": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p"
+    },
+    {
+      "cve": "CVE-2026-92542",
+      "ghsa": "GHSA-6m9p-4h64-m6vh",
+      "title": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "description": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec parameters which meets the following criteria:\n- UDP datagram\n- Destination port is the Swarm data-path port\n- Datagram starts with a VXLAN header for the VNI of an encrypted overlay network which any running container on the node is connected to\n\n### Impact\nAn unprivileged user on a Linux Swarm node can trivially inject forged Ethernet frames into an encrypted overlay network on another Linux Swarm node. \n\n### Patches\n\nThe issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8.2 or later.\n\n### Workarounds\nBlock userspace processes from sending UDP packets to the Swarm data-path por",
+      "severity": "medium",
+      "published": "2026-12-03T01:24:21+00:00",
+      "link": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-q5pw-pp6j-mvfc",
+      "title": "CredSweeper GitHub Action argument injection allows arbitrary command execution via --log_config",
+      "description": "### Summary\n\nThe CredSweeper GitHub Action passes user-controlled inputs into the CredSweeper CLI as raw arguments. An attacker who can influence those action inputs can inject `--log_config <malicious.yml>`, which makes CredSweeper load attacker-chosen logging configuration and pass it into Python's `logging.config.dictConfig(...)`. Because logging configuration supports callable factories through the `()` key, this leads to arbitrary command execution on the GitHub Actions runner.\n\nTested against the current upstream checkout:\n\n- repository: `https://github.com/Samsung/CredSweeper`\n- commit: `ed491f25ea4d6f766a0b3b89b5e0a5eb6dc01ae1`\n- version: `1.16.0`\n\nThis advisory scopes the affected range to `>= 1.11.6`, the first release containing the current composite GitHub Action form that passes `error` and `hashed` directly as raw CLI tokens.\n\nThe underlying `--log_config` execution sink al",
+      "severity": "high",
+      "published": "2026-12-03T01:22:37+00:00",
+      "link": "https://github.com/advisories/GHSA-q5pw-pp6j-mvfc"
+    },
+    {
+      "cve": "CVE-2026-10055",
+      "ghsa": "GHSA-2m57-xxmh-v696",
+      "title": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
+      "description": "### Impact\nA client that can reach the standard browser-facing `/services` messaging endpoint can invoke the `/services/request-service` RPC with an attacker-controlled URL. The Theia backend performs the HTTP request server-side via `BackendRequestFacade` (`packages/core/src/node/request/backend-request-facade.ts`) and returns the full response body, base64-encoded via `RequestContext.compress`, back to the caller.\n\nBecause the destination URL is neither validated nor allowlisted, this is a classic Server-Side Request Forgery (SSRF). In deployments where the Theia service connection is reachable by untrusted users, a remote attacker can:\n\n- Send HTTP requests to `localhost` or other backend-reachable hosts that are intentionally not exposed to the browser network boundary.\n- Read responses from internal HTTP endpoints (administrative interfaces, cloud instance metadata services, interna",
+      "severity": "high",
+      "published": "2026-12-03T01:14:23+00:00",
+      "link": "https://github.com/advisories/GHSA-2m57-xxmh-v696"
+    },
+    {
+      "cve": "CVE-2026-10054",
+      "ghsa": "GHSA-78g8-vm3p-97c6",
+      "title": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
+      "description": "### Impact\n\nThe Theia browser backend exposes privileged terminal RPC services over WebSocket (`/services/shell-terminal`, `/services/terminals/:id`) without service-level authentication or authorization. WebSocket origin validation in `@theia/core` is fail-open: connections are accepted when the `Origin` header is missing or when no `THEIA_HOSTS` allowlist is configured (the default).\n\nAdditionally, the Socket.IO integration replaces the trusted `Origin` header with a client-supplied `fix-origin` header, which an attacker can control or omit entirely.\n\nA foreign-origin webpage can exploit this to:\n1. Connect to the `/services` WebSocket namespace from a cross-origin context\n2. Open the `shell-terminal` RPC channel and invoke terminal creation\n3. Connect to the resulting terminal data channel\n4. Execute arbitrary commands and read their output\n\nThis affects both local development setups ",
+      "severity": "high",
+      "published": "2026-12-03T01:03:58+00:00",
+      "link": "https://github.com/advisories/GHSA-78g8-vm3p-97c6"
+    },
+    {
+      "cve": "CVE-2026-77132",
+      "ghsa": "GHSA-x5pg-547h-6r2p",
+      "title": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "description": "### Problem\nIt has been discovered that several AJAX routes used for the backend localization wizard failed to perform authorization checks. This allowed authenticated, low-privileged backend users to access information about records and content elements that fall outside of their permitted range.\n\nExploiting this vulnerability requires a low-privileged backend user account.\n\n### Solution\nUpdate to TYPO3 versions 10.4.60 ELTS, 11.5.54 ELTS, 12.4.49 ELTS, 13.4.35 LTS, 14.3.7 LTS.\n\n### Credits\nTYPO3 thanks core & security team member Oliver Hader, Antariksha Akhilesh sharma, “kei”, David Gómez Bru, Khương Anh, Miro Hatachi, Phan Long, HDWSec, and El Mostafa Noujad for reporting this issue, and to core member Benjamin Kott for fixing it.",
+      "severity": "medium",
+      "published": "2026-12-03T00:49:40+00:00",
+      "link": "https://github.com/advisories/GHSA-x5pg-547h-6r2p"
+    },
+    {
+      "cve": "CVE-2026-69180",
+      "ghsa": "GHSA-v7c9-gjc9-fv7g",
+      "title": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
+      "description": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All current versions (tested on v4.2.1) |\n| **CWE** | [CWE-345 — Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html) |\n| **Reported** | 2026-04-20 |\n\n---\n\n## Description\n\nThe Stripe payment gateway webhook handler accepts forged webhook payloads **without signature verification** when the webhook secret is not configured. Because the webhook secret is an optional field (not enforced by validation), an unauthenticated attacker can send a crafted `payment_intent.succeeded` webhook to mark any order as paid without making an actual payment.\n\n---\n\n## Root Cause",
+      "severity": "high",
+      "published": "2026-12-03T00:38:15+00:00",
+      "link": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
+    },
     {
       "cve": "CVE-2026-14535",
       "ghsa": "GHSA-cffv-grgg-g429",
@@ -780,132 +906,6 @@
       "severity": "medium",
       "published": "2026-12-01T18:35:11+00:00",
       "link": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
-    },
-    {
-      "cve": "CVE-2026-139998",
-      "ghsa": "GHSA-x8j4-g9rr-8j87",
-      "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "description": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the browser or on the server, depending on where route matching runs.",
-      "severity": "high",
-      "published": "2026-12-01T18:28:24+00:00",
-      "link": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87"
-    },
-    {
-      "cve": "CVE-2026-139999",
-      "ghsa": "GHSA-8wpx-2pj4-ggvx",
-      "title": "React Router: Cross-scheme CSRF bypass in Origin validation",
-      "description": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation depends on the application’s deployment, authentication cookie configuration, and use of server-side actions.",
-      "severity": "medium",
-      "published": "2026-12-01T18:27:30+00:00",
-      "link": "https://github.com/advisories/GHSA-8wpx-2pj4-ggvx"
-    },
-    {
-      "cve": "CVE-2026-139997",
-      "ghsa": "GHSA-7m2v-44vx-v55w",
-      "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
-      "description": "Improper redirect URL handling in React Router may allow applications using untrusted redirect destinations to send users to attacker-controlled websites, potentially facilitating phishing attacks.\n\n**Affected Modes:** Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation requires an application to use attacker-controlled input as a redirect destination.",
-      "severity": "medium",
-      "published": "2026-12-01T18:25:22+00:00",
-      "link": "https://github.com/advisories/GHSA-7m2v-44vx-v55w"
-    },
-    {
-      "cve": "CVE-2026-140003",
-      "ghsa": "GHSA-c4gv-fww2-jp3r",
-      "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. The `draft76` version's handshake involves the client sending two headers named `Sec-WebSocket-Key1` and `Sec-WebSocket-Key2`. A value is derived from each of these by extracting digits from them and dividing this value by the number of spaces in the header string. The derived values are each written into a buffer which is then hashed, and this process expects the values to fit inside 32 bits.\n\nIf the values are larger than 32 bits, this triggers an exception in Node's `Buffer` module and this causes the process to crash.\n\nTo mitigate thi",
-      "severity": "high",
-      "published": "2026-12-01T18:23:50+00:00",
-      "link": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r"
-    },
-    {
-      "cve": "CVE-2026-140016",
-      "ghsa": "GHSA-pf93-24xc-xgxc",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server.\n\nTo mitigate this, the parser bug has been fixed, and",
-      "severity": "critical",
-      "published": "2026-12-01T18:21:15+00:00",
-      "link": "https://github.com/advisories/GHSA-pf93-24xc-xgxc"
-    },
-    {
-      "cve": "CVE-2026-140004",
-      "ghsa": "GHSA-v36f-rjg3-3v46",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardised, particularly the `draft75` and `draft76` versions. There is a bug in the parsing of messages in these versions that can lead to the server duplicating received messages or crashing when a client sends a specific sequence of bytes over a connection being handled by this parser. No special conditions are required and the input message that triggers this behaviour is very short, so an attacker can easily crash a remote server.\n\nTo mitigate this, the parser bug has been fixed, and",
-      "severity": "critical",
-      "published": "2026-12-01T18:20:33+00:00",
-      "link": "https://github.com/advisories/GHSA-v36f-rjg3-3v46"
-    },
-    {
-      "cve": "CVE-2026-140005",
-      "ghsa": "GHSA-9g4r-f5gq-qjrr",
-      "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
-      "description": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content.\n\n### Details\n\nThis library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pong frame is received. These callbacks are stored in a JavaScript object and indexed on the ping message content. This means the remote peer can invoke Object properties by sending a pong frame whose payload is the name of an Object method, for example `hasOwnProperty`. If the message names a field whose value is not a function, and the local peer never sent a ping with that content, then the local peer will attempt to call a non-function value, producing an error that crashes the process on Node.js v22 and below.\n\n### Proof of concept\n\nGiven a server running `websocket-driver`:\n\n```js\nconst net",
-      "severity": "high",
-      "published": "2026-12-01T18:19:11+00:00",
-      "link": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr"
-    },
-    {
-      "cve": "CVE-2026-140011",
-      "ghsa": "GHSA-5qm2-87xf-x3ff",
-      "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
-      "description": "### Summary\n\nAn unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash.\n\n### Details\n\n[permessage-deflate][pmd-ruby] is used to add support for [compression extensions][pmd] to [websocket-driver][wd-ruby], [faye-websocket][fw-ruby] and other libraries based on these packages. A client with this extension activated can compress a very large message consisting of one byte repeated many times to around 1/1,000 of its original size before sending it to the server. Upon receiving such a message, the server will decompress it, and thereby allocate a buffer 1,000 times larger than the received WebSocket frame. The client may abuse this to cause the server to allocate such much that it runs out of memory and crash",
-      "severity": "high",
-      "published": "2026-12-01T18:18:31+00:00",
-      "link": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff"
-    },
-    {
-      "cve": "CVE-2026-140103",
-      "ghsa": "GHSA-vp89-2qrg-8fwc",
-      "title": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "description": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body containing a complete second HTTP request.\n\nWhen a body-parser 1.x parser declined the declared media type, it has already assigned a truthy `req.body` but has not consumed the stream. `fixRequestBody` serializes that empty body, changes the upstream `Content-Length`, and writes it. `httpxy` subsequently pipes the still-live request stream into the same upstream request. The backend consumes the synthesized body at the declared length and parses the attacker's withheld bytes as a second request on the persistent connection.\n\nThat second request bypasses the gateway's route filter, explicit `/ad",
-      "severity": "medium",
-      "published": "2026-12-01T18:15:48+00:00",
-      "link": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc"
-    },
-    {
-      "cve": "CVE-2026-140009",
-      "ghsa": "GHSA-37g9-w4hg-h9qr",
-      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
-      "description": "### Impact\n\nA malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM.\n\n### Proof of concept\n\n```js\nimport { WebSocket, WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({ port: 0 }, function () {\n  const data = Buffer.alloc(125);\n  const { port } = wss.address();\n  const ws = new WebSocket(`ws://localhost:${port}`);\n\n  ws.on('open', function () {\n    ws.pause();\n\n    (function ping() {\n      ws.ping(data, function (err) {\n        if (err) return;\n        ping();\n      });\n    })();\n  });\n\n  ws.on('error', console.error);\n  ws.on('close', function (code, reason) {\n    console.log(`client close - code: ${code} reason: ${reason.toString()}`);\n  });\n});\n\nwss.on('connection', function (ws) {\n  ws.on('error', console.e",
-      "severity": "high",
-      "published": "2026-12-01T18:12:48+00:00",
-      "link": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
-    },
-    {
-      "cve": "CVE-2026-140006",
-      "ghsa": "GHSA-c859-jr93-m5j4",
-      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
-      "description": "### Summary\n\n`minimatch.escape()` is documented to \"Escape all magic characters in a glob pattern, so that it will only ever match literal strings.\" (README, section `minimatch.escape(pattern, options = {})`). In minimatch 11.0.5 (latest release; `main` is at the `v11.0.5` tag, commit `ea0a4a6`) four classes of input break that contract:\n\n1. A leading `!` is left unescaped. `escape('!secret.txt')` returns `'!secret.txt'`, which is a negated pattern. It matches every path except `secret.txt`, for example `passwd`. This holds in POSIX mode and in `windowsPathsNoEscape` mode.\n2. A leading `#` is left unescaped. `escape('#notes.md')` returns `'#notes.md'`, which is a comment pattern. It matches nothing, including `#notes.md`. This holds in both modes.\n3. An escaped backslash does not survive brace expansion. For the user text `x\\*` (x, backslash, star), `escape()` returns `x\\\\\\*`. Alone, tha",
-      "severity": "medium",
-      "published": "2026-12-01T18:06:47+00:00",
-      "link": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
-    },
-    {
-      "cve": "CVE-2026-140007",
-      "ghsa": "GHSA-hqmv-qgp3-jx75",
-      "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-      "description": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `minimatch()` function can therefore be terminated with a few very small inputs.\n\n## Root cause\n\nCommit `52d2aecceb71dae7f1b19675e74e044eb472c1e6` changed `minimatch()` to store each compiled object in a 256-entry `Map`. The key includes the complete pattern and options, so unique attacker-controlled patterns create distinct retained entries. There is no total cache-weight or per-entry expansion limit below the existing `braceExpandMax` default of 100,000.\n\nThe cache first ships in 11.0.3. Version 11.0.1 is a confirmed negative control.\n\n## Proof of concept\n\nInstall minimatch 11.0.4, save as `po",
-      "severity": "medium",
-      "published": "2026-12-01T18:05:29+00:00",
-      "link": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75"
-    },
-    {
-      "cve": "CVE-2026-140008",
-      "ghsa": "GHSA-cf2h-pxjq-68xw",
-      "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
-      "description": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with a single row. It runs in `new Minimatch`, so any uncached pattern pays it.\n\n**Measured** on 11.0.6 with a pattern of `*` parts joined by `/`: 1000 parts 22 ms, 2000 parts 72 ms, 4000 parts 190 ms, 8000 parts 805 ms (about 4× per doubling). Extrapolated to the 64 KB pattern limit (~32,000 parts), one compile blocks for roughly 13 s. A leading brace group of distinct words multiplies the rows and the cost.\n\n**Suggested fix.** Build merge keys incrementally (or hash per position) instead of joining the full row at each position, or skip merging when there is only one row; and count the work agai",
-      "severity": "high",
-      "published": "2026-12-01T18:00:15+00:00",
-      "link": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
-    },
-    {
-      "cve": "CVE-2026-140010",
-      "ghsa": "GHSA-9wmg-23wv-h297",
-      "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
-      "description": "## Summary\n\nhtml-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/. A large ignore block without a matching tag makes the greedy prefix rescan the content, so the public minify() API takes about 89 seconds for 256 KB.\n\nA second expression with the same flaw, `/^(\\s*)[\\s\\S]?(\\s)$/`, splits whitespace off matches of `ignoreCustomFragments`. A long whitespace run inside such a fragment triggers it with default options, since the default fragments cover `<? … ?>` and `<% … %>` (64 KB: about 3.3 s).\n\n## Affected component and version\n\n- Repository: `j9t/html-minifier-next`\n- Affected version(s): Affected version(s): all releases up to and including 9.1.1\n- Component: src/htmlminifier.js:691 (`RE_LAST_HTML_TAG`), :1795 (exec on `htmlmin:ignore` content, requires `collapseWhitespace`); src/htmlminifier.js:1279 (whitespace split",
-      "severity": "high",
-      "published": "2026-12-01T17:56:57+00:00",
-      "link": "https://github.com/advisories/GHSA-9wmg-23wv-h297"
     }
   ]
 }
