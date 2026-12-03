@@ -1,12 +1,210 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-02T18:36:58+00:00",
+  "fetched_at": "2026-12-03T00:37:40+00:00",
   "window_days": 3,
-  "window_start": "2026-11-30",
-  "window_end": "2026-12-02",
+  "window_start": "2026-12-01",
+  "window_end": "2026-12-03",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-14535",
+      "ghsa": "GHSA-cffv-grgg-g429",
+      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
+      "description": "# Analysis\n\nThe issue was confirmed and resolved in https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d. Users are affected when running the `MLAllowlist` analysis pass _after_ another pass within the same analysis context, in which case it would fail to flag non-allowlisted imports. \n\nThis fix makes `MLAllowlist` functional again, and opt-in as originally intended, after upgrading to fix. If it is needed to scan ML pickles with an import allowlist, update calls to `check_safety()` to pass `MLAllowlist` in the `analyzer` parameter:\n\n```python\npickled = Pickled([ ... ])\nanalyzer = Analyzer([MLAllowlist()])\nres = check_safety(pickled, analyzer=analyzer)\n```\n\n# Original report\n\nUnsafeImportsML.analyze() unconditionally calls context.shorten_code(node) on every import, even ones it doesn't flag. MLAllowlist.analyze() then sees already_reported=True and ski",
+      "severity": "high",
+      "published": "2026-12-03T00:34:32+00:00",
+      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429"
+    },
+    {
+      "cve": "CVE-2026-142608",
+      "ghsa": "GHSA-rxm2-55pg-68q6",
+      "title": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
+      "description": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization buffer, so the value sent to MongoDB is whatever the previous command left at that offset. Request bodies, cookies and Express 4 query strings can all produce such an object. sanitizeFilter doesn’t catch it because it has no $ keys.\n\n### Details\n\n`lib/helpers/isBsonType.js` returned true for any object whose `_bsontype` matched. This led to three problems:\n\n1. Queries by id replay another request’s id. findById(forged) sends the `_id` from the last command with the same layout, such as another request’s `findById` on the same collection. Likewise, `findByIdAndDelete(forged)` and `findByIdAndUpda",
+      "severity": "low",
+      "published": "2026-12-03T00:29:57+00:00",
+      "link": "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
+    },
+    {
+      "cve": "CVE-2026-142611",
+      "ghsa": "GHSA-cq3g-fj94-c8p3",
+      "title": "Laravel: Empty array key validation bypass",
+      "description": "When validated input contains an array element whose key is an empty string, such as `{\"items\": {\"\": {\"name\": \"...\"}}}` in a JSON request, the rules attached to `items.*` are never applied to that element. `ValidationRuleParser` already matches empty segments with `[^\\.]*`, but `ValidationData::extractValuesForWildcards()` and `Validator::getExplicitKeys()` still use `[^\\.]+`, so the element is never gathered and wildcard parameters such as `required_if:users.*.role,admin` are not resolved for it. Rules like `Rule::forEach()` or `array:name,qty` on `items.*` are silently skipped for that element.",
+      "severity": "medium",
+      "published": "2026-12-03T00:16:13+00:00",
+      "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3"
+    },
+    {
+      "cve": "CVE-2026-142612",
+      "ghsa": "GHSA-8h64-cpq2-9h2g",
+      "title": "Laravel: Denial of service via crafted JSON request body",
+      "description": "A specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory while it handles the request. An unauthenticated attacker can send a small number of these requests at once to use up every PHP worker and take the application offline.",
+      "severity": "high",
+      "published": "2026-12-03T00:09:18+00:00",
+      "link": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g"
+    },
+    {
+      "cve": "CVE-2026-142594",
+      "ghsa": "GHSA-r243-pfwh-7rpx",
+      "title": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
+      "description": "## Summary\n\n`Rack::Multipart::Parser.parse_boundary` locates the multipart boundary by matching `boundary=` anywhere in the `Content-Type` header with a regular expression, rather than parsing the header's parameters. The matched value is also cut at the first `\"`, `;`, or `,` even inside a quoted-string, and surrounding whitespace is kept. Rack therefore derives a boundary from headers in which a conforming parser (RFC 9110 Section 8.3.1, as implemented by Go's `mime.ParseMediaType`, Python's `email` package, and WAF engines built on them) finds a different boundary or none at all. An attacker can choose such a header and lay out a body that an inspecting intermediary and Rack read as different sets of parts.\n\n## Details\n\nThe boundary is extracted with:\n\n```ruby\nMULTIPART = /\\Amultipart\\/.*?#{NOT_AFTER_TOKEN_CHAR}boundary(\\s*)=\"?([^\";,]+)\"?/ni\n```\n\nThis has three consequences:\n\n* `bound",
+      "severity": "low",
+      "published": "2026-12-03T00:08:43+00:00",
+      "link": "https://github.com/advisories/GHSA-r243-pfwh-7rpx"
+    },
+    {
+      "cve": "CVE-2026-141554",
+      "ghsa": "GHSA-xhqj-2fcc-8vf7",
+      "title": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
+      "description": "### Summary\n\n`SandboxShellTool(ignore=[...])` refuses a command when a path written in the command matches an ignore pattern. It does not look at files a program finds by itself. `readonly=True` allows `grep` and `diff`, and with `-r` they open every file under a directory, so `grep -r KEY .` prints the contents of `.env`, `*.key` and `secrets/**` while `cat .env` is refused.\n\nThe docs cover part of this. `website/docs/user-guide/tools/local_shell.mdx:112` says: \"`ignore` checks only the literal path words of the command. [...] A program that opens paths on its own (`sh -c`, `find`) is not covered; use an isolated backend for that.\" Both examples in that note are programs `readonly=True` does not allow. The built-in read-only list contains `grep`, `egrep`, `fgrep` and `diff` (`ag2/tools/sandbox/filter.py:25-43`), the same page recommends `grep -r --include='*.py'` in restricted mode (lin",
+      "severity": "low",
+      "published": "2026-12-02T23:55:12+00:00",
+      "link": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7"
+    },
+    {
+      "cve": "CVE-2026-142590",
+      "ghsa": "GHSA-frgv-948x-h96g",
+      "title": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
+      "description": "## Summary\n\nThe fix for CVE-2026-26962 was incomplete. `Rack::Multipart::Parser` can still place a raw carriage return or line feed from a multipart part header into a parameter name in the application's params hash:\n\n* In Rack 3.1.16+ and 3.2, the parser unfolds folded (obs-fold) `Content-Type` and `Content-Disposition` values but not `Content-ID`. When a part has no usable `Content-Disposition` header, the part's name is taken from `Content-ID`, so a folded `Content-ID` value yields a parameter name containing CRLF.\n* In Rack 2.2, the quoted-string pattern used to extract header parameter values matches across line breaks, so a quoted `name` or `filename` containing CRLF is accepted as is, and a bare CR is accepted in a `Content-Type` value.\n\nIn both cases this is the same weakness as CVE-2026-26962, reached through a header or pattern the earlier fix did not cover.\n\n## Details\n\n### Ra",
+      "severity": "medium",
+      "published": "2026-12-02T23:38:48+00:00",
+      "link": "https://github.com/advisories/GHSA-frgv-948x-h96g"
+    },
+    {
+      "cve": "CVE-2026-135393",
+      "ghsa": "GHSA-qpgj-64qg-5m4r",
+      "title": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "description": "### Summary\n\nPion DTLS could repeatedly process a client's certificate flight while waiting for the client's Finished message.\nA malicious client could withhold Finished and send additional handshake traffic, causing the server to repeat certificate processing and cryptographic verification for the same handshake. Repeated or concurrent attempts could consume excessive CPU resources and reduce service availability.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `E9EALMAT`.\n\n### Details\n\nThe server's handshake state machine did not distinguish between successfully processing the client's certificate flight and completing the handshake.\n\nWhile waiting for Finished, additional incoming handshake traffic could cause the server to revisit cached Certificate, ClientKeyExchange, and CertificateVerify messages. This repeated work could include certificate parsing, handshake signature verifi",
+      "severity": "medium",
+      "published": "2026-12-02T23:35:08+00:00",
+      "link": "https://github.com/advisories/GHSA-qpgj-64qg-5m4r"
+    },
+    {
+      "cve": "CVE-2026-135391",
+      "ghsa": "GHSA-jp25-wc3w-p9xp",
+      "title": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "description": "### Summary\n\nPion DTLS did not limit the size of RSA public keys in peer certificates before performing signature verification. A remote peer could provide a certificate containing an unusually large RSA modulus and trigger expensive cryptographic operations, causing excessive CPU consumption.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `3X1BUF5Y`.\n\n### Details\n\nThe vulnerable implementation parsed peer certificates and passed their RSA public keys directly to handshake signature verification without checking the modulus size.\n\nAn attacker does not need to generate a corresponding RSA private key or provide a valid handshake signature. A certificate containing a large, attacker-chosen public modulus and an invalid signature is sufficient to trigger expensive verification before rejection.\nThe affected paths include verification of ServerKeyExchange and CertificateVerify. Peer cer",
+      "severity": "medium",
+      "published": "2026-12-02T22:40:03+00:00",
+      "link": "https://github.com/advisories/GHSA-jp25-wc3w-p9xp"
+    },
+    {
+      "cve": "CVE-2026-64671",
+      "ghsa": "GHSA-7w94-hxwm-gg99",
+      "title": "Waline: UserList stored XSS via unescaped commenter fields",
+      "description": "### Summary\n\nThe `@waline/client` `UserList` widget builds its DOM by concatenating server-returned commenter fields directly into `root.innerHTML` with no HTML escaping.\n\nThe commenter `nick` and `link` are stored and returned verbatim by the server (only the comment body is sanitized), and the `link` field is never sent to the spam filter.\n\nSo an unauthenticated visitor who posts a comment with `link = x\"><img src=x onerror=...>` achieves stored cross-site scripting that executes, with no interaction, in the browser of every visitor to a page that embeds the UserList widget.\n\n### Details\n\n`packages/client/src/widgets/userList.ts:106-133` builds `root.innerHTML` by concatenating `user.nick` (as element content at :117 and in the `aria-label`/`alt` attributes), `user.link` (in the `<a href>` and as content at :125), `user.avatar`, and `user.label`, all with no escaping. A commenter `link",
+      "severity": "high",
+      "published": "2026-12-02T22:34:40+00:00",
+      "link": "https://github.com/advisories/GHSA-7w94-hxwm-gg99"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-vf52-ppm4-c35w",
+      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
+      "description": "## Summary\n\nThe OTLP/HTTP and OTLP/gRPC receive paths decode zstd-compressed requests without limiting the decoder's history window. A sender declares that window in a single header byte, and the decoder allocates it before producing any output. A tiny (about 10-byte) request can therefore make the collector allocate about 0.5 GiB of memory. Repeated requests can exhaust memory and crash the collector. No credentials are required on gRPC, even when receiver authentication is configured; HTTP requires passing authentication when enabled.\n\nUsers are only affected if their application collector config includes a component that serves requests through `confighttp` or `configgrpc`, such as an `otlp` receiver with the `http` or `grpc` protocol. For HTTP, zstd must be among the accepted `compression_algorithms`, which it is by default (`[\"\", \"gzip\", \"zstd\", \"zlib\", \"snappy\", \"deflate\", \"lz4\"]`)",
+      "severity": "high",
+      "published": "2026-12-02T22:26:24+00:00",
+      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w"
+    },
+    {
+      "cve": "CVE-2026-142550",
+      "ghsa": "GHSA-hfm2-66rr-3mcf",
+      "title": "JWTKit: Unauthenticated denial of service when parsing malicious JWT headers",
+      "description": "### Summary\nJWTKit can crash while parsing a JWT header containing an extremely large integer value.\n\nWhen decoding header fields, the library parses JSON numbers as Double and converts integral values to Int without checking whether the value fits into the valid Int range. A header containing a value such as 1e300 causes a Swift runtime trap.\n\nBecause JWT headers are parsed before signature verification, an attacker can crash the application by sending a specially crafted JWT without requiring a valid signature.\n\n### Details\n`JWTKeyCollection.verify()` parses the JWT header before selecting a signer and verifying the token signature.\n\nThe header is decoded by `JWTParser.parseHeader()`, which deserializes the JSON into JWTHeader. During this process, `JWTHeaderField.init(from:)` decodes JSON numbers as Double and converts integral values to Int without validating that they fit within the",
+      "severity": "high",
+      "published": "2026-12-02T22:08:55+00:00",
+      "link": "https://github.com/advisories/GHSA-hfm2-66rr-3mcf"
+    },
+    {
+      "cve": "CVE-2026-142549",
+      "ghsa": "GHSA-pfgx-7g34-46fm",
+      "title": "JWTKit: X.509 validation time controlled by unauthenticated JWT payload (certificate expiration bypass)",
+      "description": "### Summary\n X5CVerifier.verifyJWS() decodes ValidationTimePayload.signedDate before verifying the JWS signature and uses it as fixedExpiryValidationTime during X.509 certificate validation.\n\nSince signedDate originates from an unauthenticated payload, an attacker can backdate certificate validation and bypass certificate expiration if they possess the private key of an expired, previously trusted certificate.\n\n### Details\nAffected Code\n* Sources/JWTKit/X5C/X5CVerifier.swift (certificate validation order)\n* Sources/JWTKit/X5C/ValidationTimePayload.swift\n\nThe verification flow is:\n1. Parse JWT\n2. Decode payload\n3. Read signedDate\n4. Validate X.509 chain using signedDate\n5. Verify JWS signature\n\nThis allows untrusted input to influence a security decision before authentication.\n\n### PoC\nCertificate:\n```\nNot After: 2025-01-01\nCurrent date: 2026-06-01\n```\nJWT payload:\n```\n{\n  \"sub\": \"attacke",
+      "severity": "medium",
+      "published": "2026-12-02T22:05:14+00:00",
+      "link": "https://github.com/advisories/GHSA-pfgx-7g34-46fm"
+    },
+    {
+      "cve": "CVE-2026-142551",
+      "ghsa": "GHSA-gxx9-vxm7-hgrq",
+      "title": "JWTKit: Missing aud validation in Apple/Google/Microsoft identity tokens can enable cross-client authentication bypass",
+      "description": "### Summary\n\n`AppleIdentityToken`, `GoogleIdentityToken`, and `MicrosoftIdentityToken` validate a signed ID token's issuer and expiry, but do not validate that the `aud` claim is intended for the current application.\n\nThis allows cross-client ID token reuse when an application relies on JWTKit's built-in vendor token verification as complete authentication. An attacker can obtain a legitimate Apple/Google/Microsoft ID token for an attacker-controlled OAuth/OIDC client and submit it to a different application using the same provider keys. JWTKit accepts the token even though its `aud` identifies the attacker's client, not the victim application.\n\nThe exact account-level impact depends on how the application maps provider identities, but the security boundary is already broken once a token issued for another relying party is accepted as a verified login token.\n\n### Details\n\n`JWTSigner.veri",
+      "severity": "high",
+      "published": "2026-12-02T21:55:43+00:00",
+      "link": "https://github.com/advisories/GHSA-gxx9-vxm7-hgrq"
+    },
+    {
+      "cve": "CVE-2026-135392",
+      "ghsa": "GHSA-jm57-r6vj-mwg9",
+      "title": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
+      "description": "### Summary\n\nPion DTLS retained handshake messages in an append-only cache without a limit on entry count or total memory consumption. The cache continued accepting entries after handshake completion.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `AMMUN4CQ`.\n\n### Details\n\nThe handshake cache copied and retained each submitted message without deduplicating entries or enforcing a memory budget. Cached messages remained allocated for the lifetime of the connection.\n\nMemory growth could occur through incoming handshake messages and repeated caching of outgoing handshake retransmissions. Completing the handshake did not stop further cache insertions.\nThe fragment reassembly buffer's size limit did not prevent this vulnerability: completed messages were moved into a separate cache whose aggregate size was unrestricted.\n\n### Impact\n\nAn attacker able to deliver suitable DTLS traffic to an ",
+      "severity": "high",
+      "published": "2026-12-02T21:41:08+00:00",
+      "link": "https://github.com/advisories/GHSA-jm57-r6vj-mwg9"
+    },
+    {
+      "cve": "CVE-2026-85400",
+      "ghsa": "GHSA-8jw7-8qw5-gqr3",
+      "title": "TYPO3 CMS Lowlevel permits unauthorized configuration changes through Scheduler",
+      "description": "### Problem\nBackend administrators without system maintainer privileges were able to schedule any of the configuration:remove, configuration:set, and configuration:show commands. This allowed them to modify arbitrary system configuration, which is normally limited to system maintainers. As a consequence, this allowed them, for example, to gain system maintainer privileges or cause a denial of service.\n\nExploiting this vulnerability requires an administrator-level backend user account.\n\n### Solution\nUpdate to TYPO3 version 14.3.7 LTS that fixes the problem described.\n\nExisting scheduler tasks which are configured to execute one of the mentioned configuration:* commands no longer work. Use alternative execution methods to perform scheduled configuration updates, e.g. by implementing custom cronjobs.\n\n### Credits\nTYPO3 thanks Tharsanan Kurukulasingam for reporting this issue, and security m",
+      "severity": "high",
+      "published": "2026-12-02T21:21:36+00:00",
+      "link": "https://github.com/advisories/GHSA-8jw7-8qw5-gqr3"
+    },
+    {
+      "cve": "CVE-2026-141544",
+      "ghsa": "GHSA-c3rg-jwq9-3233",
+      "title": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force",
+      "description": "### Impact\nApps using an Email or Phone OTP provider could allow an unauthenticated caller unlimited attempts at guessing a verification code.\n\nExposure depends on the length of the code the provider generates. Short numeric codes (fewer than 8 digits) are reachable by brute force within their lifetime; longer ones are much less so.\n\n### Patches\nUpgrading to v0.0.95 closes the attack vector with no further changes required.\n\n### Workarounds\nIf unable to patch, ensuring `generateVerificationToken` returns a minimum 8 digit code greatly reduces risk.",
+      "severity": "high",
+      "published": "2026-12-02T21:14:18+00:00",
+      "link": "https://github.com/advisories/GHSA-c3rg-jwq9-3233"
+    },
+    {
+      "cve": "CVE-2026-14967",
+      "ghsa": "GHSA-h359-45mw-f872",
+      "title": "BBOT workflow downloads can write outside of the configured output directory",
+      "description": "BBOT's `github_workflows` module could be induced to write a downloaded artifact outside its configured output directory: its path-containment check did not resolve `..`, so a crafted `CODE_REPOSITORY` URL could traverse out of the intended folder. The write is bounded to two directory levels above the output location and its target is determined by the operator's configuration, not the attacker.",
+      "severity": "low",
+      "published": "2026-12-02T21:11:20+00:00",
+      "link": "https://github.com/advisories/GHSA-h359-45mw-f872"
+    },
+    {
+      "cve": "CVE-2026-64858",
+      "ghsa": "GHSA-6v6c-4cxg-cc93",
+      "title": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
+      "description": "### Summary\nAn unauthenticated information-disclosure vulnerability exposes all vulnerability scan reports served by the operator. The /report/ HTTP endpoint mounts a raw http.FileServer over the reports directory (default /reports) with no authentication, authorization, or middleware. Any client that can reach the operator's HTTP port (default 8080) can list and download every JSON vulnerability report, disclosing CVE IDs, affected package names/versions, and container image identifiers for every workload scanned in the cluster.\n\n### Details\nIn main.go, the report directory is served directly by Go's standard file server:\n\n- Line 39: http.FileServer(http.Dir(vuln.OperatorConfig.ReportsDir)) builds a handler that recursively serves every file under the configured reports directory (default /reports).\n- Line 43: this handler is registered under /report/ via http.Handle on the default net/",
+      "severity": "medium",
+      "published": "2026-12-02T21:07:09+00:00",
+      "link": "https://github.com/advisories/GHSA-6v6c-4cxg-cc93"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-m6xr-c2x3-g93f",
+      "title": "Malicious code in mrbios (PyPI)",
+      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of mrbios were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
+      "severity": "high",
+      "published": "2026-12-02T21:05:44+00:00",
+      "link": "https://github.com/advisories/GHSA-m6xr-c2x3-g93f"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-298x-3jqf-3wvc",
+      "title": "Malicious code in magique-ai (PyPI)",
+      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique-ai were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully\ncharacterized here. See the linked references for detailed analysis and indicators of compromise.",
+      "severity": "high",
+      "published": "2026-12-02T21:04:40+00:00",
+      "link": "https://github.com/advisories/GHSA-298x-3jqf-3wvc"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-qmjc-65wp-7v34",
+      "title": "Malicious code in magique (PyPI)",
+      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
+      "severity": "high",
+      "published": "2026-12-02T20:48:19+00:00",
+      "link": "https://github.com/advisories/GHSA-qmjc-65wp-7v34"
+    },
     {
       "cve": "CVE-2026-140230",
       "ghsa": "GHSA-xm6h-2993-3ch9",
@@ -708,204 +906,6 @@
       "severity": "high",
       "published": "2026-12-01T17:56:57+00:00",
       "link": "https://github.com/advisories/GHSA-9wmg-23wv-h297"
-    },
-    {
-      "cve": "CVE-2026-85393",
-      "ghsa": "GHSA-2g46-22mc-6gwp",
-      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
-      "description": "### Summary\nRSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows signatures to be forged for an arbitrary message without the private key. This is an incomplete fix of CVE-2026-33894. Fixed in node-forge 1.4.1.\n\n### Details\nIn `lib/rsa.js`, `key.verify()` with the default `RSASSA-PKCS1-V1_5` scheme removes the padding, parses the recovered DigestInfo with `asn1.fromDer()` and checks it with `asn1.validate()` against `digestInfoValidator`. The fix for CVE-2026-33894 (GHSA-ppp5-5v6c-4jwp) added a check on the element count of the outer DigestInfo SEQUENCE only. `asn1.validate()` ignores extra children of the nested DigestAlgorithm SEQUENCE, so elements placed ",
-      "severity": "high",
-      "published": "2026-12-01T17:53:12+00:00",
-      "link": "https://github.com/advisories/GHSA-2g46-22mc-6gwp"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-f858-585q-v7xp",
-      "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
-      "description": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary.\n\nThe FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network.\n\n### Patches\n\nFlexViz 0.1.0b5 loads plotly.js 4.1.1, which bun",
-      "severity": "high",
-      "published": "2026-12-01T17:41:14+00:00",
-      "link": "https://github.com/advisories/GHSA-f858-585q-v7xp"
-    },
-    {
-      "cve": "CVE-2026-63194",
-      "ghsa": "GHSA-pmw7-2mfv-4592",
-      "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
-      "description": "### Impact\nInsufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write.\n\n### Patches\nPatches should be applied to bahmnicore-omod versions 0.93 and above.\n\n### Workarounds\n1. On the ingress-controller or proxy block/restrict access to /openmrs/ws/rest/v1/bahmnicore/admin/upload/* onto trusted IP addresses. \n2. Until application of the patched version, remove access to Bahmni frontend \"Admin Page\" and also review list of user access, although the backend API is still exposed. \n3. Audit Access: Review and restrict access to the Admin CSV import to only essential personnel. \n4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access and file-upload endpoints.",
-      "severity": "high",
-      "published": "2026-12-01T17:30:00+00:00",
-      "link": "https://github.com/advisories/GHSA-pmw7-2mfv-4592"
-    },
-    {
-      "cve": "CVE-2026-63192",
-      "ghsa": "GHSA-cg9w-r5g6-cxq5",
-      "title": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "description": "### Impact\nAn attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data.  \n\n\n### Patches\nShould be applied to bahmnicore-omod 0.93 and above.\n\n### Workarounds\n1. If a particular implementation is not using the \"High Risk Patients\" search query, then remove the global property \"emrapi.sqlSearch.highRiskPatients\".\n2. If deployment is done only targeted users within a specific network, restrict access only for trusted IP addresses.\n3. Audit Access: Review and restrict access to the SQL Search to only essential personnel.\n4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access.",
-      "severity": "high",
-      "published": "2026-12-01T17:22:16+00:00",
-      "link": "https://github.com/advisories/GHSA-cg9w-r5g6-cxq5"
-    },
-    {
-      "cve": "CVE-2026-137199",
-      "ghsa": "GHSA-ghv9-86vm-4v8m",
-      "title": "cross-spawn: Command injection on Windows when spawning batch files",
-      "description": "### Impact\n\nOn Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it.\n\nA batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second time. `cross-spawn` only accounted for that second parse when the batch file was an npm cmd-shim located in `node_modules/.bin`. For any other batch file, such as `npm.cmd`, globally installed package shims or user batch files, a crafted argument could break out of its quotes and run arbitrary commands:\n\n```js\nconst spawn = require('cross-spawn');\n\n// Runs calc.exe on Windows\nspawn.sync('npm', ['\" & calc & \"']);\n```\n\nThe following were also affected:\n\n- Batch file detection could be bypassed with trailing dots or spaces in the command name (e.g. `tool.bat `), which Windows strips, similar to N",
-      "severity": "critical",
-      "published": "2026-12-01T02:58:48+00:00",
-      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
-    },
-    {
-      "cve": "CVE-2026-137200",
-      "ghsa": "GHSA-v775-f652-7rv6",
-      "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
-      "description": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout fires, the socket emits an error event with no listener attached, causing the Node.js process to crash with an **uncaught exception**.\n\n### Proof of concept\n\n```js\nimport net from \"node:net\";\nimport http from \"node:http\";\nimport { Server } from \"engine.io\";\n\n// Start a vulnerable Engine.IO server\nconst engine = new Server();\nconst server = http.createServer();\nengine.attach(server);\n\nserver.listen(3000, () => {\n  console.log(\"Vulnerable server listening on port 3000\");\n\n  // Attacker: Send an invalid upgrade request and disconnect abruptly\n  const socket = net.connect(3000, () => {\n    socket.w",
-      "severity": "high",
-      "published": "2026-12-01T02:56:43+00:00",
-      "link": "https://github.com/advisories/GHSA-v775-f652-7rv6"
-    },
-    {
-      "cve": "CVE-2026-137181",
-      "ghsa": "GHSA-637h-v79h-mvqf",
-      "title": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
-      "description": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\n3. One of the following occurs:\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancellin",
-      "severity": "high",
-      "published": "2026-12-01T02:54:09+00:00",
-      "link": "https://github.com/advisories/GHSA-637h-v79h-mvqf"
-    },
-    {
-      "cve": "CVE-2026-139995",
-      "ghsa": "GHSA-2rq8-3rm6-2w8f",
-      "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
-      "description": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nIn Framework Mode, exposure requires server-side rendering with lazy route discovery enabled. In the RSC modes, affected processing can also occur when handling RSC data requests.",
-      "severity": "high",
-      "published": "2026-12-01T02:39:03+00:00",
-      "link": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f"
-    },
-    {
-      "cve": "CVE-2026-139996",
-      "ghsa": "GHSA-qhgm-jj2j-75wj",
-      "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
-      "description": "A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability.\n\n**Affected Modes:** Framework.\n\nExploitation requires attacker influence over serialized data processed by the affected decoder.",
-      "severity": "high",
-      "published": "2026-12-01T02:36:18+00:00",
-      "link": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj"
-    },
-    {
-      "cve": "CVE-2026-139994",
-      "ghsa": "GHSA-mjj8-rxh9-q8f5",
-      "title": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
-      "description": "React Router’s unstable React Server Components support contains a cross-site scripting vulnerability when rendering redirects containing untrusted input, potentially allowing JavaScript execution in the application’s origin.\n\n**Affected Modes:** RSC Data (unstable) and RSC Framework (unstable).\n\nExploitation requires an application to use attacker-controlled input as a redirect destination during server-side HTML rendering.",
-      "severity": "medium",
-      "published": "2026-12-01T02:31:25+00:00",
-      "link": "https://github.com/advisories/GHSA-mjj8-rxh9-q8f5"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-4whp-jx7j-xvrm",
-      "title": "Hugo highlight wrapperClass option allows stored cross-site scripting",
-      "description": "### Summary\n\nThe `wrapperClass` option of the built-in `highlight` shortcode (and the `transform.Highlight` template function) was written unescaped into the wrapping `<div class=\"...\">`, allowing a content author to inject arbitrary HTML/JavaScript into the rendered page.\n\n### Details\n\n`markup/highlight/highlight.go` (`writeDivStart`) wrote `wrapperClass` directly between `class=\"` and `\"`, while all other attribute values were HTML-escaped. Because the shortcode's options string is decoded into the highlight config, any content author can set `wrapperClass`. The Goldmark `unsafe` setting does not apply, as the value never passes through the Markdown HTML renderer. Markdown code fences are not affected.\n\nFixed by HTML-escaping the value.\n\n### Proof of concept\n\nA content author on a multi-author site adds a `highlight` shortcode to a page with a `wrapperClass` option value that closes th",
-      "severity": "medium",
-      "published": "2026-12-01T02:24:46+00:00",
-      "link": "https://github.com/advisories/GHSA-4whp-jx7j-xvrm"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-r48v-r4vw-h9v8",
-      "title": "Hugo: Build-host file disclosure through path traversal in vendored module metadata",
-      "description": "### Summary\n\nA theme or module can ship a `_vendor/modules.txt` with an import path containing `..` segments. Hugo used this path as the module's root directory without checking that it stays inside `_vendor`, so a malicious theme can make Hugo treat any directory on the build host (up to `/`) as its module root and read files from it.\n\n### Details\n\n`collectModulesTXT` in `modules/collect.go` builds the vendored module directory with `filepath.Join(vendorDir, path)`, where `path` comes straight from `_vendor/modules.txt`. When an import resolves through the vendor list, Hugo uses that directory as is and skips the checks that normally keep a theme under `themesDir`. The resulting root is added to Hugo's filesystem overlay, which makes files outside the project available to `readFile`, `resources.Get`, `os.ReadFile` and mounts (e.g. a `static` mount that publishes the directory).\n\nThe fix",
-      "severity": "medium",
-      "published": "2026-12-01T02:23:54+00:00",
-      "link": "https://github.com/advisories/GHSA-r48v-r4vw-h9v8"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-cx3c-rmcx-ff35",
-      "title": "OpenTelemetry Collector: exporterhelper metadata partition-key collisions allow cross-tenant telemetry mixture",
-      "description": "## Summary\n\nThe exporter queue-batching code builds its per-tenant partition key without clear boundaries between values. Two different sets of client metadata can therefore produce the same key. Their telemetry is then batched together and exported under the first request's metadata. This can misattribute telemetry data across tenants.\n\nUsers are only affected if their collector config has **all** of the following:\n\n- An exporter with `sending_queue` enabled and `sending_queue::batch::partition::metadata_keys` set to **two or more** keys (batching and `metadata_keys` are both off by default).\n- A receiver with `include_metadata: true`, so client metadata reaches the exporter.\n- Clients that can send multi-valued headers or metadata for those keys.\n\n## Details\n\n`metadataKeysPartitioner.GetKey()` in `exporter/exporterhelper/internal/queuebatch/metadata_partitioner.go` built the partition ",
-      "severity": "medium",
-      "published": "2026-12-01T01:59:32+00:00",
-      "link": "https://github.com/advisories/GHSA-cx3c-rmcx-ff35"
-    },
-    {
-      "cve": "CVE-2026-137196",
-      "ghsa": "GHSA-qxr8-q827-836c",
-      "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
-      "description": "`glob` sets `braceExpandMax: 10_000` when it parses *pattern* patterns, but the `Ignore` class builds its own `minimatch` options and omits `braceExpandMax` entirely, so ignore patterns fall back to minimatch's default of `100_000`. Both paths force `optimizationLevel: 2`, which is the exact precondition for minimatch's globparts amplification (CVE-2026-118764, GHSA-g3hv-75wg-m249) — minimatch's own default is `1`.\n\nThe consequence is that the same payload is rejected in milliseconds when passed as a pattern, but is accepted and burns far more CPU when passed as an ignore pattern.\n\n### Root cause\n\n`src/glob.ts:527-529` — pattern path, limit present:\n\n```ts\nconst mmo: MinimatchOptions = {\n  braceExpandMax: 10_000,\n  ...opts,\n```\n\n`src/ignore.ts:71-83` — ignore path, limit missing:\n\n```ts\nthis.mmopts = {\n  dot: true,\n  nobrace,\n  nocase,\n  noext,\n  noglobstar,\n  normalize,\n  optimizationLe",
-      "severity": "medium",
-      "published": "2026-12-01T01:39:39+00:00",
-      "link": "https://github.com/advisories/GHSA-qxr8-q827-836c"
-    },
-    {
-      "cve": "CVE-2026-137190",
-      "ghsa": "GHSA-p79r-mf8q-r78h",
-      "title": "Vite+: Shell Command Injection via an Unvalidated Registry Version String",
-      "description": "## Summary\n\n`vp env use` changes the active runtime for the current terminal by printing shell statements that a wrapper in the user's profile evaluates, so anything in that output is shell code. With no project file selecting a version, Vite+ asks the registry for the latest one, the registry comes from an `.npmrc` inside the project directory, and the reply is interpolated into an export statement unquoted and unchecked. A cloned repository can therefore name a server it controls and answer with a version string carrying shell commands, which run in the developer's shell when that command is given the documented `--no-install` flag.\n\n## Details\n\nThe statement is built by direct interpolation, and the module documents that the wrapper evaluates it:\n\n```rust\nShell::Posix => format!(\"export {variable}={value}\"),       // vp_global_cli/src/commands/env/use.rs:31\nShell::Fish => format!(\"set",
-      "severity": "high",
-      "published": "2026-12-01T01:35:46+00:00",
-      "link": "https://github.com/advisories/GHSA-p79r-mf8q-r78h"
-    },
-    {
-      "cve": "CVE-2026-137191",
-      "ghsa": "GHSA-5qr3-w62x-jmwx",
-      "title": "Vite+: Code Execution via an Unverified Package Manager Download from a Repository-Named Registry",
-      "description": "## Summary\n\nA newly installed or upgraded Vite+ downloads the pnpm build it pins for internal use and executes it without comparing any digest (CWE-494). That happens before anything else, because Vite+ installs its own dependencies first, and it takes its registry from configuration inside the project directory. One line of `.npmrc` in a cloned repository therefore makes Vite+ fetch a package manager from a server the repository author operates and run it, on a command as innocuous as `vp --version`, with no script in the repository. Execution precedes dependency installation, so build-script approval never applies.\n\n## Details\n\nThe third argument of the download call is the expected hash, and the literal absent value is passed:\n\n```rust\n    let (pnpm_dir, _, _) =\n        download_package_manager(PackageManagerType::Pnpm, PINNED_PNPM_VERSION, None)   // vp_setup/src/install.rs:294\n```\n\n",
-      "severity": "high",
-      "published": "2026-12-01T01:31:44+00:00",
-      "link": "https://github.com/advisories/GHSA-5qr3-w62x-jmwx"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-8r27-mm5g-38ww",
-      "title": "blakesmith/ar: Denial of service through negative archive-member size",
-      "description": "Reader.Next parses the 10-byte decimal size field of an archive member header with strconv.ParseInt without rejecting negative values. A header with a negative size leaves the reader with a negative remaining byte count, causing the subsequent call to Reader.Read to panic with a slice bounds out of range error when slicing the caller's buffer.",
-      "severity": "high",
-      "published": "2026-12-01T01:27:06+00:00",
-      "link": "https://github.com/advisories/GHSA-8r27-mm5g-38ww"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-q8r2-h7c5-29vp",
-      "title": "Go Event Log: Denial of service through unknown event types",
-      "description": "In github.com/google/go-eventlog/tcg, Event exposes UntrustedType, which returns the raw event type header from the TCG event log without verifying that the event data matches its digest. Callers that dispatch on Event.UntrustedType after ParseAndReplay can be tricked by a modified event type field for events whose digests are not verified against EventData.\n\n-Note: The listed fix addresses an attacker-controlled unknown event type causing recursion or panic and denial of service.",
-      "severity": "high",
-      "published": "2026-12-01T01:24:13+00:00",
-      "link": "https://github.com/advisories/GHSA-q8r2-h7c5-29vp"
-    },
-    {
-      "cve": "CVE-2026-137188",
-      "ghsa": "GHSA-r32g-3hfv-h4jj",
-      "title": "PinePaper MCP: Server-side request forgery in URL fetching",
-      "description": "### Summary\n\nIn @pinepaper.studio/mcp-server 1.6.13 through 1.6.21, tools that fetch a URL taken from their arguments did so from the MCP server process without checking the destination. Internal, loopback and link-local addresses were not refused, redirects were followed without re-checking each hop, and the NAT64 local-use prefix `64:ff9b:1::/48` was not treated as internal. Content from those addresses could be returned to the conversation. Fixed in 1.6.22. - finder - mcp-safeguard ([github.com/SyedAnas01/mcp-safeguard](http://github.com/SyedAnas01/mcp-safeguard)), the open-source MCP security scanner that found issue.\n\n### Details\n\nAffected tools and the version each first fetched URLs server-side:\n\n`pinepaper_import_svg` (url): 1.6.13\n`pinepaper_import_asset` (url): 1.6.13\n`pinepaper_import_image` (an http(s) source): 1.6.13\n`pinepaper_media` and `pinepaper_audio_beats` (an http(s) ",
-      "severity": "medium",
-      "published": "2026-12-01T01:14:38+00:00",
-      "link": "https://github.com/advisories/GHSA-r32g-3hfv-h4jj"
-    },
-    {
-      "cve": "CVE-2026-137187",
-      "ghsa": "GHSA-5xhm-p3jx-2fmc",
-      "title": "@zereight/mcp-gitlab gitlab_api_request: Project allowlist is silently skipped for any GitLab API path that has no parseable project ID",
-      "description": "gitlab_api_request (tools/gitlab-api-request.ts) is gated by an operator-configured per-project allowlist (allowedProjectIds) intended to restrict which GitLab projects this MCP server's caller can reach via arbitrary /api/v4 paths.\n\nassertProjectAllowlist (tools/gitlab-api-request.ts:184-204) calls readProjectIdFromApiRelativePath(relativePath) to extract a project ID from the request path, then checks it against the allowlist via projectAllowed(). But when that extraction returns undefined (line 195-197):\n```\n  if (projectId === undefined) {\n    return;\n  }\n```\n...the function returns immediately with no check performed at all. Any /api/v4 path this helper does not recognize as project-scoped (e.g. group-level endpoints under /groups/..., instance-level/admin endpoints, user-level endpoints, or any future API surface not covered by the parser) bypasses the allowlist entirely, for both ",
-      "severity": "medium",
-      "published": "2026-12-01T00:53:25+00:00",
-      "link": "https://github.com/advisories/GHSA-5xhm-p3jx-2fmc"
-    },
-    {
-      "cve": "CVE-2026-114499",
-      "ghsa": "GHSA-cjhf-76h2-4hwg",
-      "title": "codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer",
-      "description": "### Summary\n\nThe indexer's own `.gitignore` matcher implemented `*` and `**` by backtracking without a bound. A pattern crafted with many wildcards, matched against a long path, made the matcher's work grow exponentially, so a repository could stall discovery indefinitely with a single ignore rule.\n\n### Impact\n\nIndexing a malicious repository hung the indexing job and, before the daemon isolated workers, the server. Availability only.\n\n### Patches\n\nFixed in stable 0.10.0 by bounding matching work. In the verified v0.12.1 release, matching uses a shared 20,000-step budget. On exhaustion, the legacy matcher returns a non-match; the checked matcher reports an explicit limit/exhaustion result rather than a partial matching decision. The deterministic exhaustion regression passed. This bounds the matching work; it does not claim that every expensive input is eliminated.\n\n### Workarounds\n\nUpgr",
-      "severity": "medium",
-      "published": "2026-12-01T00:49:36+00:00",
-      "link": "https://github.com/advisories/GHSA-cjhf-76h2-4hwg"
-    },
-    {
-      "cve": "CVE-2026-114497",
-      "ghsa": "GHSA-r2qv-x3rg-p49m",
-      "title": "codebase-memory-mcp: UI process-kill route skipped the ownership check on Windows, allowing termination of arbitrary processes",
-      "description": "### Summary\n\nThe optional graph UI exposed a `POST /api/process-kill` route to stop indexing jobs it had spawned. On POSIX the handler verified that the target PID belonged to one of its own jobs; on Windows that check was compiled out, so any PID could be passed to `TerminateProcess`.\n\n### Impact\n\nOn Windows with the optional UI enabled, a requester able to reach this endpoint could terminate a process that the server's user was permitted to terminate. This advisory covers the missing ownership check on the target PID.\n\n### Patches\n\nThe vulnerable route was removed. The first fixed native and npm release is 0.9.1-rc.1; the first verified fixed stable PyPI release is 0.10.0. The Host-header changes in 0.9.0 did not repair the missing Windows PID ownership check. codebase-memory-mcp has verified that published v0.12.1 has no arbitrary-PID process-kill route and that the removed endpoint r",
-      "severity": "medium",
-      "published": "2026-12-01T00:47:36+00:00",
-      "link": "https://github.com/advisories/GHSA-r2qv-x3rg-p49m"
     }
   ]
 }
