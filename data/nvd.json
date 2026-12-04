@@ -1,12 +1,84 @@
 {
   "feed": "nvd",
-  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-01T23%3A00%3A00.000&pubEndDate=2026-12-04T03%3A16%3A56.000&resultsPerPage=200&startIndex=1955",
-  "fetched_at": "2026-12-04T03:16:56+00:00",
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-01T23%3A00%3A00.000&pubEndDate=2026-12-04T06%3A16%3A15.000&resultsPerPage=200&startIndex=1963",
+  "fetched_at": "2026-12-04T06:16:15+00:00",
   "window_days": 3,
   "window_start": "2026-12-02",
   "window_end": "2026-12-04",
   "count": 200,
   "items": [
+    {
+      "cve": "CVE-2026-144711",
+      "title": "CVE-2026-144711",
+      "description": "A flaw was found in subscription-manager. ProductCertificateFilter translates fnmatch-style filter strings into regular expressions by mapping each '*' to an unbounded '.*'. A local unprivileged user can call com.redhat.RHSM1.Products.ListInstalledProducts with a crafted multi-wildcard filter, causing catastrophic backtracking in the root RHSM D-Bus daemon and a denial of service of RHSM operations.",
+      "published": "2026-12-04T05:19:09.147",
+      "last_modified": "2026-12-04T05:19:09.453",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144711"
+    },
+    {
+      "cve": "CVE-2026-144509",
+      "title": "CVE-2026-144509",
+      "description": "A weakness has been identified in W3 Eden Premium Packages Plugin up to 7.3.0 on WordPress. The impacted element is an unknown function of the file src/Api/Endpoints/CheckoutEndpoint.php of the component Checkout REST API. Executing a manipulation of the argument order_id can lead to missing authorization. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 7.3.1 is sufficient to resolve this issue. You should upgrade the affected component.",
+      "published": "2026-12-04T05:19:08.490",
+      "last_modified": "2026-12-04T05:19:09.070",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144509"
+    },
+    {
+      "cve": "CVE-2026-136988",
+      "title": "CVE-2026-136988",
+      "description": "The Extra Product Options & Add-Ons for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 7.6.2 via the `upload_file()` function called through the `wc_bookings_calculate_costs` AJAX action. This is due to the plugin's extension and MIME allow-list check existing exclusively inside the `woocommerce_add_to_cart_validation()` callback, which is never triggered when EPO's `adjust_booking_cost()` method calls `tm_add_cart_item_data()` directly — a path that reaches `wp_handle_upload()` with `test_type=false` and `ALLOW_UNFILTERED_UPLOADS` defined as `true`, fully bypassing WordPress core's filetype checks. This makes it possible for unauthenticated attackers to upload files of any extension, including `.php`, to the `wp-content/uploads/extra_product_options/` directory, potentially enabling remote code execution on the server. Explo",
+      "published": "2026-12-04T05:19:04.407",
+      "last_modified": "2026-12-04T05:19:05.237",
+      "cvss": 8.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136988"
+    },
+    {
+      "cve": "CVE-2026-105108",
+      "title": "CVE-2026-105108",
+      "description": "An OS command injection vulnerability in the diagnostic utilities (Ping6, Tracert, Ping, Tracert6) of BDCOM routers with Boa web interface allows authenticated attackers to execute arbitrary OS commands as root. The Host Address input parameter is passed directly to a system shell command without sanitization. Shell metacharacters such as semicolon, pipe, and backticks are not filtered, allowing command chaining. When combined with CVE-2026-105102 (unauthenticated credential disclosure), this vulnerability enables unauthenticated remote code execution with root privileges.",
+      "published": "2026-12-04T03:17:04.633",
+      "last_modified": "2026-12-04T03:17:04.633",
+      "cvss": 6.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105108"
+    },
+    {
+      "cve": "CVE-2026-105104",
+      "title": "CVE-2026-105104",
+      "description": "Use of hard-coded credentials in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earlier allows unauthenticated attackers to gain administrative access to any device. The firmware contains multiple hard-coded passwords for web administration, WiFi access, IMEI modification, and SIM switching functions. These credentials are identical across all manufactured devices and cannot be changed by end users, allowing attackers who obtain the credentials through reverse engineering to access administrative functions on any device.",
+      "published": "2026-12-04T03:17:04.473",
+      "last_modified": "2026-12-04T03:17:04.473",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105104"
+    },
+    {
+      "cve": "CVE-2026-105103",
+      "title": "CVE-2026-105103",
+      "description": "A backdoor in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earlier allows the manufacturer to maintain persistent remote control over all sold devices via a Command and Control server (imei.elinktek.cn:8090). The device automatically connects to the C2 server every 24 hours and transmits device telemetry including IMEI, ICCID, MAC address, serial number, firmware version, and WiFi SSID. The C2 server can respond with commands to: (1) remotely reboot the device, (2) perform factory reset erasing all user data, (3) change the web admin password, (4) change the WiFi password. The API also returns MQTT broker credentials enabling real-time bidirectional communication via imei.elinktek.cn:1883. The C2 API is unauthenticated and publicly accessible, allowing any attacker who knows a device IMEI and serial number to obtain MQTT credentials and send commands. This is an",
+      "published": "2026-12-04T03:17:04.313",
+      "last_modified": "2026-12-04T03:17:04.313",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105103"
+    },
+    {
+      "cve": "CVE-2026-105102",
+      "title": "CVE-2026-105102",
+      "description": "An authentication bypass vulnerability in the Boa web interface of BDCOM routers allows unauthenticated attackers to download the complete device configuration file containing plaintext administrator credentials. The /boaform/admin/formSaveConfig endpoint fails to validate user authentication or session tokens. By sending a crafted POST request with save_cs=Backup and postSecurityFlag parameters, an attacker can retrieve the full XML configuration including SUSER_NAME, SUSER_PASSWORD (superadmin credentials), CWMP_ACS_PASSWORD (TR-069 credentials), and WiFi passphrases in cleartext. This enables complete device takeover, DNS hijacking, traffic interception, and unauthorized access to the internal network.",
+      "published": "2026-12-04T03:17:04.157",
+      "last_modified": "2026-12-04T03:17:04.157",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105102"
+    },
+    {
+      "cve": "CVE-2026-105101",
+      "title": "CVE-2026-105101",
+      "description": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earlier allows unauthenticated attackers with network access to the device web interface to execute arbitrary commands as root via the pingAddress parameter. The vulnerable code passes user input directly to Runtime.getRuntime().exec() without sanitization. The device runs Android 4.4.4 with SELinux in permissive mode, maximizing impact.",
+      "published": "2026-12-04T03:17:03.023",
+      "last_modified": "2026-12-04T03:17:03.023",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105101"
+    },
     {
       "cve": "CVE-2026-88713",
       "title": "CVE-2026-88713",
@@ -795,7 +867,7 @@
       "title": "CVE-2026-132810",
       "description": "In OpenStack Nova before 34.0.1, unauthorized access to a volume can occur after a hard reboot or start of a volume backed instance that underwent a failure during the reimaging phase of an instance rebuild. In such a case the volume connection_info from the instance may refer to a device that has been reused by the compute host in the interim, leading to the instance attaching to another project's volume. This can happen for the instance's boot volume or for its data volumes. A failure that triggers this condition may be forced by causing a timeout to occur during volume reimaging by requesting an image whose virtual size is much larger than its Glance-reported size. This can be done accidentally or intentionally by any authorized user who has permission to create and rebuild a server. Only deployments with iSCSI or FC volumes are affected.",
       "published": "2026-12-04T02:16:57.860",
-      "last_modified": "2026-12-04T02:16:57.860",
+      "last_modified": "2026-12-04T03:17:04.997",
       "cvss": 5.4,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132810"
     },
@@ -1209,7 +1281,7 @@
       "title": "CVE-2026-139934",
       "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
       "published": "2026-12-04T00:19:11.340",
-      "last_modified": "2026-12-04T00:19:11.473",
+      "last_modified": "2026-12-04T05:19:07.880",
       "cvss": 9.8,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
     },
@@ -1236,7 +1308,7 @@
       "title": "CVE-2026-118743",
       "description": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.",
       "published": "2026-12-04T00:19:10.760",
-      "last_modified": "2026-12-04T00:19:10.923",
+      "last_modified": "2026-12-04T03:17:04.793",
       "cvss": 9.6,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118743"
     },
@@ -1290,7 +1362,7 @@
       "title": "CVE-2026-91207",
       "description": "IBM i 7.3, 7.4, 7.5, and 7.6 is vulnerable to an authenticated attacker gaining elevated privileges on the system due to incorrect authority checking.",
       "published": "2026-12-03T21:18:14.997",
-      "last_modified": "2026-12-03T22:17:33.130",
+      "last_modified": "2026-12-04T05:19:15.430",
       "cvss": 6.1,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-91207"
     },
@@ -1407,7 +1479,7 @@
       "title": "CVE-2026-108183",
       "description": "IBM i 7.3, 7.4, 7.5, and 7.6 could allow an unauthenticated remote attacker to execute arbitrary commands in Advanced Job Scheduler for i. By sending specially crafted network requests to the service, a bad actor could exploit this vulnerability to execute arbitrary operating system commands.",
       "published": "2026-12-03T21:17:52.920",
-      "last_modified": "2026-12-03T21:17:53.077",
+      "last_modified": "2026-12-04T05:18:41.070",
       "cvss": 9.8,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108183"
     },
@@ -1734,82 +1806,10 @@
       "last_modified": "2026-12-03T20:17:38.540",
       "cvss": null,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135085"
-    },
-    {
-      "cve": "CVE-2026-135077",
-      "title": "CVE-2026-135077",
-      "description": "Direct Request ('Forced Browsing') in the accounting party GL account services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without general ledger permissions to create, update or delete the GL account mapping of any party, redirecting that party's financial postings, via the createPartyGlAccount, updatePartyGlAccount and deletePartyGlAccount requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:38.330",
-      "last_modified": "2026-12-03T20:17:38.417",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135077"
-    },
-    {
-      "cve": "CVE-2026-135076",
-      "title": "CVE-2026-135076",
-      "description": "Direct Request ('Forced Browsing') in the catalog image management services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with only catalog view permission to approve pending product images and make their private data resources public via the updateStatusImageManagement and setImageDetail requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:38.200",
-      "last_modified": "2026-12-03T20:17:38.297",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135076"
-    },
-    {
-      "cve": "CVE-2026-135074",
-      "title": "CVE-2026-135074",
-      "description": "Authorization Bypass Through User-Controlled Key in order checkout in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user, including an ecommerce customer, to have their own order authorized against another party's stored payment method, financial account or billing account via the checkout payment id parameter. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:38.080",
-      "last_modified": "2026-12-03T20:17:38.167",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135074"
-    },
-    {
-      "cve": "CVE-2026-135072",
-      "title": "CVE-2026-135072",
-      "description": "Authorization Bypass Through User-Controlled Key in the ecommerce forum and blog content views in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read any content record, including unpublished content, via the content id parameter of the ViewForumMessage, ViewBlogArticle and ViewResponse requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:37.957",
-      "last_modified": "2026-12-03T20:17:38.047",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135072"
-    },
-    {
-      "cve": "CVE-2026-134928",
-      "title": "CVE-2026-134928",
-      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the catalog URL filters in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read files under a web application's WEB-INF directory, such as its deployment descriptor and controller configuration, via path traversal sequences in the view index, view size, view sort or search string values of catalog product and category URLs. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:37.837",
-      "last_modified": "2026-12-03T20:17:37.927",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134928"
-    },
-    {
-      "cve": "CVE-2026-133741",
-      "title": "CVE-2026-133741",
-      "description": "Missing Critical Step in Authentication in LoginServices in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a user who is already authenticated by the servlet container, on installations that enable Tomcat single sign-on (security.login.tomcat.sso=true, off by default) behind a container realm, to log in to OFBiz as any other user, including an administrator, via the user name submitted to the login request. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:37.620",
-      "last_modified": "2026-12-03T20:17:37.803",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133741"
-    },
-    {
-      "cve": "CVE-2026-133732",
-      "title": "CVE-2026-133732",
-      "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') in the product feature services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with catalog view access to execute arbitrary code on the server via an expression stored in a product feature description, which is evaluated when a financial account product using that feature is ordered. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:37.390",
-      "last_modified": "2026-12-03T20:17:37.550",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133732"
-    },
-    {
-      "cve": "CVE-2026-133731",
-      "title": "CVE-2026-133731",
-      "description": "External Control of File Name or Path in MimeTypeHtmlTemplate in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with Content Manager view access to read arbitrary local files, or with Content Manager create access to execute an uploaded FreeMarker template, via the HTML template location of a MIME type, which is used whenever any visitor, including an anonymous one, views content of that type. Users are recommended to upgrade to version 24.09.09, which fixes this issue.",
-      "published": "2026-12-03T20:17:37.260",
-      "last_modified": "2026-12-03T20:17:37.357",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133731"
     }
   ],
-  "total_results": 2155,
+  "total_results": 2163,
   "truncated": true,
   "selection": "latest_published",
-  "start_index": 1955
+  "start_index": 1963
 }
