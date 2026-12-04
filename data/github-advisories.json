@@ -1,12 +1,147 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-03T22:21:40+00:00",
+  "fetched_at": "2026-12-04T03:16:56+00:00",
   "window_days": 3,
-  "window_start": "2026-12-01",
-  "window_end": "2026-12-03",
+  "window_start": "2026-12-02",
+  "window_end": "2026-12-04",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-137198",
+      "ghsa": "GHSA-m6qr-m48x-3xhh",
+      "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "description": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones:\n\n```js\nconst spawn = require('cross-spawn');\n\n// On Windows, the program received two arguments: `x\\\\` and `--evil`\nspawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']);\n```\n\nThe caller can't tell: the command still exits succe",
+      "severity": "high",
+      "published": "2026-12-04T00:14:09+00:00",
+      "link": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+    },
+    {
+      "cve": "CVE-2026-142610",
+      "ghsa": "GHSA-c25c-x5r7-2v5m",
+      "title": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "description": "### Impact\n\nThe `multiple_of` validation rule, and the `gt`, `gte`, `lt` and `lte` rules when they compare against another numeric field, expand numeric input using arbitrary-precision arithmetic without bounding its exponent. A request containing a very small or very large exponent value, such as one in scientific notation, can cause excessive memory and CPU use and may exhaust PHP's memory limit. Applications are affected when these rules are applied to an unbounded numeric field, with no preceding bounding rule such as `min`, `max` or `between` combined with `bail`. Comparisons against literal numbers, and the `min`, `max`, `between` and `size` rules, are not affected.\n\n### Patches\n\nThe fix applies the framework's existing exponent range guard to these rules. It has been merged to the 12.x and 13.x branches: https://github.com/laravel/framework/pull/62589 and https://github.com/larave",
+      "severity": "high",
+      "published": "2026-12-04T00:07:19+00:00",
+      "link": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m"
+    },
+    {
+      "cve": "CVE-2026-142595",
+      "ghsa": "GHSA-25v4-hrwm-qj9f",
+      "title": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "description": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and `sanitizeFilter` never inspected those sub-filters. An attacker who controls the keys of a query filter could use them to slip arbitrary query selectors like `$ne` or `$regex` past `sanitizeFilter`.\n\n### Details\n\nWith `sanitizeFilter` enabled, Mongoose:\n\n- wraps any object value containing `$` keys in `$eq`, so `{ password: { $ne: null } }` becomes `{ password: { $eq: { $ne: null } } }`;\n- recurses into `$and`, `$or` and `$nor`;\n- throws on `$jsonSchema`, `$where`, `$expr` and `$text` unless the",
+      "severity": "medium",
+      "published": "2026-12-04T00:05:04+00:00",
+      "link": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f"
+    },
+    {
+      "cve": "CVE-2026-142596",
+      "ghsa": "GHSA-xfcm-rmv3-crmq",
+      "title": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "description": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.\n\nMongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0.\n\n### Details\n\nGiven:\n\n```javascript\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false },\n  profile: { bio: String, ssn: { type: String, select: false } },\n  secrets: { type: Map, of: String, select: false },\n  recoveryCodes: { type: [String], select: false },\n  tags: [String],\n  comments: ",
+      "severity": "high",
+      "published": "2026-12-04T00:02:36+00:00",
+      "link": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq"
+    },
+    {
+      "cve": "CVE-2026-144292",
+      "ghsa": "GHSA-hrxw-jjj6-2g2j",
+      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+      "description": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose.\n\nReproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection.\n\n### Details\n\nSAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by ",
+      "severity": "high",
+      "published": "2026-12-03T23:56:52+00:00",
+      "link": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
+    },
+    {
+      "cve": "CVE-2026-142592",
+      "ghsa": "GHSA-58mf-c3jj-277p",
+      "title": "Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
+      "description": "## Summary\n\n`Rack::Multipart::Parser#tag_multipart_encoding` calls `Encoding.find` once for every `charset` parameter in the `Content-Type` header of a multipart part. When the name is not a known encoding, Ruby's `Encoding.find` attempts to load an encoding library of that name, which searches every directory on `$LOAD_PATH` before failing. Rack rescues the resulting `ArgumentError` and falls back to binary, does not remember the failure, and does not limit the number of `charset` parameters a part may carry. An attacker can send a part whose `Content-Type` contains thousands of unknown `charset` parameters, and each one costs a full load-path search. This results in a denial of service condition for applications that accept multipart requests.\n\n## Details\n\nThe relevant code is:\n\n```ruby\nif k == \"charset\"\n  encoding = find_encoding(v)\nend\n\ndef find_encoding(enc)\n  Encoding.find enc\nresc",
+      "severity": "high",
+      "published": "2026-12-03T23:55:28+00:00",
+      "link": "https://github.com/advisories/GHSA-58mf-c3jj-277p"
+    },
+    {
+      "cve": "CVE-2026-142591",
+      "ghsa": "GHSA-f7cc-57h7-qrcg",
+      "title": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "description": "## Summary\n\n`Rack::QueryParser` splits query strings and `application/x-www-form-urlencoded` bodies on the regular expression `/& */n`, which also consumes spaces following each `&`. Matching a long run of spaces with this pattern makes Ruby's regular expression engine allocate about 48 bytes of backtracking state per space, so an input consisting of `&` followed by spaces causes the process to allocate roughly 48 times the size of the input. This results in a denial of service condition through memory exhaustion for applications that parse query strings or form bodies.\n\n## Details\n\nThe separator is defined as:\n\n```ruby\nDEFAULT_SEP = /& */n\nCOMMON_SEP = { \";\" => /; */n, \";,\" => /[;,] */n, \"&\" => /& */n }\n```\n\nA body of `a=1&` followed by 4 MiB of spaces then `b=2` is one separator match. The match is linear in time (about 20 ms) but allocates about 186 MB of transient memory on top of th",
+      "severity": "medium",
+      "published": "2026-12-03T23:54:47+00:00",
+      "link": "https://github.com/advisories/GHSA-f7cc-57h7-qrcg"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-xj2x-f8qw-37mr",
+      "title": "bcrypt: Non-ASCII hash input can cause verification panic",
+      "description": "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8 character at certain byte positions.\n\n## Impact\n\nAny Rust code that calls `bcrypt::verify` (or `HashParts::from_str`) with an attacker-controlled hash string will panic. The `bcrypt` crate is `#![forbid(unsafe_code)]`, so this is limited to a denial-of-service and cannot lead to memory corruption.\n\nRealistic attack contexts include:\n\n- Rust authentication services reading hashes from a database that was\n  previously compromised via, e.g., SQL injection. The attacker can then\n  crash the service on every login attempt against the tampered account.\n- CLI tools accepting hashes from stdin or command-line arguments.\n- Password managers or vault services loading hashes from untrusted\n  configuration sources.\n\n## Root cause\n\n`split_hash` pe",
+      "severity": "medium",
+      "published": "2026-12-03T23:53:37+00:00",
+      "link": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr"
+    },
+    {
+      "cve": "CVE-2026-142593",
+      "ghsa": "GHSA-mhj6-xc86-54m8",
+      "title": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
+      "description": "## Summary\n\n`Rack::Directory#get` decides whether a request path containing `..` stays inside the root by expanding it lexically with `File.expand_path`, but then joins the original, unnormalized path onto the root and passes it to `File.stat` and `Dir.foreach`. The operating system resolves a symbolic link before applying a `..` that follows it, so when a directory under the root is a symlink, a request such as `/system/../` passes the check while the filesystem lists the parent of the link's target, and `/system/../config/` lists a sibling of the target. Both are outside the root. This results in disclosure of file and directory names, sizes and modification times outside the served tree.\n\n## Details\n\nThe check and the filesystem access use different paths:\n\n```ruby\ndef get(env)\n  path_info = Utils.unescape_path(env[PATH_INFO])\n  if client_error_response = check_bad_request(path_info) ",
+      "severity": "medium",
+      "published": "2026-12-03T23:44:42+00:00",
+      "link": "https://github.com/advisories/GHSA-mhj6-xc86-54m8"
+    },
+    {
+      "cve": "CVE-2026-142622",
+      "ghsa": "GHSA-ww2c-pqp9-rvrq",
+      "title": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+      "description": "### Summary\n\nThe Pusher and Reverb broadcasters answered the `/broadcasting/auth` endpoint with a JSONP response when a `callback` parameter was present. The endpoint also accepts GET requests without CSRF protection. A malicious page could therefore load the endpoint as a script and read the channel auth token of a logged-in user.\n\nWith that token, an attacker could subscribe to the user's private and presence channels and receive their events. With the default `SameSite=Lax` session cookie, the attacker's page has to be on a subdomain of the same site. Applications using `SameSite=None` could be attacked from any domain.\n\n## Patch\n\n- Fixed in [#58971](https://github.com/laravel/framework/pull/58971). JSONP responses are now off by default and must be enabled with the `jsonp` broadcasting config option.",
+      "severity": "low",
+      "published": "2026-12-03T23:03:14+00:00",
+      "link": "https://github.com/advisories/GHSA-ww2c-pqp9-rvrq"
+    },
+    {
+      "cve": "CVE-2026-142637",
+      "ghsa": "GHSA-ch34-gjmh-c4hp",
+      "title": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+      "description": "### Impact\n\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predicate instead of a literal comparison. If an attacker can influence a scope value, such as a tenant key, and the application relies on the rule to verify ownership of a referenced record, the validation can accept records from other scopes. For `unique`, the scope can be widened. Applications that use independent authorization checks or closure-based `where()` conditions are not affected in the same way.\n\n### Patches\n\nA fix that makes the validator read conditions from the rule object so `where()` values are compared literally is proposed in laravel/framework pull requests 62425 (13.x) and 6242",
+      "severity": "medium",
+      "published": "2026-12-03T23:00:40+00:00",
+      "link": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp"
+    },
+    {
+      "cve": "CVE-2026-74870",
+      "ghsa": "GHSA-p9g8-wvh4-2jmx",
+      "title": "openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
+      "description": "The 'openssl-encrypt hsm fido2-test' and 'hsm onlykey-test' diagnostic commands unconditionally print the full derived hardware pepper as hex to the terminal (openssl_encrypt/modules/crypt_cli.py, handle_hsm_command). An earlier fix for this finding (H1 [HSM-1], 2026-07-07) landed in modules/hsm_cli.py, which is not wired into the CLI entry point, so the reachable code path kept printing the pepper.\n\nImpact is limited: the pepper is derived from a random per-invocation test salt, so the printed value cannot be used to decrypt any real file (peppers are salt-bound). It is nevertheless hardware-derived key material written to stdout/stderr, where it can end up in terminal scrollback, session recordings, or CI logs.\n\nAlso covered by the fix: the asymmetric_core __main__ self-test printed a random throwaway test password on roundtrip failure, and the fido2_pepper plugin logged raw prf_data a",
+      "severity": "low",
+      "published": "2026-12-03T22:59:52+00:00",
+      "link": "https://github.com/advisories/GHSA-p9g8-wvh4-2jmx"
+    },
+    {
+      "cve": "CVE-2026-74871",
+      "ghsa": "GHSA-vxf9-vwp6-2w43",
+      "title": "openssl-encrypt sequential XOR cancels the last key-derivation stage",
+      "description": "## Summary\n\nFiles encrypted in **sequential XOR** composition mode (`--xor` / `--use-xor-composition`, on-disk `format_version` 8 or 10) derive a key in which the **last stage cancels out**. The weakness is only security-relevant for a **specific, non-default configuration** (see Exploitability below). In that case the key derivation collapses to a single cheap `SHA256(password ‖ salt)`, completely bypassing the configured memory-hard KDF (e.g. Argon2) and allowing offline password guessing at plain-SHA256 speed.\n\n## Exploitability — preconditions (important)\n\nThe flaw cancels **only the last stage** of the derivation. It is exploitable **only when BOTH** of the following hold:\n\n1. **Exactly one KDF** is configured (e.g. Argon2 alone), **and**\n2. **No prior hashing** stage precedes it.\n\nOnly then does the cancellation remove the sole expensive stage, leaving just the initial `SHA256(pw‖s",
+      "severity": "medium",
+      "published": "2026-12-03T22:52:57+00:00",
+      "link": "https://github.com/advisories/GHSA-vxf9-vwp6-2w43"
+    },
+    {
+      "cve": "CVE-2026-91111",
+      "ghsa": "GHSA-xp2r-69xx-wgx3",
+      "title": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files",
+      "description": "### Impact\nA file containing script could be uploaded through a user-defined form file-upload field under an XML-based file extension. The file was served inline, so the script ran in the browser of a CMS user who opened the uploaded file.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "severity": "medium",
+      "published": "2026-12-03T22:32:00+00:00",
+      "link": "https://github.com/advisories/GHSA-xp2r-69xx-wgx3"
+    },
+    {
+      "cve": "CVE-2026-91110",
+      "ghsa": "GHSA-m5w3-5gq7-2crg",
+      "title": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
+      "description": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "severity": "medium",
+      "published": "2026-12-03T22:25:48+00:00",
+      "link": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
+    },
     {
       "cve": "CVE-2026-88992",
       "ghsa": "GHSA-c7hh-3mcg-3rjx",
@@ -771,141 +906,6 @@
       "severity": "low",
       "published": "2026-12-01T23:55:58+00:00",
       "link": "https://github.com/advisories/GHSA-qg8x-qm93-fw27"
-    },
-    {
-      "cve": "CVE-2026-141535",
-      "ghsa": "GHSA-c7j3-jq7p-v3pr",
-      "title": "Addressable URI#hostname strips brackets from hosts that aren't IP literals",
-      "description": "### Impact\n\n`Addressable::URI.parse` accepts a host in brackets even when the text inside isn't an IPv6 address or an IPvFuture literal, such as `http://[127.0.0.1]/` or `http://[localhost]/`. `#host` keeps the brackets, but `#hostname` strips them, so code that checks `host` and connects to `hostname` checks one name and connects to another. `Net::HTTP` connects to `hostname` when given an Addressable URI.\n\nRFC 3986 §3.2.2 allows brackets only around an IP-literal: an IPv6 address or an IPvFuture literal (`v1.…`). Ruby's `URI` and curl reject anything else. The bracketed form of a name or IPv4 address doesn't resolve: `IPAddr.new(\"[127.0.0.1]\")` raises and `Resolv.getaddresses(\"[127.0.0.1]\")` returns `[]`, while the stripped form resolves normally. A valid IPv6 literal such as `[::1]` isn't affected, because `IPAddr` accepts its bracketed form.\n\nAn application is affected if it:\n\n- pars",
-      "severity": "low",
-      "published": "2026-12-01T23:55:10+00:00",
-      "link": "https://github.com/advisories/GHSA-c7j3-jq7p-v3pr"
-    },
-    {
-      "cve": "CVE-2026-141537",
-      "ghsa": "GHSA-v6hg-69pc-4f3f",
-      "title": "Addressable URI normalization takes quadratic time on long runs of combining marks",
-      "description": "### Impact\n\nNormalizing a URI that contains a long run of combining marks takes time quadratic in the length of the run. A 16 kB path takes about 2 seconds of CPU time. The marks can also be pct-encoded, so a URI with only ASCII characters triggers it. An attacker who can submit a URI that an application normalizes, compares or matches against a template can hold a worker for seconds per request, and for over a minute with longer input. There is no confidentiality or integrity impact.\n\n`String#unicode_normalize` orders the combining marks after a character with a loop that is quadratic in their number, and Addressable calls it on attacker-controlled text. It is reached from:\n\n- `URI.normalize_component`, so `#normalize`, `#normalized_path` and the other `normalized_*` methods, `#==`, `#===`, `#display_uri`, `#route_from` and `#route_to`\n- `URI.normalized_encode`\n- `Template#expand`, `#ma",
-      "severity": "low",
-      "published": "2026-12-01T23:53:53+00:00",
-      "link": "https://github.com/advisories/GHSA-v6hg-69pc-4f3f"
-    },
-    {
-      "cve": "CVE-2026-141538",
-      "ghsa": "GHSA-qrq6-rcpx-pmm6",
-      "title": "Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host",
-      "description": "### Impact\n\n`Addressable::URI#user=`, `#password=`, `#userinfo=` and the matching `Addressable::URI.new` options store the value they are given without encoding or rejecting delimiters. A value containing `/`, `?` or `#` ends the userinfo early when the URI is serialized, so `#to_s` names a different host than `#host` and `#origin` report.\n\nThe URI object keeps the component as assigned, and its own accessors agree with each other: `host` is the host the application set, and `origin` is built from it. `#to_s` joins the components with their delimiters but doesn't encode them, so `user = \"alice@evil.example/\"` serializes as `https://alice@evil.example/@api.example.com/…`. Addressable and Ruby's `URI` both read `evil.example` as the host of that string. A `[` or `]` in the userinfo makes the serialized URI fail to parse, a `:` in the user moves the rest of it into the password, and browser",
-      "severity": "medium",
-      "published": "2026-12-01T23:52:47+00:00",
-      "link": "https://github.com/advisories/GHSA-qrq6-rcpx-pmm6"
-    },
-    {
-      "cve": "CVE-2026-141539",
-      "ghsa": "GHSA-mrrj-5mhw-rcf2",
-      "title": "Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing",
-      "description": "### Impact\n\nWith the native IDNA backend, which Addressable uses when the `idn-ruby` gem is installed, a host with a pct-encoded NUL is cut short when it is normalized. `Addressable::URI#normalized_host` decodes the host and passes each label to libidn, which reads the NUL as the end of the string and drops the rest of the label. `http://internal.example%00x/` normalizes to `http://internal.example/`.\n\n`#host` and `#to_s` keep the host as written, while `#normalize`, `#normalized_host`, `#normalized_authority`, `#normalized_site`, `#origin` and `#display_uri` give the shortened host, and `#==` treats the URI as equal to one with the shortened host. An application that checks one form and uses the other can be made to send a request to a host it meant to block: a denylist check of `uri.host` lets `internal.example%00x` through, and a request built from `uri.normalize` or `uri.origin` goes",
-      "severity": "medium",
-      "published": "2026-12-01T23:50:07+00:00",
-      "link": "https://github.com/advisories/GHSA-mrrj-5mhw-rcf2"
-    },
-    {
-      "cve": "CVE-2026-141531",
-      "ghsa": "GHSA-x378-rg7m-2c49",
-      "title": "Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002",
-      "description": "### Impact\n\nIDNA2003 requires U+3002 IDEOGRAPHIC FULL STOP, U+FF0E FULLWIDTH FULL STOP and U+FF61 HALFWIDTH IDEOGRAPHIC FULL STOP to be recognized as dots, and treats two domain names as the same whichever of these separators they use (Section 3.1 of RFC 3490). `Addressable::IDNA.to_unicode`, and so `Addressable::URI#display_uri`, decodes an A-label whose Unicode form contains U+3002, with both the pure-Ruby and the native IDNA implementations. `xn--victimexample-882l.attacker.example` is incorrectly displayed as `victim。example.attacker.example`. It should instead be rendered as itself.\n\nWith the native implementation, `Addressable::URI.parse(uri.display_uri.to_s).normalized_host` gives `victim.example.attacker.example`. An application that stores or passes on this `display_uri` output and later parses it again, or compares it with other domain names, gets a different host. A user readi",
-      "severity": "low",
-      "published": "2026-12-01T23:49:19+00:00",
-      "link": "https://github.com/advisories/GHSA-x378-rg7m-2c49"
-    },
-    {
-      "cve": "CVE-2026-141529",
-      "ghsa": "GHSA-h78h-gj97-g737",
-      "title": "Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions",
-      "description": "### Impact\n\n`Addressable::Template` builds a regular expression from its pattern the first time it's needed, by `#match`, `#extract`, `#to_regexp`, `#variables` (and its aliases `#keys` and `#names`), `#variable_defaults` or `#freeze`. When the pattern has non-ASCII characters, or a long run of expressions with no literal text between them (such as `{a}{b}{c}`), building it takes time quadratic in the pattern's length. A non-ASCII pattern of a few hundred kilobytes takes seconds on MRI and longer on JRuby. A run of 5,000 expressions, 15 KB, takes about 4 seconds on MRI and 8 seconds on JRuby. Other templates build in linear time.\n\nThe cost is in the pattern, not in the URI being matched, so only an application that builds templates from untrusted input is affected. Matching untrusted URIs against the application's own templates isn't. The regular expression is cached on the template, so ",
-      "severity": "low",
-      "published": "2026-12-01T23:48:42+00:00",
-      "link": "https://github.com/advisories/GHSA-h78h-gj97-g737"
-    },
-    {
-      "cve": "CVE-2026-141528",
-      "ghsa": "GHSA-xj9m-f88p-5j38",
-      "title": "Addressable: Regular Expression Denial of Service in templates with several variables",
-      "description": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with several variables still generate regular expressions vulnerable to excessive backtracking. GHSA-9f42-57jx-vpp3 reported these templates and listed 2.9.1 as patched, but its fix didn't cover these shapes:\n\n1. An expression followed by text that can start with a comma: a literal comma or another expression (e.g., `{+a,b,c},{+d}` or `{+v1,v2,v3,v4,v5,v6,v7,v8}{c*}`, or, with exploded variables, `{c*,d*},{+a*}`). A run of commas can be divided between the expression's last variable and what follows it in O(n^2) ways, and the cost grows quickly with the number of variables, especially exploded ones.\n2. An expression that repeats a variable name (e.g., `{+a,c,c,c}`). Its regular expression is the one 2.9.0 generated, which is cubic in the input length for this example.\n3. Expressions next to each other with ",
-      "severity": "medium",
-      "published": "2026-12-01T23:47:52+00:00",
-      "link": "https://github.com/advisories/GHSA-xj9m-f88p-5j38"
-    },
-    {
-      "cve": "CVE-2026-141526",
-      "ghsa": "GHSA-xfg6-27c4-wr4r",
-      "title": "Addressable: Regular Expression Denial of Service in templates with exploded variables next to other variables",
-      "description": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with exploded variables still generate regular expressions vulnerable to excessive backtracking. GHSA-4w5q-wg7v-w6gp reported expressions with several exploded variables and listed 2.9.1 as patched, but its fix didn't cover these shapes:\n\n1. An exploded expression directly before an expression with exploded variables (e.g., `{a*}{.a*,b*,c}`), which is cubic in the input length.\n2. Several exploded variables in a `.` or default expression (e.g., `{.a*,b*,c}`, which is quadratic, or `{c*,d*,a*}`, which is cubic).\n3. An unexploded variable between exploded ones in a `?` or `&` expression (e.g., `{?a*,b,c*}`), which is quadratic in the number of members.\n4. An exploded variable followed by unexploded ones in a `/`, `.` or default expression (e.g., `{a*,b,c}-`), which is quadratic.\n\nA run of members can be divid",
-      "severity": "medium",
-      "published": "2026-12-01T23:40:36+00:00",
-      "link": "https://github.com/advisories/GHSA-xfg6-27c4-wr4r"
-    },
-    {
-      "cve": "CVE-2026-141527",
-      "ghsa": "GHSA-grhv-8jgq-r74x",
-      "title": "Addressable: Regular Expression Denial of Service in templates with literal text between expressions",
-      "description": "### Impact\n\nWithin the URI template implementation in Addressable, templates with literal text between expressions generate regular expressions vulnerable to excessive backtracking when a variable before the literal text can also match it. Realistic templates are affected:\n\n- `/{year}-{month}-{day}`, where each variable can contain `-`\n- `/v{major}.{minor}.{patch}`, where each variable can contain `.`\n- `{+base}/{+path}/{+file}`, where each variable can contain `/`\n- `{+path}/{name}-{+rest}`, where `path` can contain `/` and `name` can contain `-`\n\nA run of the literal's characters can be divided among k variables in O(n^k) ways. When `Template#match` or `Template#extract` is called with a maliciously crafted URI, this can result in uncontrolled resource consumption, leading to denial of service. With 2.9.2, `/{year}-{month}-{day}` and `{+base}/{+path}/{+file}` each take about 10 seconds",
-      "severity": "medium",
-      "published": "2026-12-01T23:39:07+00:00",
-      "link": "https://github.com/advisories/GHSA-grhv-8jgq-r74x"
-    },
-    {
-      "cve": "CVE-2026-141525",
-      "ghsa": "GHSA-jrfq-gw62-2f3j",
-      "title": "Addressable: Regular Expression Denial of Service in Addressable templates on MRI Ruby 3.2 and TruffleRuby",
-      "description": "### Impact\n\nAddressable 2.9.1 changed the regular expressions generated for URI templates to fix GHSA-9f42-57jx-vpp3 and GHSA-4w5q-wg7v-w6gp. The new regular expressions contain lookaround assertions for some expressions, such as `{a}{b}`, `{a,b}`, `{/a,b}`, `{?a*,b}` and expressions with an exploded variable followed by unexploded ones. MRI Ruby 3.2 doesn't memoize a regular expression that contains a lookaround, and memoization is decided for the whole template's regular expression, so one such expression makes the rest of the template backtrack as on older Rubies. TruffleRuby 40.0 also backtracks for some of these regular expressions.\n\nAs a result, templates that 2.9.0 matched in linear time on these runtimes are polynomial since 2.9.1. On MRI Ruby 3.2, this includes templates that combine a common shape with one of those expressions, such as `/{year}-{month}-{day}/{a}{b}`. When `Temp",
-      "severity": "medium",
-      "published": "2026-12-01T23:38:16+00:00",
-      "link": "https://github.com/advisories/GHSA-jrfq-gw62-2f3j"
-    },
-    {
-      "cve": "CVE-2026-141524",
-      "ghsa": "GHSA-q5vw-6v74-fg2g",
-      "title": "Addressable::Template#match and #extract take variable names from the URI, so a URI can add or reassign variables",
-      "description": "### Impact\n\n`Addressable::Template#match` and `#extract` take the name of a variable in a `;`, `?` or `&` expression from the URI, not from the template, when the variable isn't exploded. The template `/search{?q}` matches `/search?admin=true` and gives `{\"q\" => nil, \"admin\" => \"true\"}`: the mapping has a variable the template doesn't have, and `q` is missing its value. The URI can also give its value to another of the template's variables, which takes the first value it's given. `/files{;version}/{id}` matches `/files;id=secret/42` and gives `id` the value `\"secret\"`, not the `42` in its place in the path.\n\nA URI Template can only expand such a variable to its own name followed by `=` (Sections 3.2.7 to 3.2.9 of RFC 6570), and matching assigns the parts of a URI \"to the named variables\" (Section 1.4). So these URIs aren't expansions of the template, and the mappings name variables that ",
-      "severity": "low",
-      "published": "2026-12-01T23:36:55+00:00",
-      "link": "https://github.com/advisories/GHSA-q5vw-6v74-fg2g"
-    },
-    {
-      "cve": "CVE-2026-141469",
-      "ghsa": "GHSA-7cfw-w2rf-f3jc",
-      "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
-      "description": "### Summary\n\nReported by Nikhil Agrawal, Mettle Labs; reproduced only against a clean local install of `fast-xml-parser@5.11.2` on their own machine. `scanAttributeTokens` in `src/validator.js` rescans a leading-whitespace run on every loop iteration when it hits a stray `=`, giving Theta(n^2) time. A few-hundred-KB input stalls the event loop for tens of seconds. Reachable on the default path via both `XMLValidator.validate(xml)` and `new XMLParser().parse(xml, true)`, no non-default options.\n\n### Details\n\n\n`src/validator.js`, `scanAttributeTokens` — on a `=` with no attribute name before it, `i` is reset to one past the **token start**, not past the `=`, so the leading-whitespace scan repeats:\n\n```js\nfunction scanAttributeTokens(attrStr) {\n  const tokens = [];\n  const len = attrStr.length;\n  let i = 0;\n  while (i < len) {\n    const tokenStart = i;\n    // Leading whitespace before the n",
-      "severity": "medium",
-      "published": "2026-12-01T23:35:22+00:00",
-      "link": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-jwjq-c2gw-w78m",
-      "title": "Malicious code in executor-engine (PyPI)",
-      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of executor-engine were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully\ncharacterized here. See the linked references for detailed analysis and indicators of compromise.",
-      "severity": "high",
-      "published": "2026-12-01T23:14:47+00:00",
-      "link": "https://github.com/advisories/GHSA-jwjq-c2gw-w78m"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-2cv2-jjxv-85fg",
-      "title": "Malicious code in funcdesc (PyPI)",
-      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of funcdesc were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
-      "severity": "high",
-      "published": "2026-12-01T23:10:06+00:00",
-      "link": "https://github.com/advisories/GHSA-2cv2-jjxv-85fg"
-    },
-    {
-      "cve": "CVE-2026-123824",
-      "ghsa": "GHSA-5jff-8h8q-r5qx",
-      "title": "Symfony: XXE (Local File Read) in Config XmlUtils::parse() via validateOnParse = true",
-      "description": "### Description\n\n`Symfony\\Component\\Config\\Util\\XmlUtils::parse()` sets `$dom->validateOnParse = true` immediately before calling `loadXML()`, and only rejects documents carrying a doctype afterwards. Enabling DTD validation makes libxml load and process the doctype during `loadXML()`, which includes resolving external entities. `LIBXML_NONET` blocks `http://` but not `file://`, so a `file://` entity is read from disk before the doctype rejection can run.\n\nThis is the same defect as CVE-2026-45071 (GHSA-x6g4-fwcc-jj8w), which removed the flag from `Crawler::addXmlContent()` in the DomCrawler component. The occurrence in the Config component was not addressed at the time.\n\nThe clearest evidence is what libxml reports when the referenced file is not well formed on its own, since the errors are attributed to that file:\n\n```\n[ERROR 77] Premature end of data in tag root line 2 (in file:///...",
-      "severity": "low",
-      "published": "2026-12-01T23:04:16+00:00",
-      "link": "https://github.com/advisories/GHSA-5jff-8h8q-r5qx"
     }
   ]
 }
