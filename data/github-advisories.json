@@ -1,12 +1,615 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-04T06:16:15+00:00",
+  "fetched_at": "2026-12-05T04:47:05+00:00",
   "window_days": 3,
-  "window_start": "2026-12-02",
-  "window_end": "2026-12-04",
+  "window_start": "2026-12-03",
+  "window_end": "2026-12-05",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-140229",
+      "ghsa": "GHSA-9239-v992-p74f",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "description": "### Summary\n\nThe `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings.\n\n### Details\n\nThe check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk` — by then that input chunk's entire inflated output is resident:\n\n```ts\n// src/parse.ts:550-555\nthis[UNZIP].on('data', chunk => {\n  if (this[CHECKDECOMPRESSIONRATIO](chunk)) {\n    this[CONSUMECHUNK](chunk)\n  }\n})\n```\n\nCompressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget be",
+      "severity": "high",
+      "published": "2026-12-05T00:16:01+00:00",
+      "link": "https://github.com/advisories/GHSA-9239-v992-p74f"
+    },
+    {
+      "cve": "CVE-2026-145366",
+      "ghsa": "GHSA-jjv7-h974-mjch",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "description": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry.\n\nThe signer authorizes only the real identity, the issuer copies the whole SAN into the leaf, and istiod's client-certificate authenticator (CA gRPC server and XDS mTLS) then acts on the extra one",
+      "severity": "high",
+      "published": "2026-12-04T23:01:14+00:00",
+      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch"
+    },
+    {
+      "cve": "CVE-2026-145367",
+      "ghsa": "GHSA-2crx-44xc-8wq7",
+      "title": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+      "description": "### Summary\n\nIn ambient mode, `istiod` does not correctly convert the `trustDomains` and `notTrustDomains` source fields, or the `source.trustDomain` condition, of an `AuthorizationPolicy` into the policy that ztunnel enforces. As a result, a `DENY` rule that relies on them can have no effect, and an `ALLOW` rule that combines them with other source fields can admit callers that it is meant to exclude. Sidecars and waypoint proxies enforce these restrictions.\n\n### Details\n\n`handleRule` in [`pilot/pkg/serviceregistry/ambient/authorization.go`](https://github.com/istio/istio/blob/1.32.0/pilot/pkg/serviceregistry/ambient/authorization.go#L612-L621) converts `AuthorizationPolicy` rules for ztunnel. It builds each source match from IP blocks, namespaces, service accounts and principals. It never reads `trustDomains` or `notTrustDomains`. The intended behavior is to match them against the trus",
+      "severity": "medium",
+      "published": "2026-12-04T23:00:04+00:00",
+      "link": "https://github.com/advisories/GHSA-2crx-44xc-8wq7"
+    },
+    {
+      "cve": "CVE-2026-145371",
+      "ghsa": "GHSA-g435-phf9-7g5m",
+      "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "description": "### Summary\n\nIn ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoint can trigger it with namespace-scoped permissions alone, and istiod crash-loops until the ServiceEntry is removed\n\n### Details\n\nFor STRICT_DNS and LOGICAL_DNS clusters with no locality endpoints, buildCluster deliberately returns nil and records the DNSNoEndpointClusters metric (pilot/pkg/networking/core/cluster_builder.go). A DNS ServiceEntry maps to STRICT_DNS and DNS_ROUND_ROBIN to LOGICAL_DNS, so either builds to nil when it has no endpoints — for example when its workloadSelector matches no workloads. STATIC ServiceEntries are not affected (they map to EDS clusters).\n\nThe waypoint inbou",
+      "severity": "high",
+      "published": "2026-12-04T22:59:18+00:00",
+      "link": "https://github.com/advisories/GHSA-g435-phf9-7g5m"
+    },
+    {
+      "cve": "CVE-2026-145368",
+      "ghsa": "GHSA-r567-vfff-9c27",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "description": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workload that can reach istiod can crash the control plane, and repeating the request keeps it down.\n\n### Details\n\nWhen a discovery request carries error_detail, istiod records the error against the stream's WatchedResource for that type URL, inside the UpdateWatchedResource closure of ShouldRespond (pkg/xds/server.go) for state-of-the-world ADS, and shouldRespondDelta (pilot/pkg/xds/delta.go) for delta ADS. Neither closure handles a type the stream never subscribed to: Proxy.UpdateWatchedResource (pilot/pkg/model/context.go) passes a nil WatchedResource into the closure, which dereferences it.\n\nNo",
+      "severity": "high",
+      "published": "2026-12-04T22:57:53+00:00",
+      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27"
+    },
+    {
+      "cve": "CVE-2026-145372",
+      "ghsa": "GHSA-vwc3-94w5-r373",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "description": "### Summary\n\nWhen Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths:\n\n1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or\n2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy).\n\nBoth can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed.\n\n### Details\n\nThe `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (",
+      "severity": "high",
+      "published": "2026-12-04T22:54:05+00:00",
+      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373"
+    },
+    {
+      "cve": "CVE-2026-145369",
+      "ghsa": "GHSA-94hp-7c48-x2x3",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "description": "### Summary\n\nIstio validation rejects the internal annotations `internal.istio.io/parent-namespace` and `internal.istio.io/parents` when users set them, but it does not reject `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`. A user who can create an Istio `Gateway` in one namespace can set these two annotations to make the `Gateway` look like one generated by the Kubernetes Gateway API controller. This bypasses the strict gateway merging protection (`PILOT_ENABLE_STRICT_GATEWAY_MERGING`, enabled by default), so the `Gateway` is merged into a managed Gateway API gateway proxy in a different namespace. Because istiod read these annotations from stored resources and trusted them at merge time, a `Gateway` stored before the fix, or created while the validation webhook was unavailable, was also exploitable.\n\n\nStrict gateway merging is implemented in `filterS",
+      "severity": "medium",
+      "published": "2026-12-04T22:53:30+00:00",
+      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3"
+    },
+    {
+      "cve": "CVE-2026-145370",
+      "ghsa": "GHSA-7vw6-2xxx-fch6",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "description": "### Summary\n\nistiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing istiod to buffer the entire body in memory and be `OOMKilled`. Because this runs in istiod's default JWKS fetch mode and the background refresher re-fetches the malicious endpoint after every restart, istiod enters a crash loop and stops distributing configuration to the whole mesh.\n\n### Details\n\nIn `pilot/pkg/model/jwks_resolver.go`, `getRemoteContentWithRetry` reads the HTTP response body using an unbounded `io.ReadAll(resp.Body)`. Both the HTTP status check and `validateJWKSFormat` run only *after* the full body is read, meaning non-2xx and non-JWKS responses are completely buffered before reje",
+      "severity": "high",
+      "published": "2026-12-04T22:52:55+00:00",
+      "link": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6"
+    },
+    {
+      "cve": "CVE-2026-144342",
+      "ghsa": "GHSA-jcqr-c9r9-vgjh",
+      "title": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+      "description": "## Impact\n\nOn Windows, a local account with read access to a shared strict-lock claims directory can delay a later `StrictSoftFileLock` acquisition beyond its timeout. This requires an aged private record left by an interrupted acquisition. The observed effect was a delayed acquisition.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nWindows acquisitions now validate private records and leave them in place. Restrict read access through the directory and inherited file ACLs. Repeated interruptions can accumulate records and slow scans. Stop all users of the lock before manually cleaning up stale private records. [Fix in PR #1045](https://github.com/tox-dev/filelock/pull/1045)\n\n## Credits\n\nFound during maintainer review of PR #989: `REVIEW-989-private-reclaim`.",
+      "severity": "low",
+      "published": "2026-12-04T22:52:20+00:00",
+      "link": "https://github.com/advisories/GHSA-jcqr-c9r9-vgjh"
+    },
+    {
+      "cve": "CVE-2026-144338",
+      "ghsa": "GHSA-5qxg-3g64-7g62",
+      "title": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+      "description": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requested timeout, even when the lock is free. `AsyncReadWriteLock` constructs the same backend on the event-loop thread, so a slow initialization can also delay other tasks.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nDead-holder cleanup now checks a 50 ms budget between directory entries and can resume on a later connection. An individual filesystem operation can exceed that budget, and unvisited links can remain. Keep the database in a directory writable only by trusted accounts. A sticky bit still permits new directory entries. [Fix in PR #1096](https://github.com/tox-dev/filelock/pull/1096)\n\n## Credits\n\nNovember 18, 2026 filelock security review: ANT-2026-W2TXGKZX",
+      "severity": "low",
+      "published": "2026-12-04T22:51:58+00:00",
+      "link": "https://github.com/advisories/GHSA-5qxg-3g64-7g62"
+    },
+    {
+      "cve": "CVE-2026-144334",
+      "ghsa": "GHSA-fmp2-7mgr-gp5h",
+      "title": "filelock: Planted Windows path prevents private soft-lock recovery",
+      "description": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for locks in a private directory. If the holder dies, later processes can mistake the dead owner's marker for a remote hold and leave the lock unavailable.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nWindows now skips the Linux PID-namespace probe. Use the native Windows `FileLock` where suitable. For an existing stranded marker, verify that the holder has exited before using `break_lock()`. A finite lifetime can also expire a live holder. [Fix in PR #1036](https://github.com/tox-dev/filelock/pull/1036)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-K9PQD1EN`.",
+      "severity": "medium",
+      "published": "2026-12-04T22:51:31+00:00",
+      "link": "https://github.com/advisories/GHSA-fmp2-7mgr-gp5h"
+    },
+    {
+      "cve": "CVE-2026-144341",
+      "ghsa": "GHSA-x9cq-qqfm-8972",
+      "title": "filelock: Readable database oplock delays async cancellation on Windows",
+      "description": "## Impact\n\nOn Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases may grant the necessary access.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nAn interrupted acquire can now stop its worker between attempts. Lock construction still has its own five-second database-open budget. Restrict read access to the service account and set a finite lock timeout appropriate for shutdown. [Fix in PR #1059](https://github.com/tox-dev/filelock/pull/1059)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-YNJD4Y2W`.",
+      "severity": "low",
+      "published": "2026-12-04T22:51:01+00:00",
+      "link": "https://github.com/advisories/GHSA-x9cq-qqfm-8972"
+    },
+    {
+      "cve": "CVE-2026-144382",
+      "ghsa": "GHSA-7mx6-8qvh-pvc4",
+      "title": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "description": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The ownership check rejects an ambiguous overflow UID instead of treating matching numeric IDs as proof of ownership. [PR #977](https://github.com/tox-dev/filelock/pull/977)\n\n## Workaround\n\nUse a lock directory with a verified, mapped owner where untrusted accounts cannot supply or replace the protocol tree.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-50TKW02X).",
+      "severity": "low",
+      "published": "2026-12-04T22:50:36+00:00",
+      "link": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4"
+    },
+    {
+      "cve": "CVE-2026-144381",
+      "ghsa": "GHSA-gqj6-5294-r46r",
+      "title": "filelock: Strict soft lock can chmod unrelated directory",
+      "description": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock checks the claims directory and its entries before changing permissions. [PR #978](https://github.com/tox-dev/filelock/pull/978)\n\n## Workaround\n\nUse a trusted parent directory where other accounts cannot rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-8ERL4V7J).",
+      "severity": "low",
+      "published": "2026-12-04T22:50:04+00:00",
+      "link": "https://github.com/advisories/GHSA-gqj6-5294-r46r"
+    },
+    {
+      "cve": "CVE-2026-144353",
+      "ghsa": "GHSA-hjx8-83j4-9x3q",
+      "title": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "description": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. When SQLite side files are present, the lock opens the database through a private hard link. [PR #976](https://github.com/tox-dev/filelock/pull/976)\n\n## Workaround\n\nBefore upgrading, use a fresh private lock directory and database. Coordinate the move with all participants while no lock is held.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-J39GB53S).",
+      "severity": "low",
+      "published": "2026-12-04T22:44:03+00:00",
+      "link": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q"
+    },
+    {
+      "cve": "CVE-2026-144386",
+      "ghsa": "GHSA-x3f4-g3q6-f985",
+      "title": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "description": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The heartbeat verifies the holder token on the open descriptor before writing. A mismatch marks the hold as lost. The fix does not protect a lock directory that another account can replace. [PR #982](https://github.com/tox-dev/filelock/pull/982)\n\n## Workaround\n\nKeep the lock and its records in a directory where only trusted accounts can rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-CC0VMGLC).",
+      "severity": "low",
+      "published": "2026-12-04T22:43:14+00:00",
+      "link": "https://github.com/advisories/GHSA-x3f4-g3q6-f985"
+    },
+    {
+      "cve": "CVE-2026-144351",
+      "ghsa": "GHSA-69rv-9gxw-r2jh",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "description": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery keeps foreign-owned records away from the public lock path. [PR #975](https://github.com/tox-dev/filelock/pull/975)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-5VU02NND).",
+      "severity": "low",
+      "published": "2026-12-04T22:42:51+00:00",
+      "link": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh"
+    },
+    {
+      "cve": "CVE-2026-144350",
+      "ghsa": "GHSA-gvhc-qmqx-22pq",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "description": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery leaves a break record in place while the process identified by its name is running. PID reuse can therefore delay cleanup. [PR #974](https://github.com/tox-dev/filelock/pull/974)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-01PM0HYF).",
+      "severity": "low",
+      "published": "2026-12-04T22:42:12+00:00",
+      "link": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq"
+    },
+    {
+      "cve": "CVE-2026-144385",
+      "ghsa": "GHSA-vggp-mrgc-7g8j",
+      "title": "filelock: ReadWriteLock write holds overlap after WAL header race",
+      "description": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the lock checks SQLite's active journal mode and refuses a WAL transaction. [PR #980](https://github.com/tox-dev/filelock/pull/980)\n\n## Workaround\n\nRestrict write access to the lock database and its directory to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-HQPO34NX).",
+      "severity": "low",
+      "published": "2026-12-04T22:41:08+00:00",
+      "link": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j"
+    },
+    {
+      "cve": "CVE-2026-144387",
+      "ghsa": "GHSA-j77v-qg7h-37qr",
+      "title": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "description": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed during write acquisition.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. Each generation scan now has a work limit so acquisition can check its deadline between scans. A scan already in progress can still delay the timeout. [PR #981](https://github.com/tox-dev/filelock/pull/981)\n\n## Workaround\n\nRestrict write access to the lock's generation directory and its parent to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-9RZ0TW4O).",
+      "severity": "low",
+      "published": "2026-12-04T22:40:47+00:00",
+      "link": "https://github.com/advisories/GHSA-j77v-qg7h-37qr"
+    },
+    {
+      "cve": "CVE-2026-144352",
+      "ghsa": "GHSA-v72p-9mx4-gh3c",
+      "title": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "description": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock rejects an unsupported SQLite write format before granting a hold. [PR #979](https://github.com/tox-dev/filelock/pull/979)\n\n## Workaround\n\nRestrict write access to the lock database and its directory to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-8CJFU5GI).",
+      "severity": "low",
+      "published": "2026-12-04T22:40:23+00:00",
+      "link": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c"
+    },
+    {
+      "cve": "CVE-2026-144384",
+      "ghsa": "GHSA-h4mc-mqxc-5vrm",
+      "title": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "description": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID identifies an unrelated process in that namespace, changes to that process can allow two holders into the protected section at the same time.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade all processes sharing the lock to 4.3.0 or later. Configure each process’s `/proc` mount to match its PID namespace.\n\nFilelock now uses PID-based liveness checks when the mount cannot supply a reliable process start token. In that configuration, PID reuse can leave a dead holder’s marker in place until its configured lifetime expires or an operator verifies that the lock is abandoned and clears it. [Fix in PR #983](https://github.com/tox-dev/filelock/pull/983).\n\n## Credits\n\nOSS S",
+      "severity": "low",
+      "published": "2026-12-04T22:39:17+00:00",
+      "link": "https://github.com/advisories/GHSA-h4mc-mqxc-5vrm"
+    },
+    {
+      "cve": "CVE-2026-144389",
+      "ghsa": "GHSA-6hxh-7x44-pwfg",
+      "title": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "description": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `MarkerSoftFileLock` and `SoftFileLease` when another process holds a read-handle opportunistic lock on the stale marker.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now bounds the wait for the stale-marker rename and treats a canceled rename as contention. A single attempt, including a nonblocking one, can still spend roughly half a second in that rename. Restrict read access to the marker through its parent directory’s ACL. [Fix in PR #984](https://github.com/tox-dev/filelock/pull/984).\n\n## Credits\n\nReported by the filelock scanner: ANT-2026-82MUV4ZM.",
+      "severity": "low",
+      "published": "2026-12-04T22:38:32+00:00",
+      "link": "https://github.com/advisories/GHSA-6hxh-7x44-pwfg"
+    },
+    {
+      "cve": "CVE-2026-144388",
+      "ghsa": "GHSA-8f2v-28m2-26xx",
+      "title": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "description": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involved a world-readable file whose enclosing directory prevented access.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nAn environmental failure during the capability check now preserves the runtime’s advertised support for linking without following symlinks. Filelock can refuse acquisition if the runtime cannot honor that option. Use a lock directory whose entries and ancestors other accounts cannot rename, and restrict read permission on sensitive files. [Fix in PR #990](https://github.com/tox-dev/filelock/pull/990).\n\n## Credit",
+      "severity": "low",
+      "published": "2026-12-04T22:22:32+00:00",
+      "link": "https://github.com/advisories/GHSA-8f2v-28m2-26xx"
+    },
+    {
+      "cve": "CVE-2026-144392",
+      "ghsa": "GHSA-f37p-fqrx-f498",
+      "title": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "description": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking acquisition.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now opens the sentinel without waiting for an outstanding oplock break, letting the caller handle contention, cancellation and timeouts. Restrict sentinel read access to participating accounts. This fix covers opening the sentinel during acquisition. [Fix in PR #987](https://github.com/tox-dev/filelock/pull/987).\n\n## Credits\n\nReported in the filelock scan as ANT-2026-9GI58YA1.",
+      "severity": "low",
+      "published": "2026-12-04T22:22:02+00:00",
+      "link": "https://github.com/advisories/GHSA-f37p-fqrx-f498"
+    },
+    {
+      "cve": "CVE-2026-144391",
+      "ghsa": "GHSA-q5j8-xrw5-8mhf",
+      "title": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "description": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` client enters the protected section while the strict lock remains held. This affects applications sharing a path between strict and legacy soft locks.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now removes group and other write permission when creating strict sentinels and claims. Existing files retain their permissions. Use a private lock directory. If another account had write access to an existing sentinel, stop all clients and replace the sentinel before reusing the path. [Fix in PR #985](https://github.com/tox-dev/filelock/pull/985).\n\n## Credits\n\nReported by the filelock scanner: ANT-2026-IHP04UFY.",
+      "severity": "low",
+      "published": "2026-12-04T22:21:35+00:00",
+      "link": "https://github.com/advisories/GHSA-q5j8-xrw5-8mhf"
+    },
+    {
+      "cve": "CVE-2026-144383",
+      "ghsa": "GHSA-8gxc-gmm5-cjc4",
+      "title": "filelock: Failed async release can unlock under a later holder",
+      "description": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nAsync exclusive and reader/writer locks now cancel a queued backend call when submission fails, or settle its result if it already started. Isolate the application’s thread allowance from untrusted accounts. On an affected version, stop work that depends on the lock and restart the process after a submission failure. [Fix in PR #986](https://github.com/tox-dev/filelock/pull/986).\n\n## Cred",
+      "severity": "low",
+      "published": "2026-12-04T22:21:11+00:00",
+      "link": "https://github.com/advisories/GHSA-8gxc-gmm5-cjc4"
+    },
+    {
+      "cve": "CVE-2026-144393",
+      "ghsa": "GHSA-jw9g-h6rh-jp8v",
+      "title": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "description": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now checks the ownership and permissions of every protocol directory against the sticky lock parent and rejects unsafe trees. Use a private lock directory. If an unsafe tree already exists, stop all clients before removing it and letting filelock recreate it. [Fix in PR #988](https://github.com/tox-dev/filelock/pull/988).\n\n## Credits\n\nOSS Scanner: ANT-2026-UHV8G0TA.",
+      "severity": "low",
+      "published": "2026-12-04T22:20:30+00:00",
+      "link": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v"
+    },
+    {
+      "cve": "CVE-2026-144403",
+      "ghsa": "GHSA-6w8w-m5rc-xhvp",
+      "title": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "description": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlapping holds.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nStrict acquisition now refuses a sentinel owned by an untrusted account. Use a directory writable only by the participating account, or use strict clients consistently. Where a shared sticky directory is required, provision the sentinel under the locking account or directory owner before adding clients. [Fix in PR #992](https://github.com/tox-dev/filelock/pull/992)\n\n## Credits\n\nOSS Scanner: ANT-2026-DYZMWIDJ (mixed strict/soft variant).",
+      "severity": "low",
+      "published": "2026-12-04T22:20:00+00:00",
+      "link": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp"
+    },
+    {
+      "cve": "CVE-2026-144394",
+      "ghsa": "GHSA-fff3-xpx8-wvvv",
+      "title": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "description": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location and filesystem reuse of a previously trusted inode number. The overlap was confirmed on ext4, without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now checks ownership and permissions each time it opens a protocol directory. Keep the lock tree in place while lock instances are in use. If the tree must be removed, stop the processes that used it before resuming lock operations. [Fix in PR #988](https://github.com/tox-dev/filelock/pull/988).\n\n## Credits\n\nOSS Scanner: ANT-2026-STIBT5PU.",
+      "severity": "low",
+      "published": "2026-12-04T22:19:41+00:00",
+      "link": "https://github.com/advisories/GHSA-fff3-xpx8-wvvv"
+    },
+    {
+      "cve": "CVE-2026-144395",
+      "ghsa": "GHSA-22wc-j8c9-7gxg",
+      "title": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "description": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory that the other account could previously read.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now creates the final database link inside a fresh owner-only directory, verifies its permissions and requires the link to exist when SQLite opens it. Upgrade every process sharing the database before resuming operations. Until then, keep its parent writable only by the locking account or use a sticky shared parent. [Fix in PR #1096](https://github.com/tox-dev/filelock/pull/1096).\n\n## Credits\n\nOSS Scanner: ANT-2026-XYOWG885.",
+      "severity": "medium",
+      "published": "2026-12-04T22:19:18+00:00",
+      "link": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg"
+    },
+    {
+      "cve": "CVE-2026-144404",
+      "ghsa": "GHSA-qhq2-c99f-cqjv",
+      "title": "filelock: Read-only handles can strand strict lock claims on Windows",
+      "description": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was confirmed on Windows 11.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nThe lock now retains the handles needed to withdraw its public claims. Release can still wait for Windows or report a cleanup failure. Restrict read access to participating accounts. On an affected version, the original holder can retry release after the reader closes its handle. [Fix in PR #989](https://github.com/tox-dev/filelock/pull/989).\n\n## Credits\n\nOSS Scanner: ANT-2026-FZQZV3HB.",
+      "severity": "low",
+      "published": "2026-12-04T22:18:54+00:00",
+      "link": "https://github.com/advisories/GHSA-qhq2-c99f-cqjv"
+    },
+    {
+      "cve": "CVE-2026-144405",
+      "ghsa": "GHSA-386w-3w6q-9c53",
+      "title": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "description": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock.\n\n[oss-security-shopify](https://github.com/oss-security-shopify) reported this through private vulnerability reporting as `GHSA-386w-3w6q-9c53`, received on 17 November 2026.\n\n## Affected area\n\nAcquisition of the native Unix lock, `UnixFileLock`, which `FileLock` names where `fcntl` is available.\n\n## Attacker-controlled input\n\nAnother local account must be able to create the lock file before the victim does, in a sticky directory both can write, and must know or guess the lock path. It does not need access to t",
+      "severity": "low",
+      "published": "2026-12-04T22:16:18+00:00",
+      "link": "https://github.com/advisories/GHSA-386w-3w6q-9c53"
+    },
+    {
+      "cve": "CVE-2026-144406",
+      "ghsa": "GHSA-786j-gfwp-vhm5",
+      "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "description": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a translation leaves open, or an end tag that closes an element outside the translation, stays in the result.\n\nWhen the page is rendered on the server (SSR), the rest of the page follows the translation in the same HTML, and the browser parses it as a part of what is still open. An unclosed `<template>` hides the rest of the page, and an unclosed `<select>` takes it in. With `<object><svg>`, `<table><svg>` or `<math><mi><svg>`, the rest of the page is parsed as SVG, and a later inline `<script>` becomes an SVG script, whose character references are decoded before it runs. Text that the page puts in ",
+      "severity": "medium",
+      "published": "2026-12-04T22:15:28+00:00",
+      "link": "https://github.com/advisories/GHSA-786j-gfwp-vhm5"
+    },
+    {
+      "cve": "CVE-2026-144408",
+      "ghsa": "GHSA-9qc3-h48f-7h96",
+      "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "description": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim.\n\nThe HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `",
+      "severity": "high",
+      "published": "2026-12-04T22:14:08+00:00",
+      "link": "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
+    },
+    {
+      "cve": "CVE-2026-145239",
+      "ghsa": "GHSA-9gqj-583v-mpqp",
+      "title": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "description": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every request. `CUSTOM` rules on `ipBlocks` skip the external authorizer.\n\n### Details\n\n`ipBlocks`, `notIpBlocks` and `source.ip` are translated to the RBAC `direct_remote_ip` principal ([generator.go](https://github.com/istio/istio/blob/1.31.3/pilot/pkg/security/authz/model/generator.go#L151-L157)). Waypoints, and sidecars for HBONE inbound traffic, enforce policy on the `main_internal` internal listener, where the direct remote address is always `envoy://internal`. The `original_dst` listener filter only restores the remote address, so `remoteIpBlocks`/`notRemoteIpBlocks` and `remote.ip` (`remote_",
+      "severity": "medium",
+      "published": "2026-12-04T22:11:59+00:00",
+      "link": "https://github.com/advisories/GHSA-9gqj-583v-mpqp"
+    },
+    {
+      "cve": "CVE-2026-145236",
+      "ghsa": "GHSA-7m6f-j3gp-2r53",
+      "title": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "description": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHSA-w44g-8m76-8gc5 did the same for methods. A `when` condition with `key: request.headers[:authority]` still goes through the generic header matcher and compiles to a case-sensitive Envoy `:authority` matcher. Envoy routes hosts case-insensitively, so a request for `ADMIN.example.com` reaches the `admin.example.com` route but does not match a DENY rule on `request.headers[:authority]`, or does match an ALLOW rule with `notValues`. `request.headers[host]` has the same issue, because Envoy maps the `host` header to `:authority`. HTTP/1.1 and HTTP/2 are both affected.\n\n### Patches\nFixes are availa",
+      "severity": "medium",
+      "published": "2026-12-04T22:11:32+00:00",
+      "link": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53"
+    },
+    {
+      "cve": "CVE-2026-145240",
+      "ghsa": "GHSA-cxwg-46mx-q8hf",
+      "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "description": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. Netfilter keeps the ESTABLISHED state for the whole lifetime of a conntrack entry. That includes closed connections, which persist for  nf_conntrack_tcp_timeout_close  (default 10s). If a client reuses the same source IP and port for a new connection to the same destination within that window, the new SYN matches the stale entry and bypasses Envoy. The traffic reaches the application's listening socket directly as plaintext, without PeerAuthentication STRICT mTLS enforcement or AuthorizationPoli",
+      "severity": "high",
+      "published": "2026-12-04T22:10:42+00:00",
+      "link": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf"
+    },
+    {
+      "cve": "CVE-2026-145238",
+      "ghsa": "GHSA-635j-qv98-9275",
+      "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "description": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the resource name is passed to `url.Parse` and the error is ignored, so a name that fails to parse (for example `%zz`, `http://[::1`, or one containing a control character) leaves the parsed URL nil and the next field access panics. The panic is not recovered on the XDS stream and the istiod process exits. The crash happens before the namespace allowlist check, so the caller only needs a valid mesh identity: a workload certificate or a service account token with audience `istio-ca`, which any user who ",
+      "severity": "high",
+      "published": "2026-12-04T22:09:53+00:00",
+      "link": "https://github.com/advisories/GHSA-635j-qv98-9275"
+    },
+    {
+      "cve": "CVE-2026-144412",
+      "ghsa": "GHSA-fc57-wfhg-7c2w",
+      "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "description": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error.\n\n### Details\n\nIn GotaTun 0.9.2, `Connection::set_up` in `gotatun/src/device/mod.rs` passes the default 4096-byte `PacketBufPool` to `BufferedUdpReceive`. The non-GRO receiver in `gotatun/src/udp/socket/windows.rs` receives directly into that buffer.\n\nLocked Mio 1.1.1 documents `WSAEMSGSIZE` when a Windows datagram exceeds the receive buffer, and its source preserves the error. Locked Tokio 1.50.0 retries `WouldBlock` but propagates other errors. GotaTun's default `UdpRecv::recv_many_from` propagates this error to `",
+      "severity": "high",
+      "published": "2026-12-04T22:09:24+00:00",
+      "link": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w"
+    },
+    {
+      "cve": "CVE-2026-144417",
+      "ghsa": "GHSA-cxjx-4v5m-2vfx",
+      "title": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql",
+      "description": "### Summary\n\nThe dataset-preview endpoint `POST /jmreport/qurestSql` substitutes request parameters into the dataset SQL (`jimu_report_db.db_dyn_sql`, e.g. `select * from rep_demo_order_product where order_fk_id = '${orderId}'`) using **raw string replacement — no binding, no escaping — in current jimureport 2.5.2** (latest release, 2026-09-08). This is the same defective substitution class as CVE-2023-1454.\n\nSince the 1.9.x hardening the endpoint is no longer reachable by anonymous callers directly: `JimuReportTokenInterceptor` rejects requests without a valid token. However the interceptor's share logic (`isSharingEffective`) resolves the report behind the requested `apiSelectId` (`jimu_report_db → jimu_report_id`) and grants access when **that report has any active share without a share token** — i.e. an ordinary public dashboard link. Public share links are distributed to end users b",
+      "severity": "medium",
+      "published": "2026-12-04T22:08:39+00:00",
+      "link": "https://github.com/advisories/GHSA-cxjx-4v5m-2vfx"
+    },
+    {
+      "cve": "CVE-2026-145364",
+      "ghsa": "GHSA-rr2c-p22p-6r9r",
+      "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "description": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy.\n\n\n### Details\n\nA boolean operator-precedence error in `convertPeerAuthentication()`  ( `pilot/pkg/serviceregistry/ambient/authorization.go` ) causes Istio ambient mode to silently skip enforcement of a portLevelMtls  STRICT setting.\n\nWhen a workload-level `PeerAuthentication` has mode `PERMISSIVE` or `DISABLE`, it can also set `portLevelMtls` to `STRICT` on a specific port. If the namespace has no `STRICT` `PeerAuthentication` and the mesh-wide (root namespace) `PeerAuthentication` is `STRICT`, the port is wrongly treated as alr",
+      "severity": "high",
+      "published": "2026-12-04T22:07:09+00:00",
+      "link": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r"
+    },
+    {
+      "cve": "CVE-2026-144293",
+      "ghsa": "GHSA-q3c8-h5pg-2836",
+      "title": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "description": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefixed frames; a frame is initiated by sending `00` and ended by sending `FF`. If a client sends `00` and then sends a long series of bytes, the server will buffer this data in excess of `max_length`, potentially causing it to run out of memory if the message is continued indefinitely.\n\nThis has been mitigated by properly enforcing the `max_length` limit at the point where the data is buffered. It can also be prevented by not setting the `allow_drafts` option.\n\n### Proof of concept\n\nThis script dem",
+      "severity": "high",
+      "published": "2026-12-04T22:05:42+00:00",
+      "link": "https://github.com/advisories/GHSA-q3c8-h5pg-2836"
+    },
+    {
+      "cve": "CVE-2026-144294",
+      "ghsa": "GHSA-xr87-hm5c-qpwp",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "description": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection.\n\nIf the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `max_length`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's",
+      "severity": "high",
+      "published": "2026-12-04T22:05:10+00:00",
+      "link": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp"
+    },
+    {
+      "cve": "CVE-2026-144303",
+      "ghsa": "GHSA-mxfr-rg9v-vp3c",
+      "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "description": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so:\n\n```js\nserver.on('upgrade', (request, socket, body) => {\n  if (!websocket.isWebSocket(request)) return\n  let driver = websocket.http(request)\n  driver.io.write(body)\n  // set up event listeners...\n  driver.start()\n})\n```\n\nThis API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this v",
+      "severity": "high",
+      "published": "2026-12-04T21:54:48+00:00",
+      "link": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"
+    },
+    {
+      "cve": "CVE-2026-144302",
+      "ghsa": "GHSA-pgmr-8h6h-x8vv",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "description": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection.\n\nIf the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's h",
+      "severity": "high",
+      "published": "2026-12-04T21:54:20+00:00",
+      "link": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv"
+    },
+    {
+      "cve": "CVE-2026-144306",
+      "ghsa": "GHSA-c8pq-854x-25q2",
+      "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
+      "description": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests.\n\n**This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with direct access could send a request body split into many small chunks, forcing the server to create excessive string objects and causing memory exhaustion.\n\n### Proof of concept\n\n```js\nimport http from \"node:http\";\nimport { Server } from \"engine.io\";\nimport { Socket } from \"engine.io-client\";\n\n// Start a vulnerable Engine.IO server\nconst engine = new Server();\nconst server = http.createServer();\nengine.attach(server);\n\nserver.listen(3000, async () => {\n  console.log(\"Vulnerable server listening on p",
+      "severity": "high",
+      "published": "2026-12-04T21:53:24+00:00",
+      "link": "https://github.com/advisories/GHSA-c8pq-854x-25q2"
+    },
+    {
+      "cve": "CVE-2026-141514",
+      "ghsa": "GHSA-3924-r96c-gp9w",
+      "title": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "description": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copie",
+      "severity": "low",
+      "published": "2026-12-04T21:52:16+00:00",
+      "link": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+    },
+    {
+      "cve": "CVE-2026-141548",
+      "ghsa": "GHSA-q7gf-2v9f-xq2p",
+      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "description": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` still fills about `nb_blocks` blocks of 1 KiB (it rounds the count down to a multiple of 4). Whenever that small allocation succeeds, the result is a heap buffer overflow (write). The three such cases I ran ended in a segmentation fault, where a caller would expect `MemoryError`. For some values the wrapped size is itself too large (for example `nb_blocks = 2**32 - 1`); then `malloc` fails and the call raises `MemoryError`.\n\nThe scope is narrow:\n\n- Only 32-bit builds are affected. Every wheel on PyPI for the affected releases is 64-bit, and there the product cannot wrap. A 32-bit build comes fr",
+      "severity": "low",
+      "published": "2026-12-04T21:51:37+00:00",
+      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p"
+    },
+    {
+      "cve": "CVE-2026-141557",
+      "ghsa": "GHSA-hh7f-fmp2-c679",
+      "title": "Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "description": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Two kinds of input get past that check, and the proxy returns the internal response to the caller:\n\n1. A public URL that answers with a redirect to an internal address. The hostname is checked once and `requests` follows the redirect.\n2. A URL like `http://127.0.0.1:8080\\@x.invalid/../latest/meta-data/iam`. The check resolves `x.invalid`, the lookup fails, and the check allows it. `requests` then connects to `127.0.0.1:8080` and requests `/latest/meta-data/iam`.\n\nGHSA-9394 fixed `/api/audio/proxy` by moving it to `server_utils/url_guard.fetch`, but the web proxy still uses its own validator. The",
+      "severity": "medium",
+      "published": "2026-12-04T21:51:09+00:00",
+      "link": "https://github.com/advisories/GHSA-hh7f-fmp2-c679"
+    },
+    {
+      "cve": "CVE-2026-141547",
+      "ghsa": "GHSA-fv38-chg5-6pg2",
+      "title": "PDM: A project pdm.toml can still set cache_dir, which brings back project-controlled plugin code at pdm startup",
+      "description": "## Summary\n\nGHSA-qq6c-99pv-prvf was fixed by moving the per-project plugin library out of the project, to `<cache_dir>/plugins/<project name>-<hash>`. `cache_dir` is declared global-only, but that is checked only when a value is written. A `pdm.toml` committed to a repository (the docs recommend committing it) can still set `cache_dir`, and the plugin library path is then computed under a directory the repository controls. A repository can ship that directory with a `.pth` file, and pdm runs it at startup, before parsing arguments. In my test `pdm --version` was enough.\n\nThe plugin directory name contains a hash of the absolute project path, so the repository has to guess where it will be checked out. In CI and container builds the path is usually fixed (`/app`, `/home/runner/work/<repo>/<repo>`, `/workspaces/<repo>`), and a repository can include directories for several guesses.\n\n## Det",
+      "severity": "high",
+      "published": "2026-12-04T21:49:17+00:00",
+      "link": "https://github.com/advisories/GHSA-fv38-chg5-6pg2"
+    },
+    {
+      "cve": "CVE-2026-144291",
+      "ghsa": "GHSA-c6wh-w8c3-cv3g",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "description": "### Summary\n\n`glob`'s `ignore` option composes an absolute ignore pattern by pasting the\nresolved `root`/`cwd` path into a glob *string*, then re-parsing that string\nwith `minimatch`. The path is escaped with `minimatch`'s `escape()`, but\n`escape()` only escapes `{` and `}` when `magicalBraces` is enabled — which\n`glob` does not do. A root path containing braces is therefore brace-expanded\nduring re-parsing, and the resulting ignore pattern no longer matches the real\npath. The exclusion is silently dropped and the excluded file is returned.\n\n### Root cause\n\n`src/ignore.ts:84-88`\n\n```ts\nconst slashRoot = cwd?.resolve(root ?? '/').fullpath() ?? '/'\nthis.slashRoot = escape(\n  slashRoot.replace(/\\\\/g, '/').replace(/\\/$/, ''),\n  { windowsPathsNoEscape },        // <-- no `magicalBraces`\n)\n```\n\n`src/ignore.ts:121-125`\n\n```ts\nconst glob =\n  p.root() === '/' ?\n    `${this.slashRoot}/${p.rest()?.",
+      "severity": "medium",
+      "published": "2026-12-04T21:47:55+00:00",
+      "link": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+    },
+    {
+      "cve": "CVE-2026-144336",
+      "ghsa": "GHSA-qg3h-xpfc-449f",
+      "title": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+      "description": "## Impact\n\nIf another local account can create or modify a SQLite lock database, loading its schema can consume CPU past the acquisition timeout even when the lock is free. Both `ReadWriteLock` and `AsyncReadWriteLock` load the schema. Tests confirmed a finite timeout overrun.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nThe SQLite backend now applies tighter schema limits and checks progress more often. An existing database above those limits can raise `ValueError`. Use a dedicated lock database in a directory writable only by trusted accounts. [Fix in PR #1035](https://github.com/tox-dev/filelock/pull/1035)\n\n## Credits\n\nOSS Scanner, `ANT-2026-DW94VV2H`.",
+      "severity": "low",
+      "published": "2026-12-04T21:42:10+00:00",
+      "link": "https://github.com/advisories/GHSA-qg3h-xpfc-449f"
+    },
+    {
+      "cve": "CVE-2026-144335",
+      "ghsa": "GHSA-cx2x-xp53-fq3w",
+      "title": "filelock: Failed async lock construction disables fork resets for other locks",
+      "description": "## Impact\n\nOn POSIX, an `AsyncReadWriteLock` constructor failure could prevent a forked child from resetting unrelated locks, including locks in private directories. The process had to retain the failed construction and then fork. A local account able to populate an optional lock path could cause the initial failure. Overlapping holds were demonstrated only when the child reused an active SQLite lock before exec, an unsupported operation.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nThe wrapper now registers for fork cleanup after construction succeeds. Keep optional lock paths in trusted directories. On the affected release, restart the process before forking after a retained constructor failure. Children must still exec or exit before using an inherited active SQLite lock. [Fix in PR #1031](https://github.com/tox-dev/filelock/pull/1031)\n\n##",
+      "severity": "medium",
+      "published": "2026-12-04T21:41:46+00:00",
+      "link": "https://github.com/advisories/GHSA-cx2x-xp53-fq3w"
+    },
+    {
+      "cve": "CVE-2026-144333",
+      "ghsa": "GHSA-f65c-c2qh-wf3m",
+      "title": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+      "description": "## Impact\n\nIf another local account can write to a `StrictSoftFileLock` claims directory, a crowded directory can delay nonblocking and timed acquisitions and increase the caller's memory use. The effect concerns availability of that shared lock.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nAcquisition now limits how many records it examines. A crowded directory can still cause a timeout or a `SoftFileLockProtocolError`; the `claims` inspection property still enumerates all public claims. Restrict write access to the claims directory and its parent. [Fix in PR #1040](https://github.com/tox-dev/filelock/pull/1040)\n\n## Credits\n\nOSS security report, ANT-2026-Q3X5FCZO.",
+      "severity": "low",
+      "published": "2026-12-04T21:41:17+00:00",
+      "link": "https://github.com/advisories/GHSA-f65c-c2qh-wf3m"
+    },
+    {
+      "cve": "CVE-2026-144340",
+      "ghsa": "GHSA-c7vg-7rqj-fjhq",
+      "title": "filelock: Untrusted lock waits can stall release of private async locks",
+      "description": "## Impact\n\nConcurrent `AsyncSoftReadWriteLock` waits could occupy every worker in the default executor and delay the release of an unrelated private lock in the same process. This requires enough simultaneous waits and a workload that uses lock paths another account can influence, such as a group-writable, non-sticky directory.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nEach soft reader/writer wrapper now has a worker of its own by default. If the application supplies a shared executor, keep a worker available for releases. Limit concurrent waits and keep lock directories private or use appropriately protected sticky directories. [Fix in PR #1073](https://github.com/tox-dev/filelock/pull/1073)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-O69ASZD0`.",
+      "severity": "medium",
+      "published": "2026-12-04T21:39:17+00:00",
+      "link": "https://github.com/advisories/GHSA-c7vg-7rqj-fjhq"
+    },
+    {
+      "cve": "CVE-2026-144339",
+      "ghsa": "GHSA-57mc-wxv7-332q",
+      "title": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+      "description": "## Impact\n\nOn Windows, a local account with read access to a native lock file can delay a nonblocking or short-timeout `FileLock` acquisition. With `AsyncFileLock(run_in_executor=False)`, the delay also blocks unrelated tasks on the event loop. The default executor keeps the loop responsive but an acquisition can still miss its own deadline on the affected release.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nThe acquisition loop now treats an oplock conflict as contention immediately. Nonblocking calls can raise `Timeout` even if the file becomes available shortly afterward. Restrict lock-file read access to trusted accounts and retain the default async executor. [Fix in PR #1033](https://github.com/tox-dev/filelock/pull/1033)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-F0PRXOX0`.",
+      "severity": "low",
+      "published": "2026-12-04T21:38:39+00:00",
+      "link": "https://github.com/advisories/GHSA-57mc-wxv7-332q"
+    },
+    {
+      "cve": "CVE-2026-144349",
+      "ghsa": "GHSA-jcf5-mpj4-xfg8",
+      "title": "filelock: ReadWriteLock can remove unrelated empty directories",
+      "description": "## Impact\n\nOn POSIX, `ReadWriteLock` can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Cleanup verifies that it removed a link to the lock database before removing directories. An interrupted acquisition can leave an empty directory behind without blocking future acquisitions. [PR #973](https://github.com/tox-dev/filelock/pull/973)\n\n## Workaround\n\nUse a parent directory where untrusted accounts cannot rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-KHP4PR98).",
+      "severity": "medium",
+      "published": "2026-12-04T21:37:56+00:00",
+      "link": "https://github.com/advisories/GHSA-jcf5-mpj4-xfg8"
+    },
+    {
+      "cve": "CVE-2026-144421",
+      "ghsa": "GHSA-8jw7-82jp-wr2c",
+      "title": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
+      "description": "### Summary\n\nAn AuthorizationPolicy with an empty `to` or `from` entry crashes istiod mesh-wide in ambient mode, and istiod crash-loops until the policy is removed.\n\n### Details\n\nIn ambient mode istiod converts each AuthorizationPolicy for ztunnel in handleRule (pilot/pkg/serviceregistry/ambient/authorization.go). It reads `to.operation` and `from.source` without a nil check, so a rule with `to: [{}]` or `from: [{}]` panics on a krt goroutine and takes istiod down. The CRD schema does not require `operation` or `source`, so only the validating webhook rejects these objects. When an AuthorizationPolicy is not validated, e.g. `global.configValidation=false`, an install without `istiod-default-validator` (no default revision) and an object with no `istio.io/rev` label, or the fail-open window before the webhook is ready, the object is stored and istiod crash-loops on every restart until it ",
+      "severity": "medium",
+      "published": "2026-12-04T21:29:02+00:00",
+      "link": "https://github.com/advisories/GHSA-8jw7-82jp-wr2c"
+    },
+    {
+      "cve": "CVE-2026-145237",
+      "ghsa": "GHSA-gf6w-6mxv-5fj4",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "description": "### Summary\n\nIn multicluster installations, a proxy can report a different cluster in its node metadata than the one its token was validated against, and istiod serves it secrets from the claimed cluster.\n\n### Details\n\nistiod validates an XDS client's Kubernetes token against the cluster named in the `clusterid` gRPC header, but then uses the client-supplied `CLUSTER_ID` from node metadata for everything cluster-scoped, including SDS. The two were never compared. For a `kubernetes://` credential, SDS runs both the SubjectAccessReview and the secret lookup in the claimed cluster, keyed only on the proxy's namespace and service account. A workload whose token is valid in cluster A can claim `CLUSTER_ID=B` and receive TLS private keys from cluster B whenever a service account with the same namespace and name may read secrets there, which is the default for gateways installed with the same H",
+      "severity": "medium",
+      "published": "2026-12-04T21:28:18+00:00",
+      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4"
+    },
+    {
+      "cve": "CVE-2026-144419",
+      "ghsa": "GHSA-w44g-8m76-8gc5",
+      "title": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
+      "description": "### Impact\nAn `AuthorizationPolicy` `DENY` rule with `methods` (or an `ALLOW` rule with `notMethods`) is compiled to a case-sensitive `:method` matcher. Over HTTP/2 a request whose method differs only in case (e.g. `post` instead of `POST`) does not match the rule and is forwarded to the workload, bypassing the authorization policy. HTTP/1.1 is not affected because the codec rejects non-uppercase methods before authorization.\n\n### Patches\nFixes are available in 1.29.9, 1.30.6 and 1.31.2.\n\n### Workarounds\nUse `ALLOW` policies with an explicit `methods` allow-list instead of `DENY` / `notMethods` rules; a case-mismatched method does not match the allow-list and is denied.",
+      "severity": "high",
+      "published": "2026-12-04T21:27:29+00:00",
+      "link": "https://github.com/advisories/GHSA-w44g-8m76-8gc5"
+    },
+    {
+      "cve": "CVE-2026-144420",
+      "ghsa": "GHSA-7p2q-4xvg-vxc6",
+      "title": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
+      "description": "### Summary\n\nA ServiceEntry that claims an IP-addressed waypoint's address crashes istiod mesh-wide (ambient mode) and it crash-loops until the ServiceEntry is removed.\n\n\n### Details\n\nIn ambient mode istiod resolves an IP-addressed waypoint's owning service by (network, IP), with no namespace in the key. The EDS shim uses krt.FetchOne over the ServicesByAddress index in RegisterEdsShim (pilot/pkg/serviceregistry/ambient/sidecar_interop.go); when two services share the address it panics (\"FetchOne found for more than 1 item\") on a krt goroutine and takes istiod down. A ServiceEntry with spec.addresses set to the waypoint ClusterIP, in any namespace, creates the collision, and it persists so istiod crash-loops until the ServiceEntry is deleted.\n\n### Patches\nFixes are available in 1.29.9, 1.30.6 and 1.31.2\nWorkarounds: delete the colliding ServiceEntry; restrict who may create ServiceEntry ",
+      "severity": "high",
+      "published": "2026-12-04T21:25:58+00:00",
+      "link": "https://github.com/advisories/GHSA-7p2q-4xvg-vxc6"
+    },
+    {
+      "cve": "CVE-2026-144409",
+      "ghsa": "GHSA-mp7h-j8pr-w35w",
+      "title": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "description": "### Summary\n\nIn vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it:\n\n- With `'__proto__'`, all three methods write into `Object.prototype`.\n- With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`.\n- With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions.\n\n`setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the ",
+      "severity": "high",
+      "published": "2026-12-04T21:24:58+00:00",
+      "link": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
+    },
+    {
+      "cve": "CVE-2026-144418",
+      "ghsa": "GHSA-qm8v-g4f9-qhjx",
+      "title": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
+      "description": "### Impact\nWhen a BackendTLSPolicy's `caCertificateRefs` cannot be resolved, sidecar proxies drop the upstream TLS transport socket and send traffic in **plaintext** instead of blocking it (fail open), defeating the encryption and CA validation the policy required. An on-path attacker can read or modify that traffic. Gateway proxies are not affected; they fail closed. The downgrade is silent; only `ResolvedRefs=False` on the policy signals it.\n\n### Patches\nFixes are available in 1.30.4 and 1.29.7\n\n### Workarounds\nPrefer `WellKnownCACertificates: System` and keep the referenced CA ConfigMap present and stable; enforce upstream encryption independently (e.g. STRICT mTLS).",
+      "severity": "medium",
+      "published": "2026-12-04T21:16:11+00:00",
+      "link": "https://github.com/advisories/GHSA-qm8v-g4f9-qhjx"
+    },
+    {
+      "cve": "CVE-2026-68548",
+      "ghsa": "GHSA-vm84-8c4p-64hx",
+      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "description": "## Summary\nAlgernon's URL-prefix authorization gate matches its protected prefixes (`/admin`, `/repo`, `/data`) with **case-sensitive** `strings.HasPrefix`, while the exact same raw `req.URL.Path` is later resolved against the filesystem. On case-insensitive filesystems (Windows NTFS — always; macOS APFS/HFS+ — default), a request for `/Admin/secret.lua` evades every protected-prefix check, falls through to the public-prefix accept branch, and then resolves on disk to `admin/secret.lua`. The result is an **unauthenticated bypass** of the `/admin`, `/repo`, and `/data` authorization boundary, enabling read (and, for Lua files, execution) of protected content. The permission system is active in the **default** configuration.\n\n## Root Cause\nThe permission gate `Rejected()` (default BoltDB backend: `vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go:118-149`; identical logic in `v",
+      "severity": "critical",
+      "published": "2026-12-04T21:14:58+00:00",
+      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx"
+    },
+    {
+      "cve": "CVE-2026-68538",
+      "ghsa": "GHSA-395p-pj7r-jm42",
+      "title": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
+      "description": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.15.0 up to (but not including) the patched release, resolving the CSS `counters(name, sep)` function in generated content was bounded neither in the size of a single expansion nor in the aggregate work across an element tree.\n\nA CSS counter chain grows by one entry per `counter-reset`, and per CSS Lists 3 §4.4 a reset is scoped to the originating element, its descendants, and its following siblings — so among N sibling elements the i-th element's active chain has about `i` entries. `counters(name, sep)` joins that chain with an attacker-controlled separator string, and each matching element emits its own resolved copy. A document such as:\n\n```html\n<style>\n  div { counter-reset: x }\n  div::before { content: counters(x, \"……long separator……\") }\n</style>\n<div>",
+      "severity": "high",
+      "published": "2026-12-04T21:13:48+00:00",
+      "link": "https://github.com/advisories/GHSA-395p-pj7r-jm42"
+    },
+    {
+      "cve": "CVE-2026-137197",
+      "ghsa": "GHSA-w3gc-668g-rf8f",
+      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "description": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file.\n\nThe detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file:\n\n- the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`;\n- the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`;\n- the command ends ",
+      "severity": "high",
+      "published": "2026-12-04T19:52:52+00:00",
+      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+    },
     {
       "cve": "CVE-2026-137198",
       "ghsa": "GHSA-m6qr-m48x-3xhh",
@@ -303,609 +906,6 @@
       "severity": "medium",
       "published": "2026-12-03T18:08:58+00:00",
       "link": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp"
-    },
-    {
-      "cve": "CVE-2026-140391",
-      "ghsa": "GHSA-qm7q-q8h9-jg8q",
-      "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
-      "description": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option, and the application uses it for its documented purpose. There are two independent variants.\n\nBoth variants reproduce on Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case and the \"expression split by a removed element\" case are still correctly scrubbed, so this is a gap in the existing protection, not a missing feature.\n\n### Details\n\n`SAFE_F",
-      "severity": "medium",
-      "published": "2026-12-03T18:07:54+00:00",
-      "link": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q"
-    },
-    {
-      "cve": "CVE-2026-142645",
-      "ghsa": "GHSA-v5ch-g375-82r6",
-      "title": "Laravel: Temporary signed URL expiration bypass",
-      "description": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary signed URL may be accepted. Exploitation requires a request line long enough to exceed `max_input_vars`, which depends on server and proxy limits.\n\n### Patches\n\nThis issue has been patched in Laravel 12.72.0 and 13.41.0: https://github.com/laravel/framework/pull/62349. Users should upgrade to one of these versions or later.\n\n### Workarounds\n\n- Limit URL length at the web server. Default nginx and Apache settings already reject the long URL the attack needs.\n- If web server configuration is unavailable, add a middleware ahead of `signed` that returns an error when the raw query has more pairs ",
-      "severity": "medium",
-      "published": "2026-12-03T18:06:34+00:00",
-      "link": "https://github.com/advisories/GHSA-v5ch-g375-82r6"
-    },
-    {
-      "cve": "CVE-2026-142647",
-      "ghsa": "GHSA-6rv8-qj5v-p8ch",
-      "title": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
-      "description": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An attacker can use this to add a second `expires` field to the signed URL. The signature covers that field, but request parsing reads it as the authoritative value, so the signed URL is treated as never expiring. Exploitation requires the application to forward such input into signed URL generation.\n\n### Patches\n\nThis issue has been patched in Laravel 12.72.0 and 13.41.0, which URL-encode numeric-keyed query parameters: https://github.com/laravel/framework/pull/62401. Users should upgrade to one of these versions or later.\n\n### Workarounds\n\nDo not pass request-derived arrays to signed route gene",
-      "severity": "medium",
-      "published": "2026-12-03T18:00:58+00:00",
-      "link": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch"
-    },
-    {
-      "cve": "CVE-2026-142652",
-      "ghsa": "GHSA-96p7-33vc-xgf2",
-      "title": "Agenta: SQL injection in tracing full-text content filter",
-      "description": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs against the tracing database, so an attacker can read tracing data from every project and every tenant, including other tenants' traces and spans. The attacker reads the data blind, for example through boolean or timing conditions.\n\nThe tracing data is stored in a separate Postgres database. Users, API keys and secrets are stored in a different database, and this query cannot reach them.\n\n### Affected code\n\n`api/oss/src/dbs/postgres/tracing/utils.py`, function `_handle_fts_field`.\n\n### Patches\n\n",
-      "severity": "high",
-      "published": "2026-12-03T17:59:37+00:00",
-      "link": "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
-    },
-    {
-      "cve": "CVE-2026-142651",
-      "ghsa": "GHSA-2mwr-p8j5-rm33",
-      "title": "WhoDB: Unauthenticated host file read through forged profile trust",
-      "description": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attacker who can reach WhoDB and operate a MySQL server reachable from the WhoDB host can make the driver answer a `LOAD DATA LOCAL INFILE` request with a file from the WhoDB host. Files are limited to those readable by the WhoDB process, and their contents are sent to the attacker-controlled MySQL server.\n\nThis is a bypass of the trust boundary introduced while remediating CVE-2025-24787 / GHSA-c7w4-9wv8-7x7c. It has a distinct root cause and affected-version range, so it is tracked separately.\n\n## Affected path\n\nThe legacy credential middleware decoded attacker-supplied JSON directly into `Creden",
-      "severity": "high",
-      "published": "2026-12-03T17:52:26+00:00",
-      "link": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
-    },
-    {
-      "cve": "CVE-2026-88991",
-      "ghsa": "GHSA-8f3c-h6mw-83ch",
-      "title": "silverstripe/userforms allows server-side template injection in email subjects",
-      "description": "### Impact\nThe email subject of a user-defined form email recipient was rendered as a template when the form was submitted. A CMS author who can edit user defined forms could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-001](https://www.silverstripe.org/download/security-releases/ss-2026-001) also fixes it.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "severity": "high",
-      "published": "2026-12-03T17:41:03+00:00",
-      "link": "https://github.com/advisories/GHSA-8f3c-h6mw-83ch"
-    },
-    {
-      "cve": "CVE-2026-88990",
-      "ghsa": "GHSA-32cf-mp5x-gv7j",
-      "title": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates",
-      "description": "### Impact\nThe email template of an advanced workflow \"Notify Users\" action was rendered as a template when the action ran. A CMS user who can edit workflow definitions could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-002](https://www.silverstripe.org/download/security-releases/ss-2026-002) also fixes it.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "severity": "high",
-      "published": "2026-12-03T17:32:34+00:00",
-      "link": "https://github.com/advisories/GHSA-32cf-mp5x-gv7j"
-    },
-    {
-      "cve": "CVE-2026-65840",
-      "ghsa": "GHSA-vxjw-gv4f-vq58",
-      "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-      "description": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments (`HOST_MODE=single`, the default) are NOT affected.**\n\n## Affected Component\n\n`app/services/sqlstore/postgres/tenant.go:133` — `getVerificationByKey`\n\n## Vulnerability Details\n\nThe `getVerificationByKey` function queries the `email_verifications` table without filtering by `tenant_id`:\n\n```sql\n-- Vulnerable query (line 133)\nSELECT id, email, name, key, created_at, verified_at, expires_at, kind, user_id, attempts\nFROM email_verifications\nWHERE key = $1 AND kind = $2\nLIMIT 1\n```\n\nThe table's unique index is `(tenant_id, key)` — the same key can theoretically exist across tenants. Without the `te",
-      "severity": "critical",
-      "published": "2026-12-03T17:24:13+00:00",
-      "link": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
-    },
-    {
-      "cve": "CVE-2026-140000",
-      "ghsa": "GHSA-j7r2-xppq-m353",
-      "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
-      "description": "### Summary\n\nWith the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial memory inflation and lead to the server running out of memory and crashing.\n\n### Details\n\n`websocket-driver` handles incoming TCP input via a `pipe()` call that feeds `Buffer` objects read from a TCP stream into the driver. A class named `StreamReader` stores the sequence of received buffers in an array and its `read(length)` method is used by the parser to consume arbitrary-sized chunks of the input stream.\n\nIf the requested `length` is smaller than the length of the first `Buffer` in the input queue, the `Buffer.slice()` method is used to take a reference to a slice of that `Buffer` without c",
-      "severity": "high",
-      "published": "2026-12-03T02:45:03+00:00",
-      "link": "https://github.com/advisories/GHSA-j7r2-xppq-m353"
-    },
-    {
-      "cve": "CVE-2026-141556",
-      "ghsa": "GHSA-5gvf-7wqf-r4cv",
-      "title": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
-      "description": "## Summary\n\nWhen `safe_attrs_only=False`, the Cleaner still tries to remove JavaScript (`javascript=True` is the default): it deletes `on*` attributes (`lxml_html_clean/clean.py:381-389` in 0.4.6) and blanks `javascript:` URLs through `doc.rewrite_links(self._remove_javascript_link)` (`clean.py:390`). `rewrite_links` only visits the attributes listed in `lxml.html.defs.link_attrs`, and two kinds of attributes that can carry script are not on that list:\n\n1. `srcdoc` on `<iframe>`. Its value is a complete HTML document that the browser renders inside the frame. With `host_whitelist` set, the `<iframe>` itself is kept, and `srcdoc` takes priority over `src`, so the whitelisted `src` no longer matters.\n2. `to`, `values` (and `from`, `by`) on the SVG animation elements `<set>` and `<animate>`. With `attributeName=\"href\"` they set the `href` of the enclosing SVG `<a>` at runtime, so `javascrip",
-      "severity": "medium",
-      "published": "2026-12-03T02:41:48+00:00",
-      "link": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv"
-    },
-    {
-      "cve": "CVE-2026-141555",
-      "ghsa": "GHSA-vfhw-gfwp-vxfj",
-      "title": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
-      "description": "## Summary\n\nWith `comments=False`, the Cleaner removes only IE conditional comments (`lxml_html_clean/clean.py:363-366`, `kill_conditional_comments` at `599-607`) and keeps every other comment (`421-422`, `511-513`). libxml2 parses the content of `<noscript>` as markup, so `<!--</noscript><img src=x onerror=...>-->` is a single comment node and is returned unchanged. A browser with scripting enabled treats `<noscript>` as raw text, closes it at the first `</noscript>`, and parses the rest as live markup. The `<img onerror>` handler runs when the cleaned output is rendered in a page, with no click.\n\nThe default `Cleaner()` is not affected, because it removes all comments. The same comment outside `<noscript>` stays an inert comment in the browser.\n\nThis is the parser difference from GHSA-5jfw-gq64-q45f. The `</noscript` check added for it (`clean.py:668-670`) is applied to `<style>` text ",
-      "severity": "medium",
-      "published": "2026-12-03T02:40:18+00:00",
-      "link": "https://github.com/advisories/GHSA-vfhw-gfwp-vxfj"
-    },
-    {
-      "cve": "CVE-2026-14534",
-      "ghsa": "GHSA-m6fh-58r7-x697",
-      "title": "Fickling safety checks can miss dangerous standard-library imports",
-      "description": "# Analysis\n\nThe fix adds `_posixsubprocess`, `site` and `atexit` to the blocklist (https://github.com/trailofbits/fickling/commit/e8408615b63adf034f891f653692ab9b51f0f5af).\n\n# Original report\n\n_posixsubprocess, site, and atexit are missing from UNSAFE_IMPORTS in fickle.py. This shares the same root cause as CVE-2026-22607 and GHSA-5cxw-w2xg-2m8h.\n\n_posixsubprocess.fork_exec:  C-level process spawner. check_safety() returns LIKELY_SAFE with 0 findings on 0.1.10.\n\nOvertlyBadEvals skips them because they're in likely_safe_imports (stdlib). UnsafeImports doesn't catch them because they're not in the denylist. SETITEMS pattern defeats UnusedVariables.\n\nPoC (tested against 0.1.10 from PyPI):\n\n#!/usr/bin/env python3\n\nimport sys\n\nfrom fickling.analysis import check_safety\nfrom fickling.fickle import UNSAFE_IMPORTS, Pickled\nimport fickling.fickle as op\n\n\nBYPASS_TARGETS = [\n    {\n        \"module\":",
-      "severity": "high",
-      "published": "2026-12-03T02:37:49+00:00",
-      "link": "https://github.com/advisories/GHSA-m6fh-58r7-x697"
-    },
-    {
-      "cve": "CVE-2026-141553",
-      "ghsa": "GHSA-x9x8-xcv7-5x5g",
-      "title": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
-      "description": "## Summary\n\n`termux-sync restore` extracts each archive into the parent of the directory that archive is supposed to hold. The containment check then compares members against that wider directory, so an archive declared as `usr_etc` or `usr_lib` can write anywhere under `$PREFIX`, including `$PREFIX/bin`.\n\nThis is a residual gap in the fix for GHSA-259w-wmqg-fp76 / CVE-2026-86046. The guards that advisory added all work. What survives is the choice of destination they are checked against.\n\n## Affected versions\n\nTested on:\n\n- Package version: `termux-sync` 1.3.6 installed from PyPI (`termux_sync-1.3.6-py3-none-any.whl`)\n- Repository commit: `054e6d88acf16c7d9b025846bcc2652b2975c68a` on main\n- Python: 3.12.16, where `tarfile.data_filter` is available\n- Dependencies: `rich==15.0.0`, `markdown-it-py==4.3.0`, `mdurl==0.1.2`, `Pygments==2.21.0`\n- OS: Debian in a container, non-root, no network",
-      "severity": "medium",
-      "published": "2026-12-03T02:36:05+00:00",
-      "link": "https://github.com/advisories/GHSA-x9x8-xcv7-5x5g"
-    },
-    {
-      "cve": "CVE-2026-141546",
-      "ghsa": "GHSA-wfmg-598x-58c5",
-      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
-      "description": "## Summary\n\nThe three variant export tools build their output path by joining an unvalidated tool argument onto the output directory, so the write lands wherever that argument points. `KICAD_MCP_WORKSPACE_ROOT` does not contain it.\n\nBoth `variant` and `output_name` work. `variant` has a suffix appended (`_bom.csv`, `_gerber`), while `output_name` has none, so with `output_name` the caller controls the entire final path component.\n\nIt overwrote a pre-existing file outside the workspace root, wrote to an absolute path outside it, and created directories outside it with no KiCad installed at all.\n\nThis is the same class as GHSA-h93v-ccrj-58fw, which was fixed in 4.15.1, in a module that fix did not touch. PR #1720 changed only `src/kicad_mcp/project/creation.py` and two test files, and added no shared guard, so the pattern survives in 4.20.0.\n\n## Affected versions\n\nTested on:\n\n- Repository:",
-      "severity": "medium",
-      "published": "2026-12-03T02:28:48+00:00",
-      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5"
-    },
-    {
-      "cve": "CVE-2026-135390",
-      "ghsa": "GHSA-cqhp-ggp7-58qj",
-      "title": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "description": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass the listener's authentication requirements. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-ALO2G36N`\n\n### Details\n\nThe attacker must have completed an outbound connection initiated by the application, retain that connection's session secret, and be able to reach the application's listener. No credentials accepted by the listener are required.\n\nDuring DTLS 1.2 resumption, the listener looks up the peer-supplied session ID and accepts the returned session without checking which role created it. Client sessions are stored under a key derived from the remote ad",
-      "severity": "high",
-      "published": "2026-12-03T01:53:00+00:00",
-      "link": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
-    },
-    {
-      "cve": "CVE-2026-135389",
-      "ghsa": "GHSA-hhpj-h56m-9f2p",
-      "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-      "description": "### Summary\n\nPion DTLS saves resumable sessions before the original handshake has completed client authentication. An unauthenticated attacker can create an unfinished session and then resume it to bypass required client-certificate authentication. This doesn't affect webrtc users.\n\nDiscovered by Anthropic's OSS Scanner `ANT-2026-8ECSI13S`\n\n### Details\n\nAffected servers must enable a SessionStore, negotiate a certificate-based cipher suite, and require client certificates through RequireAnyClientCert or RequireAndVerifyClientCert. The same mechanism can bypass a rejecting VerifyConnection callback.\n\nThe server stores the session ID and master secret after processing ClientKeyExchange, before receiving and validating the client's Finished message and enforcing the final authentication checks.\n\n### Impact\n\nAn attacker can omit the client Certificate message, send ClientKeyExchange, and lea",
-      "severity": "critical",
-      "published": "2026-12-03T01:50:44+00:00",
-      "link": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p"
-    },
-    {
-      "cve": "CVE-2026-92542",
-      "ghsa": "GHSA-6m9p-4h64-m6vh",
-      "title": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-      "description": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec parameters which meets the following criteria:\n- UDP datagram\n- Destination port is the Swarm data-path port\n- Datagram starts with a VXLAN header for the VNI of an encrypted overlay network which any running container on the node is connected to\n\n### Impact\nAn unprivileged user on a Linux Swarm node can trivially inject forged Ethernet frames into an encrypted overlay network on another Linux Swarm node. \n\n### Patches\n\nThe issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8.2 or later.\n\n### Workarounds\nBlock userspace processes from sending UDP packets to the Swarm data-path por",
-      "severity": "medium",
-      "published": "2026-12-03T01:24:21+00:00",
-      "link": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-q5pw-pp6j-mvfc",
-      "title": "CredSweeper GitHub Action argument injection allows arbitrary command execution via --log_config",
-      "description": "### Summary\n\nThe CredSweeper GitHub Action passes user-controlled inputs into the CredSweeper CLI as raw arguments. An attacker who can influence those action inputs can inject `--log_config <malicious.yml>`, which makes CredSweeper load attacker-chosen logging configuration and pass it into Python's `logging.config.dictConfig(...)`. Because logging configuration supports callable factories through the `()` key, this leads to arbitrary command execution on the GitHub Actions runner.\n\nTested against the current upstream checkout:\n\n- repository: `https://github.com/Samsung/CredSweeper`\n- commit: `ed491f25ea4d6f766a0b3b89b5e0a5eb6dc01ae1`\n- version: `1.16.0`\n\nThis advisory scopes the affected range to `>= 1.11.6`, the first release containing the current composite GitHub Action form that passes `error` and `hashed` directly as raw CLI tokens.\n\nThe underlying `--log_config` execution sink al",
-      "severity": "high",
-      "published": "2026-12-03T01:22:37+00:00",
-      "link": "https://github.com/advisories/GHSA-q5pw-pp6j-mvfc"
-    },
-    {
-      "cve": "CVE-2026-10055",
-      "ghsa": "GHSA-2m57-xxmh-v696",
-      "title": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
-      "description": "### Impact\nA client that can reach the standard browser-facing `/services` messaging endpoint can invoke the `/services/request-service` RPC with an attacker-controlled URL. The Theia backend performs the HTTP request server-side via `BackendRequestFacade` (`packages/core/src/node/request/backend-request-facade.ts`) and returns the full response body, base64-encoded via `RequestContext.compress`, back to the caller.\n\nBecause the destination URL is neither validated nor allowlisted, this is a classic Server-Side Request Forgery (SSRF). In deployments where the Theia service connection is reachable by untrusted users, a remote attacker can:\n\n- Send HTTP requests to `localhost` or other backend-reachable hosts that are intentionally not exposed to the browser network boundary.\n- Read responses from internal HTTP endpoints (administrative interfaces, cloud instance metadata services, interna",
-      "severity": "high",
-      "published": "2026-12-03T01:14:23+00:00",
-      "link": "https://github.com/advisories/GHSA-2m57-xxmh-v696"
-    },
-    {
-      "cve": "CVE-2026-10054",
-      "ghsa": "GHSA-78g8-vm3p-97c6",
-      "title": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
-      "description": "### Impact\n\nThe Theia browser backend exposes privileged terminal RPC services over WebSocket (`/services/shell-terminal`, `/services/terminals/:id`) without service-level authentication or authorization. WebSocket origin validation in `@theia/core` is fail-open: connections are accepted when the `Origin` header is missing or when no `THEIA_HOSTS` allowlist is configured (the default).\n\nAdditionally, the Socket.IO integration replaces the trusted `Origin` header with a client-supplied `fix-origin` header, which an attacker can control or omit entirely.\n\nA foreign-origin webpage can exploit this to:\n1. Connect to the `/services` WebSocket namespace from a cross-origin context\n2. Open the `shell-terminal` RPC channel and invoke terminal creation\n3. Connect to the resulting terminal data channel\n4. Execute arbitrary commands and read their output\n\nThis affects both local development setups ",
-      "severity": "high",
-      "published": "2026-12-03T01:03:58+00:00",
-      "link": "https://github.com/advisories/GHSA-78g8-vm3p-97c6"
-    },
-    {
-      "cve": "CVE-2026-77132",
-      "ghsa": "GHSA-x5pg-547h-6r2p",
-      "title": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
-      "description": "### Problem\nIt has been discovered that several AJAX routes used for the backend localization wizard failed to perform authorization checks. This allowed authenticated, low-privileged backend users to access information about records and content elements that fall outside of their permitted range.\n\nExploiting this vulnerability requires a low-privileged backend user account.\n\n### Solution\nUpdate to TYPO3 versions 10.4.60 ELTS, 11.5.54 ELTS, 12.4.49 ELTS, 13.4.35 LTS, 14.3.7 LTS.\n\n### Credits\nTYPO3 thanks core & security team member Oliver Hader, Antariksha Akhilesh sharma, “kei”, David Gómez Bru, Khương Anh, Miro Hatachi, Phan Long, HDWSec, and El Mostafa Noujad for reporting this issue, and to core member Benjamin Kott for fixing it.",
-      "severity": "medium",
-      "published": "2026-12-03T00:49:40+00:00",
-      "link": "https://github.com/advisories/GHSA-x5pg-547h-6r2p"
-    },
-    {
-      "cve": "CVE-2026-69180",
-      "ghsa": "GHSA-v7c9-gjc9-fv7g",
-      "title": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
-      "description": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All current versions (tested on v4.2.1) |\n| **CWE** | [CWE-345 — Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html) |\n| **Reported** | 2026-04-20 |\n\n---\n\n## Description\n\nThe Stripe payment gateway webhook handler accepts forged webhook payloads **without signature verification** when the webhook secret is not configured. Because the webhook secret is an optional field (not enforced by validation), an unauthenticated attacker can send a crafted `payment_intent.succeeded` webhook to mark any order as paid without making an actual payment.\n\n---\n\n## Root Cause",
-      "severity": "high",
-      "published": "2026-12-03T00:38:15+00:00",
-      "link": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
-    },
-    {
-      "cve": "CVE-2026-14535",
-      "ghsa": "GHSA-cffv-grgg-g429",
-      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
-      "description": "# Analysis\n\nThe issue was confirmed and resolved in https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d. Users are affected when running the `MLAllowlist` analysis pass _after_ another pass within the same analysis context, in which case it would fail to flag non-allowlisted imports. \n\nThis fix makes `MLAllowlist` functional again, and opt-in as originally intended, after upgrading to fix. If it is needed to scan ML pickles with an import allowlist, update calls to `check_safety()` to pass `MLAllowlist` in the `analyzer` parameter:\n\n```python\npickled = Pickled([ ... ])\nanalyzer = Analyzer([MLAllowlist()])\nres = check_safety(pickled, analyzer=analyzer)\n```\n\n# Original report\n\nUnsafeImportsML.analyze() unconditionally calls context.shorten_code(node) on every import, even ones it doesn't flag. MLAllowlist.analyze() then sees already_reported=True and ski",
-      "severity": "high",
-      "published": "2026-12-03T00:34:32+00:00",
-      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429"
-    },
-    {
-      "cve": "CVE-2026-142608",
-      "ghsa": "GHSA-rxm2-55pg-68q6",
-      "title": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
-      "description": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization buffer, so the value sent to MongoDB is whatever the previous command left at that offset. Request bodies, cookies and Express 4 query strings can all produce such an object. sanitizeFilter doesn’t catch it because it has no $ keys.\n\n### Details\n\n`lib/helpers/isBsonType.js` returned true for any object whose `_bsontype` matched. This led to three problems:\n\n1. Queries by id replay another request’s id. findById(forged) sends the `_id` from the last command with the same layout, such as another request’s `findById` on the same collection. Likewise, `findByIdAndDelete(forged)` and `findByIdAndUpda",
-      "severity": "low",
-      "published": "2026-12-03T00:29:57+00:00",
-      "link": "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
-    },
-    {
-      "cve": "CVE-2026-142611",
-      "ghsa": "GHSA-cq3g-fj94-c8p3",
-      "title": "Laravel: Empty array key validation bypass",
-      "description": "When validated input contains an array element whose key is an empty string, such as `{\"items\": {\"\": {\"name\": \"...\"}}}` in a JSON request, the rules attached to `items.*` are never applied to that element. `ValidationRuleParser` already matches empty segments with `[^\\.]*`, but `ValidationData::extractValuesForWildcards()` and `Validator::getExplicitKeys()` still use `[^\\.]+`, so the element is never gathered and wildcard parameters such as `required_if:users.*.role,admin` are not resolved for it. Rules like `Rule::forEach()` or `array:name,qty` on `items.*` are silently skipped for that element.",
-      "severity": "medium",
-      "published": "2026-12-03T00:16:13+00:00",
-      "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3"
-    },
-    {
-      "cve": "CVE-2026-142612",
-      "ghsa": "GHSA-8h64-cpq2-9h2g",
-      "title": "Laravel: Denial of service via crafted JSON request body",
-      "description": "A specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory while it handles the request. An unauthenticated attacker can send a small number of these requests at once to use up every PHP worker and take the application offline.",
-      "severity": "high",
-      "published": "2026-12-03T00:09:18+00:00",
-      "link": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g"
-    },
-    {
-      "cve": "CVE-2026-142594",
-      "ghsa": "GHSA-r243-pfwh-7rpx",
-      "title": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
-      "description": "## Summary\n\n`Rack::Multipart::Parser.parse_boundary` locates the multipart boundary by matching `boundary=` anywhere in the `Content-Type` header with a regular expression, rather than parsing the header's parameters. The matched value is also cut at the first `\"`, `;`, or `,` even inside a quoted-string, and surrounding whitespace is kept. Rack therefore derives a boundary from headers in which a conforming parser (RFC 9110 Section 8.3.1, as implemented by Go's `mime.ParseMediaType`, Python's `email` package, and WAF engines built on them) finds a different boundary or none at all. An attacker can choose such a header and lay out a body that an inspecting intermediary and Rack read as different sets of parts.\n\n## Details\n\nThe boundary is extracted with:\n\n```ruby\nMULTIPART = /\\Amultipart\\/.*?#{NOT_AFTER_TOKEN_CHAR}boundary(\\s*)=\"?([^\";,]+)\"?/ni\n```\n\nThis has three consequences:\n\n* `bound",
-      "severity": "low",
-      "published": "2026-12-03T00:08:43+00:00",
-      "link": "https://github.com/advisories/GHSA-r243-pfwh-7rpx"
-    },
-    {
-      "cve": "CVE-2026-141554",
-      "ghsa": "GHSA-xhqj-2fcc-8vf7",
-      "title": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
-      "description": "### Summary\n\n`SandboxShellTool(ignore=[...])` refuses a command when a path written in the command matches an ignore pattern. It does not look at files a program finds by itself. `readonly=True` allows `grep` and `diff`, and with `-r` they open every file under a directory, so `grep -r KEY .` prints the contents of `.env`, `*.key` and `secrets/**` while `cat .env` is refused.\n\nThe docs cover part of this. `website/docs/user-guide/tools/local_shell.mdx:112` says: \"`ignore` checks only the literal path words of the command. [...] A program that opens paths on its own (`sh -c`, `find`) is not covered; use an isolated backend for that.\" Both examples in that note are programs `readonly=True` does not allow. The built-in read-only list contains `grep`, `egrep`, `fgrep` and `diff` (`ag2/tools/sandbox/filter.py:25-43`), the same page recommends `grep -r --include='*.py'` in restricted mode (lin",
-      "severity": "low",
-      "published": "2026-12-02T23:55:12+00:00",
-      "link": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7"
-    },
-    {
-      "cve": "CVE-2026-142590",
-      "ghsa": "GHSA-frgv-948x-h96g",
-      "title": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
-      "description": "## Summary\n\nThe fix for CVE-2026-26962 was incomplete. `Rack::Multipart::Parser` can still place a raw carriage return or line feed from a multipart part header into a parameter name in the application's params hash:\n\n* In Rack 3.1.16+ and 3.2, the parser unfolds folded (obs-fold) `Content-Type` and `Content-Disposition` values but not `Content-ID`. When a part has no usable `Content-Disposition` header, the part's name is taken from `Content-ID`, so a folded `Content-ID` value yields a parameter name containing CRLF.\n* In Rack 2.2, the quoted-string pattern used to extract header parameter values matches across line breaks, so a quoted `name` or `filename` containing CRLF is accepted as is, and a bare CR is accepted in a `Content-Type` value.\n\nIn both cases this is the same weakness as CVE-2026-26962, reached through a header or pattern the earlier fix did not cover.\n\n## Details\n\n### Ra",
-      "severity": "medium",
-      "published": "2026-12-02T23:38:48+00:00",
-      "link": "https://github.com/advisories/GHSA-frgv-948x-h96g"
-    },
-    {
-      "cve": "CVE-2026-135393",
-      "ghsa": "GHSA-qpgj-64qg-5m4r",
-      "title": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "description": "### Summary\n\nPion DTLS could repeatedly process a client's certificate flight while waiting for the client's Finished message.\nA malicious client could withhold Finished and send additional handshake traffic, causing the server to repeat certificate processing and cryptographic verification for the same handshake. Repeated or concurrent attempts could consume excessive CPU resources and reduce service availability.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `E9EALMAT`.\n\n### Details\n\nThe server's handshake state machine did not distinguish between successfully processing the client's certificate flight and completing the handshake.\n\nWhile waiting for Finished, additional incoming handshake traffic could cause the server to revisit cached Certificate, ClientKeyExchange, and CertificateVerify messages. This repeated work could include certificate parsing, handshake signature verifi",
-      "severity": "medium",
-      "published": "2026-12-02T23:35:08+00:00",
-      "link": "https://github.com/advisories/GHSA-qpgj-64qg-5m4r"
-    },
-    {
-      "cve": "CVE-2026-135391",
-      "ghsa": "GHSA-jp25-wc3w-p9xp",
-      "title": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "description": "### Summary\n\nPion DTLS did not limit the size of RSA public keys in peer certificates before performing signature verification. A remote peer could provide a certificate containing an unusually large RSA modulus and trigger expensive cryptographic operations, causing excessive CPU consumption.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `3X1BUF5Y`.\n\n### Details\n\nThe vulnerable implementation parsed peer certificates and passed their RSA public keys directly to handshake signature verification without checking the modulus size.\n\nAn attacker does not need to generate a corresponding RSA private key or provide a valid handshake signature. A certificate containing a large, attacker-chosen public modulus and an invalid signature is sufficient to trigger expensive verification before rejection.\nThe affected paths include verification of ServerKeyExchange and CertificateVerify. Peer cer",
-      "severity": "medium",
-      "published": "2026-12-02T22:40:03+00:00",
-      "link": "https://github.com/advisories/GHSA-jp25-wc3w-p9xp"
-    },
-    {
-      "cve": "CVE-2026-64671",
-      "ghsa": "GHSA-7w94-hxwm-gg99",
-      "title": "Waline: UserList stored XSS via unescaped commenter fields",
-      "description": "### Summary\n\nThe `@waline/client` `UserList` widget builds its DOM by concatenating server-returned commenter fields directly into `root.innerHTML` with no HTML escaping.\n\nThe commenter `nick` and `link` are stored and returned verbatim by the server (only the comment body is sanitized), and the `link` field is never sent to the spam filter.\n\nSo an unauthenticated visitor who posts a comment with `link = x\"><img src=x onerror=...>` achieves stored cross-site scripting that executes, with no interaction, in the browser of every visitor to a page that embeds the UserList widget.\n\n### Details\n\n`packages/client/src/widgets/userList.ts:106-133` builds `root.innerHTML` by concatenating `user.nick` (as element content at :117 and in the `aria-label`/`alt` attributes), `user.link` (in the `<a href>` and as content at :125), `user.avatar`, and `user.label`, all with no escaping. A commenter `link",
-      "severity": "high",
-      "published": "2026-12-02T22:34:40+00:00",
-      "link": "https://github.com/advisories/GHSA-7w94-hxwm-gg99"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-vf52-ppm4-c35w",
-      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
-      "description": "## Summary\n\nThe OTLP/HTTP and OTLP/gRPC receive paths decode zstd-compressed requests without limiting the decoder's history window. A sender declares that window in a single header byte, and the decoder allocates it before producing any output. A tiny (about 10-byte) request can therefore make the collector allocate about 0.5 GiB of memory. Repeated requests can exhaust memory and crash the collector. No credentials are required on gRPC, even when receiver authentication is configured; HTTP requires passing authentication when enabled.\n\nUsers are only affected if their application collector config includes a component that serves requests through `confighttp` or `configgrpc`, such as an `otlp` receiver with the `http` or `grpc` protocol. For HTTP, zstd must be among the accepted `compression_algorithms`, which it is by default (`[\"\", \"gzip\", \"zstd\", \"zlib\", \"snappy\", \"deflate\", \"lz4\"]`)",
-      "severity": "high",
-      "published": "2026-12-02T22:26:24+00:00",
-      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w"
-    },
-    {
-      "cve": "CVE-2026-142550",
-      "ghsa": "GHSA-hfm2-66rr-3mcf",
-      "title": "JWTKit: Unauthenticated denial of service when parsing malicious JWT headers",
-      "description": "### Summary\nJWTKit can crash while parsing a JWT header containing an extremely large integer value.\n\nWhen decoding header fields, the library parses JSON numbers as Double and converts integral values to Int without checking whether the value fits into the valid Int range. A header containing a value such as 1e300 causes a Swift runtime trap.\n\nBecause JWT headers are parsed before signature verification, an attacker can crash the application by sending a specially crafted JWT without requiring a valid signature.\n\n### Details\n`JWTKeyCollection.verify()` parses the JWT header before selecting a signer and verifying the token signature.\n\nThe header is decoded by `JWTParser.parseHeader()`, which deserializes the JSON into JWTHeader. During this process, `JWTHeaderField.init(from:)` decodes JSON numbers as Double and converts integral values to Int without validating that they fit within the",
-      "severity": "high",
-      "published": "2026-12-02T22:08:55+00:00",
-      "link": "https://github.com/advisories/GHSA-hfm2-66rr-3mcf"
-    },
-    {
-      "cve": "CVE-2026-142549",
-      "ghsa": "GHSA-pfgx-7g34-46fm",
-      "title": "JWTKit: X.509 validation time controlled by unauthenticated JWT payload (certificate expiration bypass)",
-      "description": "### Summary\n X5CVerifier.verifyJWS() decodes ValidationTimePayload.signedDate before verifying the JWS signature and uses it as fixedExpiryValidationTime during X.509 certificate validation.\n\nSince signedDate originates from an unauthenticated payload, an attacker can backdate certificate validation and bypass certificate expiration if they possess the private key of an expired, previously trusted certificate.\n\n### Details\nAffected Code\n* Sources/JWTKit/X5C/X5CVerifier.swift (certificate validation order)\n* Sources/JWTKit/X5C/ValidationTimePayload.swift\n\nThe verification flow is:\n1. Parse JWT\n2. Decode payload\n3. Read signedDate\n4. Validate X.509 chain using signedDate\n5. Verify JWS signature\n\nThis allows untrusted input to influence a security decision before authentication.\n\n### PoC\nCertificate:\n```\nNot After: 2025-01-01\nCurrent date: 2026-06-01\n```\nJWT payload:\n```\n{\n  \"sub\": \"attacke",
-      "severity": "medium",
-      "published": "2026-12-02T22:05:14+00:00",
-      "link": "https://github.com/advisories/GHSA-pfgx-7g34-46fm"
-    },
-    {
-      "cve": "CVE-2026-142551",
-      "ghsa": "GHSA-gxx9-vxm7-hgrq",
-      "title": "JWTKit: Missing aud validation in Apple/Google/Microsoft identity tokens can enable cross-client authentication bypass",
-      "description": "### Summary\n\n`AppleIdentityToken`, `GoogleIdentityToken`, and `MicrosoftIdentityToken` validate a signed ID token's issuer and expiry, but do not validate that the `aud` claim is intended for the current application.\n\nThis allows cross-client ID token reuse when an application relies on JWTKit's built-in vendor token verification as complete authentication. An attacker can obtain a legitimate Apple/Google/Microsoft ID token for an attacker-controlled OAuth/OIDC client and submit it to a different application using the same provider keys. JWTKit accepts the token even though its `aud` identifies the attacker's client, not the victim application.\n\nThe exact account-level impact depends on how the application maps provider identities, but the security boundary is already broken once a token issued for another relying party is accepted as a verified login token.\n\n### Details\n\n`JWTSigner.veri",
-      "severity": "high",
-      "published": "2026-12-02T21:55:43+00:00",
-      "link": "https://github.com/advisories/GHSA-gxx9-vxm7-hgrq"
-    },
-    {
-      "cve": "CVE-2026-135392",
-      "ghsa": "GHSA-jm57-r6vj-mwg9",
-      "title": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
-      "description": "### Summary\n\nPion DTLS retained handshake messages in an append-only cache without a limit on entry count or total memory consumption. The cache continued accepting entries after handshake completion.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `AMMUN4CQ`.\n\n### Details\n\nThe handshake cache copied and retained each submitted message without deduplicating entries or enforcing a memory budget. Cached messages remained allocated for the lifetime of the connection.\n\nMemory growth could occur through incoming handshake messages and repeated caching of outgoing handshake retransmissions. Completing the handshake did not stop further cache insertions.\nThe fragment reassembly buffer's size limit did not prevent this vulnerability: completed messages were moved into a separate cache whose aggregate size was unrestricted.\n\n### Impact\n\nAn attacker able to deliver suitable DTLS traffic to an ",
-      "severity": "high",
-      "published": "2026-12-02T21:41:08+00:00",
-      "link": "https://github.com/advisories/GHSA-jm57-r6vj-mwg9"
-    },
-    {
-      "cve": "CVE-2026-85400",
-      "ghsa": "GHSA-8jw7-8qw5-gqr3",
-      "title": "TYPO3 CMS Lowlevel permits unauthorized configuration changes through Scheduler",
-      "description": "### Problem\nBackend administrators without system maintainer privileges were able to schedule any of the configuration:remove, configuration:set, and configuration:show commands. This allowed them to modify arbitrary system configuration, which is normally limited to system maintainers. As a consequence, this allowed them, for example, to gain system maintainer privileges or cause a denial of service.\n\nExploiting this vulnerability requires an administrator-level backend user account.\n\n### Solution\nUpdate to TYPO3 version 14.3.7 LTS that fixes the problem described.\n\nExisting scheduler tasks which are configured to execute one of the mentioned configuration:* commands no longer work. Use alternative execution methods to perform scheduled configuration updates, e.g. by implementing custom cronjobs.\n\n### Credits\nTYPO3 thanks Tharsanan Kurukulasingam for reporting this issue, and security m",
-      "severity": "high",
-      "published": "2026-12-02T21:21:36+00:00",
-      "link": "https://github.com/advisories/GHSA-8jw7-8qw5-gqr3"
-    },
-    {
-      "cve": "CVE-2026-141544",
-      "ghsa": "GHSA-c3rg-jwq9-3233",
-      "title": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force",
-      "description": "### Impact\nApps using an Email or Phone OTP provider could allow an unauthenticated caller unlimited attempts at guessing a verification code.\n\nExposure depends on the length of the code the provider generates. Short numeric codes (fewer than 8 digits) are reachable by brute force within their lifetime; longer ones are much less so.\n\n### Patches\nUpgrading to v0.0.95 closes the attack vector with no further changes required.\n\n### Workarounds\nIf unable to patch, ensuring `generateVerificationToken` returns a minimum 8 digit code greatly reduces risk.",
-      "severity": "high",
-      "published": "2026-12-02T21:14:18+00:00",
-      "link": "https://github.com/advisories/GHSA-c3rg-jwq9-3233"
-    },
-    {
-      "cve": "CVE-2026-14967",
-      "ghsa": "GHSA-h359-45mw-f872",
-      "title": "BBOT workflow downloads can write outside of the configured output directory",
-      "description": "BBOT's `github_workflows` module could be induced to write a downloaded artifact outside its configured output directory: its path-containment check did not resolve `..`, so a crafted `CODE_REPOSITORY` URL could traverse out of the intended folder. The write is bounded to two directory levels above the output location and its target is determined by the operator's configuration, not the attacker.",
-      "severity": "low",
-      "published": "2026-12-02T21:11:20+00:00",
-      "link": "https://github.com/advisories/GHSA-h359-45mw-f872"
-    },
-    {
-      "cve": "CVE-2026-64858",
-      "ghsa": "GHSA-6v6c-4cxg-cc93",
-      "title": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
-      "description": "### Summary\nAn unauthenticated information-disclosure vulnerability exposes all vulnerability scan reports served by the operator. The /report/ HTTP endpoint mounts a raw http.FileServer over the reports directory (default /reports) with no authentication, authorization, or middleware. Any client that can reach the operator's HTTP port (default 8080) can list and download every JSON vulnerability report, disclosing CVE IDs, affected package names/versions, and container image identifiers for every workload scanned in the cluster.\n\n### Details\nIn main.go, the report directory is served directly by Go's standard file server:\n\n- Line 39: http.FileServer(http.Dir(vuln.OperatorConfig.ReportsDir)) builds a handler that recursively serves every file under the configured reports directory (default /reports).\n- Line 43: this handler is registered under /report/ via http.Handle on the default net/",
-      "severity": "medium",
-      "published": "2026-12-02T21:07:09+00:00",
-      "link": "https://github.com/advisories/GHSA-6v6c-4cxg-cc93"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-m6xr-c2x3-g93f",
-      "title": "Malicious code in mrbios (PyPI)",
-      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of mrbios were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
-      "severity": "high",
-      "published": "2026-12-02T21:05:44+00:00",
-      "link": "https://github.com/advisories/GHSA-m6xr-c2x3-g93f"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-298x-3jqf-3wvc",
-      "title": "Malicious code in magique-ai (PyPI)",
-      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique-ai were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully\ncharacterized here. See the linked references for detailed analysis and indicators of compromise.",
-      "severity": "high",
-      "published": "2026-12-02T21:04:40+00:00",
-      "link": "https://github.com/advisories/GHSA-298x-3jqf-3wvc"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-qmjc-65wp-7v34",
-      "title": "Malicious code in magique (PyPI)",
-      "description": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.",
-      "severity": "high",
-      "published": "2026-12-02T20:48:19+00:00",
-      "link": "https://github.com/advisories/GHSA-qmjc-65wp-7v34"
-    },
-    {
-      "cve": "CVE-2026-140230",
-      "ghsa": "GHSA-xm6h-2993-3ch9",
-      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
-      "description": "### Summary\n\nnode-tar's PathReservations.getDirs() materializes every parent-directory prefix of a given path as individual strings — an O(N²) operation. The existing maxDepth guard applies only to entry.path, not to entry.linkpath. A crafted archive with a shallow entry.path and a deeply-nested linkpath bypasses the guard entirely, forcing a catastrophic heap allocation. The resulting V8 OOM is uncatchable — try/catch, Promise .catch(), and process.on('uncaughtException') all fail to intercept it. A 181-byte gzip archive is sufficient to instantly kill any Node.js process attempting extraction.\n\n### Details\n\nROOT CAUSE\n\nnode-tar enforces a maxDepth=1024 segment cap on entry.path via its CHECKPATH routine. This guard is entirely absent for entry.linkpath — the target path of a symlink entry. PathReservations.reserve() unconditionally pushes entry.linkpath into its path list without any d",
-      "severity": "high",
-      "published": "2026-12-02T18:33:13+00:00",
-      "link": "https://github.com/advisories/GHSA-xm6h-2993-3ch9"
-    },
-    {
-      "cve": "CVE-2026-140231",
-      "ghsa": "GHSA-9hmx-4f52-v64x",
-      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
-      "description": "### Summary\n\nThe GHSA-23hp-3jrh-7fp fix (7.5.19, commit 2812e93) aborts when the total decompressed size exceeds `maxDecompressionRatio` times the compressed size. That limits total work, not how much is held in memory at once. When reading from a file, each read chunk is inflated synchronously and its output is buffered in a paused `ReadEntry`, so memory use isn't bounded while staying under the ratio. In the same write, zero-size entries are queued without any limit.\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-008 | `src/parse.ts:576-577, 551-555, 343` → `src/read-entry.ts:131` | Yes (`x({file})`, `t({file})`) |\n| VULN-011 | `src/parse.ts:268-273` (same root cause) | Yes |\n\n### Proof of concept\n\n`exploit_tests/test_vuln_008_*` and `_011_` measure memory for a control archive and an attack archive against the unmodified 7.5.22 build. Output is in `exploit_tests",
-      "severity": "high",
-      "published": "2026-12-02T18:28:28+00:00",
-      "link": "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
-    },
-    {
-      "cve": "CVE-2026-140234",
-      "ghsa": "GHSA-wpwg-r92p-fjjh",
-      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
-      "description": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data.\n\n\n### Details\n\n| # | Location | Default options |\n|---|---|---|\n| VULN-006 | `src/header.ts:358` (ustar names); `src/parse.ts:390` (GNU `L`), `:397` (GNU `K`, same regex, not tested separately) | Yes (crash in async `x`); `strip` for the differential |\n| VULN-021 | `src/pax.ts:179` (the GHSA-gvwx fix site): CR, U+2028 and U+2029 still end the match | Yes (crash); `strip` for the differential |\n\n\n### Proof of concept\n\n`exploit_tests/t",
-      "severity": "high",
-      "published": "2026-12-02T01:45:20+00:00",
-      "link": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
-    },
-    {
-      "cve": "CVE-2026-140235",
-      "ghsa": "GHSA-rgjp-p5j7-w36x",
-      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-      "description": "### Summary\nnode-tar parses POSIX pax extended headers by splitting the header body on every newline and validating each resulting line's length prefix, instead of consuming length-delimited records as the format specifies. A record whose value contains a newline (which occurs legitimately whenever an archived filename contains a newline) is mishandled two ways: the true record is dropped (the entry falls back to its truncated 100-byte header name), and any post-newline fragment that itself forms a self-valid `<length> key=value` line is applied as a real extended-header field. This is a cross-implementation divergence and an arbitrary PAX-field injection primitive (`path`, `size`, `linkpath`, `mode`, `uid`, `gid`, `mtime`) driven by a single attacker-controlled filename or crafted archive.\n\n### Details\n```ts\n// src/pax.ts:151-167\nconst parseKV = (str) =>\n  str.replace(/\\n$/, '').split('",
-      "severity": "high",
-      "published": "2026-12-02T01:38:49+00:00",
-      "link": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
-    },
-    {
-      "cve": "CVE-2026-140236",
-      "ghsa": "GHSA-qv2w-fc3h-pm27",
-      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
-      "description": "### Summary\n\nThe GHSA-vmf3 fix (7.5.16, commit 21a8220) stopped `Header.decode` from applying extended-header values to non-file blocks. `ReadEntry`, however, still copies the PAX `size` onto meta entries (GNU long-name/long-link and PAX headers), and the parser uses that value to decide how many bytes belong to the meta entry. node-tar can therefore frame an archive differently from other tar implementations. Three related places in the same code take sizes or precedence from inconsistent sources.\n\n\n### Details\n\n| # | Issue | Location | Default options |\n|---|---|---|---|\n| VULN-001 | `ReadEntry` applies `ex`/`gex` `size` to meta entries, and the parser uses it to frame the meta body. This is what GHSA-vmf3 meant to prevent, through a different code path | `src/read-entry.ts:105-110` → `src/parse.ts:241,246` | Yes (`x`, `t`, `Parser`, `Unpack`, `UnpackSync`) |\n| VULN-004 | `maxMetaEntry",
-      "severity": "high",
-      "published": "2026-12-02T01:38:09+00:00",
-      "link": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
-    },
-    {
-      "cve": "CVE-2026-140237",
-      "ghsa": "GHSA-p96f-8xj2-g85p",
-      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
-      "description": "### Summary\n\nA crafted tar archive containing consecutive PAX headers can make node-tar interpret a block inside a PAX metadata body as a real filesystem entry. Under default options, both `tar.list()` and `tar.extract()` expose the hidden entry, and extraction can truncate an existing file inside the destination directory.\n\nThe issue remains in `tar@7.5.22` and current commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb`. It is a residual path around the PAX intermediary-entry fix released in `7.5.16`.\n\n### Details\n\nThe archive uses this sequence:\n\n```text\nblock 0: local PAX header, physical body size 10\nblock 1: PAX body containing \"10 size=0\\n\", padded to 512 bytes\nblock 2: second local PAX header, physical body size 512\nblock 3: second PAX metadata body containing a valid header for hidden.txt\nblocks 4-5: end-of-archive blocks\n```\n\n`Header.decode()` now checks the raw type flag and corr",
-      "severity": "medium",
-      "published": "2026-12-02T01:33:14+00:00",
-      "link": "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
-    },
-    {
-      "cve": "CVE-2026-140238",
-      "ghsa": "GHSA-mpg7-vg3p-wc3m",
-      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
-      "description": "### Summary\n\nnode-tar's PAX extended-header **record framing is not enforced by byte length**, so a newline embedded in any PAX value is reinterpreted on extraction as a record boundary. This lets an attacker forge arbitrary PAX records (`path`, `linkpath`, `size`, `uid`, ...) for an entry, overriding its real header-derived attributes. In the most damaging case this rewrites an entry's `path`, writing content to a location the archive's structure did not declare.\n\nThis is distinct from the already-published PAX issues: `GHSA-gvwx-54wh-qm9j` is NUL-byte-in-PAX causing a DoS crash; this report is **newline-in-PAX causing silent record forgery / attribute override** — an integrity/path-overwrite primitive, not a crash. Verified end-to-end: overwriting `package.json` inside an installed npm package and executing an injected `postinstall` on a real Windows machine.\n\n### Details\n\n## Affected ",
-      "severity": "high",
-      "published": "2026-12-02T01:26:18+00:00",
-      "link": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
-    },
-    {
-      "cve": "CVE-2026-140239",
-      "ghsa": "GHSA-ffhw-4r4q-5cwv",
-      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
-      "description": "## Summary\n\nA tar archive with a **Global Extended Header** (PAX type `g`) with a `linkpath` field injects that value into every entry returned by `tar.Parser` , including plain `File` and `Directory` entries, with **zero warnings under `strict: true`**. This happens because `header.js`'s `#slurp()` correctly excludes `linkpath` from global headers, but `read-entry.js`'s `#slurp()` does not apply the same filter. Any application that consumes `tar.Parser` or `tar.list()` directly and uses `entry.linkpath` to build paths or create symlinks, without revalidating the value, can be made to read or write files outside the intended directory via a crafted symlink.\n\n---\n\n## Details\n\nThere are two separate `#slurp()` implementations apply Global Extended Header (`g`-type) fields to parsed state, and they filter different fields.\n\nIn `src/header.js`, `#slurp(ex, gex = false)` **correctly** exclud",
-      "severity": "high",
-      "published": "2026-12-02T01:25:07+00:00",
-      "link": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
-    },
-    {
-      "cve": "CVE-2026-140240",
-      "ghsa": "GHSA-7c32-79xj-j3jp",
-      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-      "description": "### Summary\n\nThe GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply to `linkpath`, nor to long components within the depth limit. Reservation state and some caches are also never released for the life of an extraction.\n\n\n### Details\n\n| # | Issue | Location | Default options |\n|---|---|---|---|\n| VULN-002 | `linkpath` has no depth or length bound and is reserved for every entry type. `getDirs` cost is quadratic in its length, so an archive of a few hundred bytes compressed aborts the Node process | `src/path-reservations.ts:25-38`, via `src/unpack.ts:729-734` | Yes (async `x`/`Unpack`) |\n| VULN-023 | Within `maxDepth`, very long components make the same `getDi",
-      "severity": "high",
-      "published": "2026-12-02T01:23:10+00:00",
-      "link": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
-    },
-    {
-      "cve": "CVE-2026-140241",
-      "ghsa": "GHSA-72fp-85cc-g945",
-      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-      "description": "### Summary\nAn unauthenticated remote-input denial of service allows a four-byte file to crash any process that lists or extracts it with node-tar's asynchronous file API, on any Node runtime without native zlib zstd support (Node 18.x, 20.x, 21.x, 22.0-22.14, 23.0-23.7, all of which satisfy the package's declared `engines: node >= 18`). node-tar's default-enabled compression sniffing detects the zstd magic (`28 b5 2f fd`) and constructs `new ZstdDecompress({})` with no error handling. On a runtime without the zstd binding, minizlib's constructor throws a `TypeError` synchronously inside the file-read stream's data callback, so the async `tar.t()` / `tar.x()` promise never settles and the exception is uncaught, killing the process.\n\n### Details\n`Parser.write()` sniffs the first bytes of every input and, on the zstd magic, constructs the decompressor unguarded:\n\n```ts\n// src/parse.ts:547-",
-      "severity": "high",
-      "published": "2026-12-02T01:15:55+00:00",
-      "link": "https://github.com/advisories/GHSA-72fp-85cc-g945"
-    },
-    {
-      "cve": "CVE-2026-140242",
-      "ghsa": "GHSA-ph3c-p786-j4rp",
-      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-      "description": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `>= 0` check and `Infinity >= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric header encoding. Any process that parses, extracts, lists, or re-packs an attacker-supplied archive is affected; no authentication or non-default configuration is required.\n\n## Root Cause\n\nThe PAX key/value parser assigns the `size` field after a check that was designed only to reject negative values. It never checks that the coerced number is finite or a safe integer, so `Infinity` (and other non-fini",
-      "severity": "high",
-      "published": "2026-12-02T01:14:32+00:00",
-      "link": "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
-    },
-    {
-      "cve": "CVE-2026-140244",
-      "ghsa": "GHSA-mhqm-9wj8-w7r4",
-      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-      "description": "### Summary\n\nnode-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -> .` is accepted because its target is cwd. Entry 2 `s2 -> s1/../secret.txt` resolves lexically to `<cwd>/secret.txt` and is accepted too. On disk the kernel resolves `s1` to cwd first and then applies `..`, so `s2` points to `<cwd>/../secret.txt`, outside the extraction root. Repeating `s1/` climbs further. node-tar rejects the direct form (`../secret.txt` gives TAR_ENTRY_ERROR), so it treats outside-pointing symlinks as in scope. This bypasses the linkpath containment added for GHSA-8qq5-rm4j-mr97 and related advisories.\n\n### Affected\n\ntar 7.5.22 (latest). `src/unpack.ts`, the `[STRIPABSOLUTEPATH]` normalize/startsWith('../') check and the `[SYMLINK]` path (`dist/esm/unpack.js` around ",
-      "severity": "high",
-      "published": "2026-12-02T01:10:55+00:00",
-      "link": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
-    },
-    {
-      "cve": "CVE-2026-140245",
-      "ghsa": "GHSA-jmj2-9c5q-vw73",
-      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-      "description": "### Summary\n\nA relative symlink linkpath is validated against path.posix.dirname(entry.path) but created at path.resolve(cwd, entry.path). An entry named 'x/.' shifts the check's base one level shallower, so one '..' is absorbed by the check and the link still escapes the extraction directory, with default options and no warning. Regression in 7.5.5-7.5.22 (introduced by the #450 fix).\n\n### Details\n\n### Mechanism\n\n`[STRIPABSOLUTEPATH]` resolves a relative `linkpath` against `path.posix.dirname(entry.path)` (`src/unpack.ts:286`), but the link is created at `path.resolve(cwd, entry.path)` (`src/unpack.ts:359`).\n\nFor an entry name ending in `/.`, `dirname` returns a base one level shallower than the directory the link is actually created in. The check therefore normalises `x/../outside/secret.txt` to `outside/secret.txt`, which passes `startsWith('../')` at `:291`, while the kernel resolves",
-      "severity": "high",
-      "published": "2026-12-02T01:09:38+00:00",
-      "link": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
-    },
-    {
-      "cve": "CVE-2026-140246",
-      "ghsa": "GHSA-hqgx-p3r3-2cfg",
-      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
-      "description": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder\". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). \nConfirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync), including reading /etc/passwd. It is distinct from, and survives, the drive-relative fixes (GHSA-9ppj-qmqm-q256 / CVE-2026-31802, GHSA-qffp-2rhf-9h96).\n\n### Details\n\nRoot cause is a separator-handling difference between the containment CHECK and the symlink CREATE.\n\nIn Unpack[STRIPABSOLUTEPATH] (src/unpack.ts), the symlink linkpath is split for the \"..\" containment check AFTER stripped.replaceAl",
-      "severity": "high",
-      "published": "2026-12-02T01:09:07+00:00",
-      "link": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
-    },
-    {
-      "cve": "CVE-2026-140247",
-      "ghsa": "GHSA-gvrf-jx37-rjv5",
-      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
-      "description": "## Summary\nWith default options, `tar.x()` / `Unpack` / `UnpackSync` can be made to create `SymbolicLink` entries whose targets resolve outside the extraction directory, although the README states that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder\". The trick is a `..` segment that follows a symlink created earlier by the same archive:\n\n    l1      SymbolicLink -> .\n    esc     SymbolicLink -> l1/../outside.txt   (lexically \"outside.txt\", actually <cwd>/../outside.txt)\n    escdir  SymbolicLink -> l1/..               (lexically \".\",           actually the parent of cwd)\n\nor, to go further up (one level per in-archive directory):\n\n    p/q/r/s SymbolicLink -> ../../..                     (= cwd)\n    x       SymbolicLink -> p/q/r/s/../../../victim.txt  (lexically \"p/victim.txt\", actually <cwd>/../../../victim.txt)\n\nNone of these entri",
-      "severity": "high",
-      "published": "2026-12-02T01:01:59+00:00",
-      "link": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
-    },
-    {
-      "cve": "CVE-2026-140248",
-      "ghsa": "GHSA-6wwr-g865-f46r",
-      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
-      "description": "## Summary\n\nWith default `preservePaths: false`, `tar` 7.5.22 can extract a symbolic link whose effective target is outside the extraction directory. A crafted archive first creates one in-root symlink and then a second symlink whose target contains that symlink followed by `..`. The containment check simplifies the target lexically before checking filesystem symlinks, but the stored target is resolved by the OS through the first symlink. A later consumer following the extracted link can access a file outside the intended root.\n\nThis was reproduced locally on commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb` (package version 7.5.22). Earlier versions were not assessed. The PoC only reads a marker that it creates in its own temporary directory. No preexisting file is touched.\n\n## Root cause\n\n`STRIPABSOLUTEPATH` accepts a symlink `linkpath` containing `..` if `path.posix.normalize(path.pos",
-      "severity": "high",
-      "published": "2026-12-02T00:58:18+00:00",
-      "link": "https://github.com/advisories/GHSA-6wwr-g865-f46r"
-    },
-    {
-      "cve": "CVE-2026-140249",
-      "ghsa": "GHSA-4pf9-5fpx-xmr6",
-      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-      "description": "### Summary\n\nSummary\nWith default options, tar.x() in tar 7.5.5 through 7.5.23 (the latest release) creates a symbolic link that points outside the extraction directory, and raises no warning. The archive needs only a directory and two symlinks. This breaks the README's listed protection that \"Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder.\"\n\nThis is not the TOCTOU case (no one but tar touches the extraction folder) and not an old version: it reproduces on 7.5.23 and on main (eb92e17), with default options.\n\n### Details\n\nx/        Directory\nx/y   ->  ..                    (resolves to cwd: allowed)\nl     ->  x/y/../secret.txt     (checked as cwd/x/secret.txt; really cwd/../secret.txt)\n\n\n - [STRIPABSOLUTEPATH] validates the lexically normalized linkpath, x/secret.txt, which is inside cwd.\n - [SYMLINK] runs ENSURE_NO_SYMLINK on path.resol",
-      "severity": "high",
-      "published": "2026-12-02T00:57:44+00:00",
-      "link": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
-    },
-    {
-      "cve": "CVE-2026-140250",
-      "ghsa": "GHSA-3wwj-8j6r-q339",
-      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-      "description": "### Summary\n\nWith default options, `tar.x()` in `tar@7.5.22` (and every release since 7.5.5) extracts a symbolic link that resolves outside the extraction directory when the link target passes through another symlink from the same archive and then uses `..` — for example `sub/up -> ..` followed by `esc -> sub/up/..`. Both symlink-target checks collapse `..` lexically before considering symlinks, so the intermediate symlink is never seen, while the kernel resolves it before applying `..`. With enough nesting the extracted link resolves to `/`.\n\nThis breaks the README guarantee that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder\", and gives any application that later reads or writes extracted paths file read/write outside the extraction root (the same impact model as GHSA-9ppj-qmqm-q256). It is a regression of the containment added f",
-      "severity": "high",
-      "published": "2026-12-02T00:54:08+00:00",
-      "link": "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
-    },
-    {
-      "cve": "CVE-2026-140251",
-      "ghsa": "GHSA-98v3-7xjr-fg83",
-      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-      "description": "### Summary\nAn unauthenticated remote-input denial of service allows a crafted tar archive of about 1.5 KB to permanently and silently hang node-tar's default asynchronous extraction. When a `Link` or `SymbolicLink` entry has a `linkpath` that is an ancestor (or descendant) directory of the entry's own `path`, the internal path-reservation queue enters an unsatisfiable state. The promise returned by `tar.x()` / `tar.extract()` never resolves or rejects, the stream never emits `end` / `finish` / `close`, and no warning is raised. Every entry after the poison entry is silently skipped.\n\n### Details\nAsync `Unpack` serialises filesystem work through `PathReservations` (`src/path-reservations.ts`). `reserve([entry.path, entry.linkpath], fn)` registers each reserved path as a plain function at that path's queue key, and every ancestor directory of each path as a `Set<Handler>` at that director",
-      "severity": "high",
-      "published": "2026-12-02T00:50:20+00:00",
-      "link": "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
-    },
-    {
-      "cve": "CVE-2026-141468",
-      "ghsa": "GHSA-pj28-6c95-2682",
-      "title": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
-      "description": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Toggler plugin (Bootstrap 6) rejects only the attribute name `id` and then calls `setAttribute(attribute, value)` for any other attribute named by `data-bs-attribute`, with the value taken from `data-bs-value`.\nAn application that renders sanitized untrusted HTML keeps `data-bs-*` attributes, because DOMPurify preserves `data-*` in its default configuration, so a button carrying `data-bs-toggle=\"toggler\" data-bs-attribute=\"onclick\" data-bs-value=\"<js>\"` passes the sanitizer with no executable attribute.\nWhen a victim clicks that button, the Toggler data API writes the attacker's string into an inline `onclick` handler, and the browser runs it on the application's own origin.\n\n- Affected: `bootstrap` on the Bootstrap 6 line, including the published prerelease `6.0.0-alpha.1` (npm `next` tag, released 2026-10-08) and the defa",
-      "severity": "medium",
-      "published": "2026-12-02T00:48:17+00:00",
-      "link": "https://github.com/advisories/GHSA-pj28-6c95-2682"
-    },
-    {
-      "cve": "CVE-2026-141416",
-      "ghsa": "GHSA-hhp5-vh47-5858",
-      "title": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
-      "description": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Datepicker plugin (Bootstrap 6) is documented to take any Vanilla Calendar Pro setting through the data attribute `data-bs-vcp-options`, holding a JSON object.\nBootstrap's data API JSON-decodes that attribute, and the Datepicker spreads the decoded object straight into Vanilla Calendar Pro, which renders its `layouts` option with `innerHTML` under an identity default sanitizer.\nBootstrap's own security model promises that content is sanitized unless the integrator disables or modifies that sanitization, and scopes out only \"vulnerabilities caused solely by disabling or modifying content sanitization\".\nThis report disables and modifies nothing: an application that renders untrusted HTML through default DOMPurify keeps the inert `data-bs-*` attributes (DOMPurify preserves `data-*` by default), so a single input carrying `data",
-      "severity": "medium",
-      "published": "2026-12-02T00:30:38+00:00",
-      "link": "https://github.com/advisories/GHSA-hhp5-vh47-5858"
-    },
-    {
-      "cve": "CVE-2026-141532",
-      "ghsa": "GHSA-cwmp-x65r-27fv",
-      "title": "Addressable URI#origin= takes the host from the userinfo",
-      "description": "### Impact\n\n`Addressable::URI#origin=` extracts the host from the assigned origin with a pattern that stops at the first `:`. When the assigned value contains userinfo with a colon, the host is taken from the userinfo instead of the authority. `Addressable::URI.parse` reads the same string correctly, so an application that validates with `parse` and assigns with `origin=` (or the reverse) checks one host and uses another. Applications that don't pass untrusted values to `origin=` are unaffected.\n\n`origin=` also truncated IPv6 hosts (`[::1]` became `[`) and dropped the port when a path followed. While this is not expected to have security impact, the same change fixes this bug as well.\n\n### Affected Versions\n\n`URI#origin=` was introduced in Addressable 2.4.0, and the vulnerability is present in all versions with this method up through 2.9.2. It is fixed in 2.10.0.\n\n### Workarounds\n\n- Don'",
-      "severity": "low",
-      "published": "2026-12-02T00:28:21+00:00",
-      "link": "https://github.com/advisories/GHSA-cwmp-x65r-27fv"
-    },
-    {
-      "cve": "CVE-2026-141536",
-      "ghsa": "GHSA-qg8x-qm93-fw27",
-      "title": "Addressable URI#request_uri returns control characters unencoded with possible HTTP request splitting",
-      "description": "### Impact\n\n`Addressable::URI#request_uri` returns the path and query as stored, including carriage returns, line feeds, other control characters and spaces. `#request_uri` was designed to be written into an HTTP request line, so a client that does that with a URI built from untrusted input could have the request line ended early and extra headers, or a second request, added after it. The HTTP protocol interprets text after the line break as headers, which can add or override headers such as `Host` or `Authorization`, or, with keep-alive, could potentially start a second request on the same connection. What that might achieve depends on the client and the server it talks to.\n\n`Addressable::URI.parse` and the `path=` and `query=` setters accept control characters, and `#request_uri` joins the path and query without encoding them. RFC 9112 §3 doesn't allow CR, LF or space in a request targ",
-      "severity": "low",
-      "published": "2026-12-01T23:55:58+00:00",
-      "link": "https://github.com/advisories/GHSA-qg8x-qm93-fw27"
     }
   ]
 }
