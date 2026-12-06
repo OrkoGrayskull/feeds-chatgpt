@@ -1,12 +1,120 @@
 {
   "feed": "nvd",
-  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-03T23%3A00%3A00.000&pubEndDate=2026-12-06T04%3A20%3A58.000&resultsPerPage=200&startIndex=1149",
-  "fetched_at": "2026-12-06T04:20:58+00:00",
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-03T23%3A00%3A00.000&pubEndDate=2026-12-06T10%3A30%3A20.000&resultsPerPage=200&startIndex=1161",
+  "fetched_at": "2026-12-06T10:30:20+00:00",
   "window_days": 3,
   "window_start": "2026-12-04",
   "window_end": "2026-12-06",
   "count": 200,
   "items": [
+    {
+      "cve": "CVE-2026-145755",
+      "title": "CVE-2026-145755",
+      "description": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3.6.1 on Windows), combines message processing and security features in a way that lets an unauthenticated remote attacker submit forged SAML assertions to the SAML 2 Enhanced Client/Proxy (ECP) endpoint, which is enabled by default. The forged messages can appear to come from any trusted Identity Provider and contain any attacker-chosen data, letting the attacker create a session and bypass access controls on protected resources. A similar flaw in the SOAP endpoint(s) allows forged messages such as logout requests.",
+      "published": "2026-12-06T09:18:37.660",
+      "last_modified": "2026-12-06T09:18:37.660",
+      "cvss": 9.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145755"
+    },
+    {
+      "cve": "CVE-2026-145754",
+      "title": "CVE-2026-145754",
+      "description": "less before 713 mishandles escape sequences. less -R is intended to filter escape sequences so that only safe or allow-listed ones reach the terminal. However, nesting an unsafe sequence inside an allowed one allows bypassing the filter, causing the unsafe sequence to reach the terminal and take effect. Whether the escape sequence is then honored depends on the terminal used. NOTE: this issue exists because of a CVE-2022-46663 regression.",
+      "published": "2026-12-06T09:18:37.403",
+      "last_modified": "2026-12-06T09:18:37.403",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145754"
+    },
+    {
+      "cve": "CVE-2026-145738",
+      "title": "CVE-2026-145738",
+      "description": "The cweagans composer-patches (aka Composer Patches) plugin 2.0.0 for Composer allows local users to gain privileges by modifying patches stored in the /tmp/composer-patches or /tmp/patches directory.",
+      "published": "2026-12-06T09:18:37.120",
+      "last_modified": "2026-12-06T09:18:37.120",
+      "cvss": 5.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145738"
+    },
+    {
+      "cve": "CVE-2026-136104",
+      "title": "CVE-2026-136104",
+      "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.114.",
+      "published": "2026-12-06T09:18:36.727",
+      "last_modified": "2026-12-06T09:18:37.067",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136104"
+    },
+    {
+      "cve": "CVE-2026-13141",
+      "title": "CVE-2026-13141",
+      "description": "The Hostinger Tools WordPress plugin before 3.0.70 does not exclude a cloud authentication configuration file from its packaged release, leaving it in a publicly accessible directory and allowing unauthenticated users to disclose internal cloud infrastructure identifiers.",
+      "published": "2026-12-06T06:17:15.460",
+      "last_modified": "2026-12-06T06:17:15.460",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13141"
+    },
+    {
+      "cve": "CVE-2026-132067",
+      "title": "CVE-2026-132067",
+      "description": "The Amazon Product in a Post Plugin WordPress plugin through 5.2.2 does not check authorisation or a nonce before deleting a custom button configuration, allowing unauthenticated attackers who know a button's name to delete it.",
+      "published": "2026-12-06T06:17:15.370",
+      "last_modified": "2026-12-06T06:17:15.370",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132067"
+    },
+    {
+      "cve": "CVE-2026-132060",
+      "title": "CVE-2026-132060",
+      "description": "The Webcomic WordPress plugin through 5.0.8 does not restrict the post statuses that can be requested through one of its AJAX actions available to unauthenticated users, allowing them to retrieve the artwork of draft, pending, scheduled and private comics.",
+      "published": "2026-12-06T06:17:15.270",
+      "last_modified": "2026-12-06T06:17:15.270",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132060"
+    },
+    {
+      "cve": "CVE-2026-128903",
+      "title": "CVE-2026-128903",
+      "description": "The Social News Center WordPress plugin through 0.0.8 does not have authorisation and CSRF checks when saving its Instagram application credentials, allowing unauthenticated users to overwrite them.",
+      "published": "2026-12-06T06:17:15.170",
+      "last_modified": "2026-12-06T06:17:15.170",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128903"
+    },
+    {
+      "cve": "CVE-2026-119041",
+      "title": "CVE-2026-119041",
+      "description": "The WP Crowdfunding WordPress plugin through 2.2.2 does not verify that a requested user profile is intended to be public before returning it, allowing unauthenticated attackers to disclose registered users' names and contact details, including email address, phone number, fax, website and biography, by supplying an arbitrary user ID.",
+      "published": "2026-12-06T06:17:15.070",
+      "last_modified": "2026-12-06T06:17:15.070",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119041"
+    },
+    {
+      "cve": "CVE-2026-118419",
+      "title": "CVE-2026-118419",
+      "description": "The WP Directory Kit WordPress plugin before 1.6.5 does not restrict the URL scheme of its Elementor button widgets' links and gives request data precedence over the stored widget configuration, allowing unauthenticated attackers to replace a button's link with a javascript: URI through a cross-site request, leading to Reflected Cross-Site Scripting against any visitor, including an administrator, who then clicks the button.",
+      "published": "2026-12-06T06:17:14.910",
+      "last_modified": "2026-12-06T06:17:14.990",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118419"
+    },
+    {
+      "cve": "CVE-2026-111968",
+      "title": "CVE-2026-111968",
+      "description": "The Mail Subscribe List WordPress plugin through 2.1.10 does not perform CSRF checks when updating its widget configuration or when importing subscribers, allowing attackers to make a logged-in administrator carry out those actions through a crafted request.",
+      "published": "2026-12-06T06:17:14.807",
+      "last_modified": "2026-12-06T06:17:14.807",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111968"
+    },
+    {
+      "cve": "CVE-2026-104640",
+      "title": "CVE-2026-104640",
+      "description": "The Gutenberg Block Editor Toolkit  WordPress plugin through 1.40.6 does not validate a user-supplied URL before using it in a server-side HTTP request and returns the response to the caller, allowing users with the Contributor role and above to perform SSRF attacks against internal services.",
+      "published": "2026-12-06T06:17:13.310",
+      "last_modified": "2026-12-06T06:17:13.310",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104640"
+    },
     {
       "cve": "CVE-2026-145676",
       "title": "CVE-2026-145676",
@@ -1698,118 +1806,10 @@
       "last_modified": "2026-12-05T16:18:08.703",
       "cvss": 8.8,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135997"
-    },
-    {
-      "cve": "CVE-2026-135996",
-      "title": "CVE-2026-135996",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in NSquared Simply Schedule Appointments simply-schedule-appointments allows Cross Site Request Forgery.This issue affects Simply Schedule Appointments: from n/a before 1.6.13.11.",
-      "published": "2026-12-05T14:17:11.180",
-      "last_modified": "2026-12-05T16:18:08.560",
-      "cvss": 8.8,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135996"
-    },
-    {
-      "cve": "CVE-2026-135990",
-      "title": "CVE-2026-135990",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive Envira Photo Gallery envira-gallery-lite allows Stored XSS.This issue affects Envira Photo Gallery: from n/a before 1.17.1.",
-      "published": "2026-12-05T14:17:11.007",
-      "last_modified": "2026-12-05T15:17:09.063",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135990"
-    },
-    {
-      "cve": "CVE-2026-135956",
-      "title": "CVE-2026-135956",
-      "description": "Deserialization of Untrusted Data vulnerability in ThimPress LearnPress learnpress allows Object Injection.This issue affects LearnPress: from n/a before 4.5.1.",
-      "published": "2026-12-05T14:17:10.833",
-      "last_modified": "2026-12-05T16:18:08.120",
-      "cvss": 8.8,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135956"
-    },
-    {
-      "cve": "CVE-2026-135940",
-      "title": "CVE-2026-135940",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Alimir WP ULike wp-ulike allows Stored XSS.This issue affects WP ULike: from n/a through 5.2.6.1.",
-      "published": "2026-12-05T14:17:10.660",
-      "last_modified": "2026-12-05T15:17:08.070",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135940"
-    },
-    {
-      "cve": "CVE-2026-134721",
-      "title": "CVE-2026-134721",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in properfraction ProfilePress wp-user-avatar allows Stored XSS.This issue affects ProfilePress: from n/a before 4.18.2.",
-      "published": "2026-12-05T14:17:09.567",
-      "last_modified": "2026-12-05T15:17:06.920",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134721"
-    },
-    {
-      "cve": "CVE-2026-81231",
-      "title": "CVE-2026-81231",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution.",
-      "published": "2026-12-05T13:18:25.680",
-      "last_modified": "2026-12-05T23:18:44.030",
-      "cvss": 3.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81231"
-    },
-    {
-      "cve": "CVE-2026-81230",
-      "title": "CVE-2026-81230",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Script injection.",
-      "published": "2026-12-05T13:18:25.513",
-      "last_modified": "2026-12-05T23:18:43.900",
-      "cvss": 4.4,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81230"
-    },
-    {
-      "cve": "CVE-2026-81229",
-      "title": "CVE-2026-81229",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-      "published": "2026-12-05T13:18:25.353",
-      "last_modified": "2026-12-05T23:18:43.760",
-      "cvss": 3.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81229"
-    },
-    {
-      "cve": "CVE-2026-81228",
-      "title": "CVE-2026-81228",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-      "published": "2026-12-05T13:18:25.200",
-      "last_modified": "2026-12-05T23:18:43.613",
-      "cvss": 3.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81228"
-    },
-    {
-      "cve": "CVE-2026-81227",
-      "title": "CVE-2026-81227",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Release of Memory after Effective Lifetime vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Session theft.",
-      "published": "2026-12-05T13:18:25.040",
-      "last_modified": "2026-12-05T23:18:43.483",
-      "cvss": 4.4,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81227"
-    },
-    {
-      "cve": "CVE-2026-81226",
-      "title": "CVE-2026-81226",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an External Control of File Name or Path vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access",
-      "published": "2026-12-05T13:18:24.883",
-      "last_modified": "2026-12-05T13:18:24.883",
-      "cvss": 2.5,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81226"
-    },
-    {
-      "cve": "CVE-2026-81225",
-      "title": "CVE-2026-81225",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-      "published": "2026-12-05T13:18:24.720",
-      "last_modified": "2026-12-05T13:18:24.720",
-      "cvss": 6.2,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81225"
     }
   ],
-  "total_results": 1349,
+  "total_results": 1361,
   "truncated": true,
   "selection": "latest_published",
-  "start_index": 1149
+  "start_index": 1161
 }
