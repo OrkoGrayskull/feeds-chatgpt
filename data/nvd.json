@@ -1,12 +1,1128 @@
 {
   "feed": "nvd",
-  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-04T23%3A00%3A00.000&pubEndDate=2026-12-07T11%3A41%3A26.000&resultsPerPage=200&startIndex=1131",
-  "fetched_at": "2026-12-07T11:41:26+00:00",
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-04T23%3A00%3A00.000&pubEndDate=2026-12-07T17%3A28%3A39.000&resultsPerPage=200&startIndex=1255",
+  "fetched_at": "2026-12-07T17:28:39+00:00",
   "window_days": 3,
   "window_start": "2026-12-05",
   "window_end": "2026-12-07",
   "count": 200,
   "items": [
+    {
+      "cve": "CVE-2026-91111",
+      "title": "CVE-2026-91111",
+      "description": "Silverstripe UserForms provides a visual form builder for the Silverstripe CMS. Prior to 7.1.4, a user defined form file upload field can accept a file with an XML-based extension containing script. The file is served inline, causing the script to run in the browser of a CMS user who opens it. This issue is fixed in version 7.1.4.",
+      "published": "2026-12-07T17:18:08.670",
+      "last_modified": "2026-12-07T17:18:08.670",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-91111"
+    },
+    {
+      "cve": "CVE-2026-146705",
+      "title": "CVE-2026-146705",
+      "description": "Tavotsu basesec before 0.2.1 contains a code execution vulnerability that allows attackers to run JavaScript by placing rule files in a scanned project's ./rules directory. Attackers controlling a repository or pull request can add .js, .mjs, or .cjs rule files or auto-discovered config rules paths, which basesec scan dynamically imports with the scanning user's privileges.",
+      "published": "2026-12-07T17:18:07.687",
+      "last_modified": "2026-12-07T17:18:07.687",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146705"
+    },
+    {
+      "cve": "CVE-2026-136378",
+      "title": "CVE-2026-136378",
+      "description": "Joomla Extension - hikashop.com - Open redirect via bypass of redirect URL validation in HikaShop extension < 6.8.4 - The redirect URL validation decoded the address multiple times before checking it, while the redirect used a less decoded value, allowing redirects to external hosts through the currency switcher, order cancel and cart cleaning redirects. This vulnerability exists due to an incomplete fix for CVE-2026-61901.",
+      "published": "2026-12-07T17:17:40.320",
+      "last_modified": "2026-12-07T17:17:40.320",
+      "cvss": 5.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136378"
+    },
+    {
+      "cve": "CVE-2026-124056",
+      "title": "CVE-2026-124056",
+      "description": "In Progress WhatsUp Gold versions 24.0.3 up to but not including 26.1.0, an insufficient session expiration vulnerability exists in the web console. Active sessions may remain valid after a user's password is reset.",
+      "published": "2026-12-07T17:17:40.163",
+      "last_modified": "2026-12-07T17:17:40.163",
+      "cvss": 4.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124056"
+    },
+    {
+      "cve": "CVE-2026-124055",
+      "title": "CVE-2026-124055",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, an authorization vulnerability exists in the web API. An authenticated user can access or modify resources belonging to other users.",
+      "published": "2026-12-07T17:17:40.007",
+      "last_modified": "2026-12-07T17:17:40.007",
+      "cvss": 7.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124055"
+    },
+    {
+      "cve": "CVE-2026-124054",
+      "title": "CVE-2026-124054",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a SQL injection vulnerability exists in the web API. An authenticated attacker can read data from the database.",
+      "published": "2026-12-07T17:17:39.880",
+      "last_modified": "2026-12-07T17:17:39.880",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124054"
+    },
+    {
+      "cve": "CVE-2026-124053",
+      "title": "CVE-2026-124053",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a SQL injection vulnerability exists in the web API. An authenticated attacker can read or modify data in the database.",
+      "published": "2026-12-07T17:17:39.750",
+      "last_modified": "2026-12-07T17:17:39.750",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124053"
+    },
+    {
+      "cve": "CVE-2026-124052",
+      "title": "CVE-2026-124052",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, multiple missing authorization vulnerabilities exist in the web API. An authenticated user without the required permissions can view and modify configuration data.",
+      "published": "2026-12-07T17:17:39.623",
+      "last_modified": "2026-12-07T17:17:39.623",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124052"
+    },
+    {
+      "cve": "CVE-2026-124051",
+      "title": "CVE-2026-124051",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, multiple missing authorization vulnerabilities exist in the web API. An authenticated user without the required permissions can modify or run configured actions.",
+      "published": "2026-12-07T17:17:39.500",
+      "last_modified": "2026-12-07T17:17:39.500",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124051"
+    },
+    {
+      "cve": "CVE-2026-124050",
+      "title": "CVE-2026-124050",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a missing authorization vulnerability exists in the web API. An authenticated user without the required permissions can execute arbitrary code on the server.",
+      "published": "2026-12-07T17:17:39.380",
+      "last_modified": "2026-12-07T17:17:39.380",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124050"
+    },
+    {
+      "cve": "CVE-2026-124049",
+      "title": "CVE-2026-124049",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a missing authentication vulnerability exists in a network service. An unauthenticated remote attacker can execute arbitrary code.",
+      "published": "2026-12-07T17:17:39.223",
+      "last_modified": "2026-12-07T17:17:39.223",
+      "cvss": 8.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124049"
+    },
+    {
+      "cve": "CVE-2026-124048",
+      "title": "CVE-2026-124048",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, an insecure deserialization vulnerability exists in a network service. An unauthenticated remote attacker can execute arbitrary code.",
+      "published": "2026-12-07T17:17:39.063",
+      "last_modified": "2026-12-07T17:17:39.063",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124048"
+    },
+    {
+      "cve": "CVE-2026-124047",
+      "title": "CVE-2026-124047",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a missing authorization vulnerability exists in a real-time communication component of the web console and can lead to cross-site scripting (XSS). An authenticated user can cause script to execute in the sessions of other users.",
+      "published": "2026-12-07T17:17:38.947",
+      "last_modified": "2026-12-07T17:17:38.947",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124047"
+    },
+    {
+      "cve": "CVE-2026-124046",
+      "title": "CVE-2026-124046",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a cross-site scripting (XSS) vulnerability exists in the web console. An attacker can execute JavaScript in a user's browser session by getting them to open a crafted file.",
+      "published": "2026-12-07T17:17:38.790",
+      "last_modified": "2026-12-07T17:17:38.790",
+      "cvss": 7.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124046"
+    },
+    {
+      "cve": "CVE-2026-124045",
+      "title": "CVE-2026-124045",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, a stored cross-site scripting (XSS) vulnerability exists in the web console. An authenticated user can store script that executes in the browser sessions of other users.",
+      "published": "2026-12-07T17:17:38.670",
+      "last_modified": "2026-12-07T17:17:38.670",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124045"
+    },
+    {
+      "cve": "CVE-2026-124044",
+      "title": "CVE-2026-124044",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, multiple stored cross-site scripting (XSS) vulnerabilities exist in the web console. An authenticated user can store script that executes in the browser sessions of other users.",
+      "published": "2026-12-07T17:17:38.507",
+      "last_modified": "2026-12-07T17:17:38.507",
+      "cvss": 7.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124044"
+    },
+    {
+      "cve": "CVE-2026-124043",
+      "title": "CVE-2026-124043",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, multiple stored cross-site scripting (XSS) vulnerabilities exist in the web console. An authenticated user can store script that executes in the browser sessions of other users.",
+      "published": "2026-12-07T17:17:38.350",
+      "last_modified": "2026-12-07T17:17:38.350",
+      "cvss": 7.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124043"
+    },
+    {
+      "cve": "CVE-2026-124042",
+      "title": "CVE-2026-124042",
+      "description": "In Progress WhatsUp Gold versions prior to 26.1.0, multiple DOM-based cross-site scripting (XSS) vulnerabilities exist in the web console's handling of URL fragment parameters.  An attacker can execute arbitrary JavaScript in an authenticated user's session by getting them to open a crafted link.",
+      "published": "2026-12-07T17:17:38.167",
+      "last_modified": "2026-12-07T17:17:38.167",
+      "cvss": 8.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124042"
+    },
+    {
+      "cve": "CVE-2026-77245",
+      "title": "CVE-2026-77245",
+      "description": "MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, the icon_url parameter in Jira issue/project creation/update tools accepts a URL that is fetched server-side without validation. An attacker controlling the AI tool invocation (or a malicious MCP client) can supply an arbitrary http:// URL including internal/cloud-metadata endpoints, causing the server process to make outbound HTTP requests to attacker-controlled hosts. This issue has been patched in version 0.22.0.",
+      "published": "2026-12-07T16:18:26.350",
+      "last_modified": "2026-12-07T16:18:26.350",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77245"
+    },
+    {
+      "cve": "CVE-2026-61727",
+      "title": "CVE-2026-61727",
+      "description": "xmloxide is a pure Rust reimplementation of libxml2. Prior to 0.4.4, the DTD parser in src/validation/dtd.rs processes <!ELEMENT> content models through the mutually recursive DtdParser::parse_content_particle and DtdParser::parse_content_spec_group functions without a recursion-depth limit. An attacker can provide a small untrusted XML document with deeply nested content-model groups to exhaust the parser's stack and abort the process, causing denial of service in consumers that parse untrusted XML without removing the DOCTYPE. ParseOptions::max_depth limits element nesting but does not limit DTD content-model nesting. This issue is fixed in version 0.4.4.",
+      "published": "2026-12-07T16:18:21.483",
+      "last_modified": "2026-12-07T17:18:08.210",
+      "cvss": 7.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-61727"
+    },
+    {
+      "cve": "CVE-2026-146682",
+      "title": "CVE-2026-146682",
+      "description": "In JetBrains Marketplace before Marketplace ZIP Signer 0.1.45, improper signature verification allowed modified archives to appear signed by the original publisher",
+      "published": "2026-12-07T16:18:21.153",
+      "last_modified": "2026-12-07T16:18:21.153",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146682"
+    },
+    {
+      "cve": "CVE-2026-146681",
+      "title": "CVE-2026-146681",
+      "description": "In JetBrains YouTrack before 2026.3.21046, a DoS attack was possible via crafted images processed by text recognition",
+      "published": "2026-12-07T16:18:20.970",
+      "last_modified": "2026-12-07T16:18:21.120",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146681"
+    },
+    {
+      "cve": "CVE-2026-146680",
+      "title": "CVE-2026-146680",
+      "description": "In JetBrains YouTrack before 2026.3.21046, improper authorization allowed project administrators to change global time tracking settings",
+      "published": "2026-12-07T16:18:20.787",
+      "last_modified": "2026-12-07T16:18:20.937",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146680"
+    },
+    {
+      "cve": "CVE-2026-146679",
+      "title": "CVE-2026-146679",
+      "description": "In JetBrains YouTrack before 2026.3.21046, improper session invalidation allowed deleted users to act as the replacement user",
+      "published": "2026-12-07T16:18:20.550",
+      "last_modified": "2026-12-07T16:18:20.747",
+      "cvss": 6.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146679"
+    },
+    {
+      "cve": "CVE-2026-146678",
+      "title": "CVE-2026-146678",
+      "description": "In JetBrains YouTrack before 2026.3.21046, a restricted permanent token allowed creating permanent tokens for more privileged users",
+      "published": "2026-12-07T16:18:20.340",
+      "last_modified": "2026-12-07T16:18:20.510",
+      "cvss": 3.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146678"
+    },
+    {
+      "cve": "CVE-2026-146677",
+      "title": "CVE-2026-146677",
+      "description": "In JetBrains YouTrack before 2026.3.21046, improper authorization in user merging allowed privilege escalation to system administrator",
+      "published": "2026-12-07T16:18:20.150",
+      "last_modified": "2026-12-07T16:18:20.307",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146677"
+    },
+    {
+      "cve": "CVE-2026-146676",
+      "title": "CVE-2026-146676",
+      "description": "In JetBrains YouTrack before 2026.3.21046, privilege escalation was possible via user email management",
+      "published": "2026-12-07T16:18:19.957",
+      "last_modified": "2026-12-07T16:18:20.110",
+      "cvss": 8.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146676"
+    },
+    {
+      "cve": "CVE-2026-146675",
+      "title": "CVE-2026-146675",
+      "description": "In JetBrains YouTrack before 2026.3.21046, privilege escalation from project administrator to system administrator was possible via group settings",
+      "published": "2026-12-07T16:18:19.733",
+      "last_modified": "2026-12-07T16:18:19.920",
+      "cvss": 8.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146675"
+    },
+    {
+      "cve": "CVE-2026-145477",
+      "title": "CVE-2026-145477",
+      "description": "MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, content written to Confluence comments/pages is not sanitized before storage. An attacker can inject JavaScript via an AI agent session that creates/updates Confluence content, and the malicious script executes when a human views the Confluence page in a browser. This issue has been patched in version 0.22.0.",
+      "published": "2026-12-07T16:18:03.713",
+      "last_modified": "2026-12-07T16:18:03.713",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145477"
+    },
+    {
+      "cve": "CVE-2026-145476",
+      "title": "CVE-2026-145476",
+      "description": "MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, Jira Query Language (JQL) strings are constructed by concatenating user-supplied input without parameterization. An attacker who can influence the JQL query (e.g. via a specially crafted Confluence page with LLM instructions) can break out of the intended query scope and exfiltrate arbitrary Jira data. This issue has been patched in version 0.22.0.",
+      "published": "2026-12-07T16:18:03.570",
+      "last_modified": "2026-12-07T16:18:03.570",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145476"
+    },
+    {
+      "cve": "CVE-2026-145373",
+      "title": "CVE-2026-145373",
+      "description": "MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, attachment download/fetch tools pass attacker-supplied attachment URLs directly to the HTTP client without validation of the URL scheme or host. This can result in server-side request forgery enabling internal network reconnaissance and cloud metadata theft. This issue has been patched in version 0.22.0.",
+      "published": "2026-12-07T16:18:03.413",
+      "last_modified": "2026-12-07T16:18:03.413",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145373"
+    },
+    {
+      "cve": "CVE-2026-132192",
+      "title": "CVE-2026-132192",
+      "description": "In Adtran's SmartOS (from version 10.8.4.1 to 26.6.10.1), multiple JSON-RPC methods for the admin panel that take user-supplied parameters are vulnerable to OS command injection, allowing attackers with access to the admin, support or ISP subscriber accounts to run arbitrary commands as root. The root cause of this vulnerability is user-supplied parameters being passed to the juci.shell() helper function, which relies on a regex denylist to escape shell metacharacters.",
+      "published": "2026-12-07T16:18:01.603",
+      "last_modified": "2026-12-07T16:18:01.603",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132192"
+    },
+    {
+      "cve": "CVE-2026-95650",
+      "title": "CVE-2026-95650",
+      "description": "In Eclipse Mojarra versions 2.3.3.102 through 4.0.25, 4.1.0 through 4.1.16 and 5.0.0-M1 through 5.0.0-M8, the Flash-scope tracking cookie `csfcfc` is encrypted with AES/CTR/NoPadding and carries no integrity check. Because CTR is a stream cipher, an attacker who holds one legitimately issued cookie can flip bits in the ciphertext to change the decrypted Flash sequence number without knowing the key. That sequence number is the only gate on an application-scoped map shared by all users, so a forged cookie binds the attacker's request to another user's Flash-scope map. This allows the attacker to read or overwrite that user's FacesMessages and any data the application placed in `#{flash}` across a POST-REDIRECT-GET.",
+      "published": "2026-12-07T15:23:04.557",
+      "last_modified": "2026-12-07T15:23:04.557",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95650"
+    },
+    {
+      "cve": "CVE-2026-15934",
+      "title": "CVE-2026-15934",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "published": "2026-12-07T15:22:55.090",
+      "last_modified": "2026-12-07T15:22:55.090",
+      "cvss": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-15934"
+    },
+    {
+      "cve": "CVE-2026-146666",
+      "title": "CVE-2026-146666",
+      "description": "SEOChecker for Umbraco CMS 13.0.0 through 13.6.2 contains a path traversal vulnerability that allows authenticated backoffice users to write files outside the upload directory via crafted filenames. Attackers can include traversal sequences in the Upload action filename of FileUploadApiController to create or overwrite web-writable files on Windows hosts, achieving server-side code execution.",
+      "published": "2026-12-07T15:22:54.890",
+      "last_modified": "2026-12-07T16:18:19.527",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146666"
+    },
+    {
+      "cve": "CVE-2026-146663",
+      "title": "CVE-2026-146663",
+      "description": "mapdl-archive from 0.2.5 before 0.5.0 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying .npz files loaded with allow_pickle=True. Attackers can embed a __reduce__ gadget in node_comps, elem_comps, rdat or keyopt entries to execute code as the user when Archive is constructed.",
+      "published": "2026-12-07T15:22:54.697",
+      "last_modified": "2026-12-07T17:18:07.530",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146663"
+    },
+    {
+      "cve": "CVE-2026-146662",
+      "title": "CVE-2026-146662",
+      "description": "asammdf GUI before 8.8.34 contains a code execution vulnerability that allows local attackers to run code by supplying crafted .dspf display files whose user-defined functions bypass an incomplete import denylist. Attackers can embed __import__('os').system calls in functions or global_variables that generate_python_function passes to exec(), running code as the victim user when the file is opened.",
+      "published": "2026-12-07T15:22:54.493",
+      "last_modified": "2026-12-07T15:22:54.493",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146662"
+    },
+    {
+      "cve": "CVE-2026-146661",
+      "title": "CVE-2026-146661",
+      "description": "chessimg2pos from 0.2.0 before 0.2.1 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted PyTorch checkpoints loaded with torch.load(weights_only=False). Attackers can embed a pickle __reduce__ gadget in a .pt weights file loaded via load_predictor, predict_fen, CHESSIMG2POS_V2_WEIGHTS, or --weights to run code as the victim user.",
+      "published": "2026-12-07T15:22:54.307",
+      "last_modified": "2026-12-07T16:18:19.363",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146661"
+    },
+    {
+      "cve": "CVE-2026-146660",
+      "title": "CVE-2026-146660",
+      "description": "cogent3 before 2026.12.6 contains a code injection vulnerability that allows attackers to execute code by placing Python expressions in delimited table file cells evaluated with eval() in load_table. Attackers can supply a crafted CSV/TSV file or JSON result file whose stat string reaches eval() in model_result, executing code as the victim user upon loading.",
+      "published": "2026-12-07T15:22:54.123",
+      "last_modified": "2026-12-07T15:22:54.123",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146660"
+    },
+    {
+      "cve": "CVE-2026-146659",
+      "title": "CVE-2026-146659",
+      "description": "Asari before 2.1.14 contains an unsafe deserialization vulnerability that allows attackers to execute code by supplying a malicious -p/--parameters file parsed with yaml.Loader. Attackers can embed python/object/apply tags in a shared parameters file that update_params_from_CLI() parses, executing commands with the victim's privileges.",
+      "published": "2026-12-07T15:22:53.937",
+      "last_modified": "2026-12-07T16:18:19.213",
+      "cvss": 8.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146659"
+    },
+    {
+      "cve": "CVE-2026-146658",
+      "title": "CVE-2026-146658",
+      "description": "Banana Slides through 0.4.0 contains a path traversal vulnerability in convert_mineru_path_to_local() that allows unauthenticated attackers to read files outside the uploads directory. Attackers can embed /files/mineru/../../ image references in page description markdown and trigger image generation to send out-of-directory image files to the configured image provider.",
+      "published": "2026-12-07T15:22:53.757",
+      "last_modified": "2026-12-07T17:18:07.370",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146658"
+    },
+    {
+      "cve": "CVE-2026-146657",
+      "title": "CVE-2026-146657",
+      "description": "hsweb-framework before 5.0.2 contains an unrestricted file upload vulnerability in FileUploadProperties.denied() that allows users with upload-static permission to bypass extension deny-lists using trailing path separators. Attackers can upload filenames like x.jsp/ through POST /file/static so java.io.File strips the separator, storing denied types that may execute if served by an executing engine.",
+      "published": "2026-12-07T15:22:53.577",
+      "last_modified": "2026-12-07T15:22:53.577",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146657"
+    },
+    {
+      "cve": "CVE-2026-146656",
+      "title": "CVE-2026-146656",
+      "description": "CodexBar before 0.56.0 contains a local privilege escalation vulnerability in bin/install-codexbar-cli.sh that passes inherited BASH_ENV and ENV variables into an administrator shell. Local attackers who influence the installing user's environment can point BASH_ENV or ENV at a malicious script that runs as root after the user approves the administrator prompt.",
+      "published": "2026-12-07T15:22:53.383",
+      "last_modified": "2026-12-07T15:22:53.383",
+      "cvss": 6.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146656"
+    },
+    {
+      "cve": "CVE-2026-146655",
+      "title": "CVE-2026-146655",
+      "description": "Gramps Web API from 0.3.0 before 3.21.1 contains a path traversal vulnerability in upload_file_local() that allows authenticated Editors to write files outside the media directory. Attackers can set a traversal path on a media object via PUT /api/media/<handle> and upload matching content to overwrite the authentication database and escalate to administrator.",
+      "published": "2026-12-07T15:22:53.190",
+      "last_modified": "2026-12-07T16:18:19.060",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146655"
+    },
+    {
+      "cve": "CVE-2026-146654",
+      "title": "CVE-2026-146654",
+      "description": "DataHub from 0.8.34.2 before 1.9.0.3 contains a path traversal vulnerability in the Kafka source's PROTOBUF schema handling that allows schema registrants to write files outside the temporary directory. Attackers can register schema references with absolute paths or '../' names in the Schema Registry to create or overwrite files writable by the ingestion process.",
+      "published": "2026-12-07T15:22:53.000",
+      "last_modified": "2026-12-07T17:18:07.210",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146654"
+    },
+    {
+      "cve": "CVE-2026-146653",
+      "title": "CVE-2026-146653",
+      "description": "Skipper before 0.29.0 contains a missing authentication vulnerability in its swim-based swarm gossip that allows unauthenticated attackers with access to the swarm port to forge shared state by joining the memberlist cluster without a SecretKey or Keyring. Attackers can inject sharedValue messages with forged Source, Key, and timestamp values to bypass cluster rate limits or deny legitimate requests.",
+      "published": "2026-12-07T15:22:52.793",
+      "last_modified": "2026-12-07T15:22:52.950",
+      "cvss": 5.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146653"
+    },
+    {
+      "cve": "CVE-2026-146636",
+      "title": "CVE-2026-146636",
+      "description": "supertokens-golang before 0.26.1 contains an open redirect vulnerability in appleRedirectHandlerPOST that allows unauthenticated attackers to steal OAuth credentials via an unsigned state parameter. Attackers can send victims crafted Apple sign-in links whose frontendRedirectURI forwards the authorization code and id_token, then redeem the code at /auth/signinup to hijack accounts.",
+      "published": "2026-12-07T15:22:52.607",
+      "last_modified": "2026-12-07T17:18:07.047",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146636"
+    },
+    {
+      "cve": "CVE-2026-146635",
+      "title": "CVE-2026-146635",
+      "description": "supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI points to attacker hosts, capturing authorization codes and id_tokens to take over victim accounts via /auth/signinup.",
+      "published": "2026-12-07T15:22:52.407",
+      "last_modified": "2026-12-07T15:22:52.407",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146635"
+    },
+    {
+      "cve": "CVE-2026-146634",
+      "title": "CVE-2026-146634",
+      "description": "supertokens-node before 22.1.2, 23.1.1, and 24.0.4 contains an open redirect vulnerability in appleRedirectHandlerPOST that allows unauthenticated attackers to steal OAuth credentials via an unsigned state parameter. Attackers can send a crafted Apple sign-in link whose state frontendRedirectURI points to their host, capturing the victim's authorization code and id_token to obtain a session via /auth/signinup.",
+      "published": "2026-12-07T15:22:52.190",
+      "last_modified": "2026-12-07T15:22:52.190",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146634"
+    },
+    {
+      "cve": "CVE-2026-146633",
+      "title": "CVE-2026-146633",
+      "description": "supertokens-golang before 0.26.1 contains an authentication bypass vulnerability in oauth2_GetUserInfo that verifies OIDC id_token signatures without validating the audience claim. Attackers can submit a victim's IdP-signed id_token issued to their own OAuth client to the POST /auth/signinup endpoint to obtain a session as the victim.",
+      "published": "2026-12-07T15:22:51.967",
+      "last_modified": "2026-12-07T17:18:06.890",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146633"
+    },
+    {
+      "cve": "CVE-2026-146630",
+      "title": "CVE-2026-146630",
+      "description": "Pandora exposes two unauthenticated credential-checking paths in its web interface: the admin login form handled by POST /admin (website/web/__init__.py) and the token endpoint GET /api/get_token (website/web/generic_api.py). Both validate credentials with the same expression: 'if username in users_table and check_password_hash(users_table[username][\"password\"], password)'. Because the logical AND short-circuits, a username that is absent from the users table never reaches check_password_hash, while a username that exists triggers a full password-hash verification. Stored passwords are produced by werkzeug's generate_password_hash() without an explicit method argument, so the default (scrypt) is used and verification is comparatively expensive; the cost difference between a dictionary membership test and a scrypt verification is large enough to be measured remotely. An unauthenticated at",
+      "published": "2026-12-07T15:22:51.820",
+      "last_modified": "2026-12-07T15:22:51.820",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146630"
+    },
+    {
+      "cve": "CVE-2026-146614",
+      "title": "CVE-2026-146614",
+      "description": "DooTask 0.27.94 through 1.11.0 contains an authorization bypass vulnerability that allows project members to read restricted task descriptions because task visibility settings are not enforced. Attackers with ordinary project membership can query the task__content and task__content_history endpoints to read descriptions and description history of tasks restricted to owners, assignees and listed users.",
+      "published": "2026-12-07T15:22:51.607",
+      "last_modified": "2026-12-07T17:18:06.703",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146614"
+    },
+    {
+      "cve": "CVE-2026-146613",
+      "title": "CVE-2026-146613",
+      "description": "DooTask 1.7.14 through 1.11.0 contains an authorization bypass vulnerability in DialogController::msg__forward that allows authenticated users to forward messages from dialogs they do not belong to. Attackers can list their own older message ID first followed by foreign message IDs, bypassing the single checkDialog membership check, and forward them to themselves to read private conversations.",
+      "published": "2026-12-07T15:22:51.407",
+      "last_modified": "2026-12-07T15:22:51.560",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146613"
+    },
+    {
+      "cve": "CVE-2026-146612",
+      "title": "CVE-2026-146612",
+      "description": "DooTask 0.28.91 through 1.11.0 contains a cross-site scripting vulnerability that allows unauthenticated attackers to inject script by supplying a malicious stream_url to the api/dialog/msg/stream endpoint without authentication. Attackers can host a cross-origin SSE endpoint whose append and replace events are rendered via v-html, executing script in any online user's open dialog.",
+      "published": "2026-12-07T15:22:51.200",
+      "last_modified": "2026-12-07T15:22:51.360",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146612"
+    },
+    {
+      "cve": "CVE-2026-146611",
+      "title": "CVE-2026-146611",
+      "description": "DooTask 0.44.53 through 1.11.0 contains a stored cross-site scripting vulnerability that allows authenticated users to inject HTML into any dialog by supplying unescaped leave_message content to api/dialog/msg/sendfileid. Attackers can send an img onerror payload to arbitrary dialog IDs without membership checks, executing script in the session of each member who opens the dialog.",
+      "published": "2026-12-07T15:22:51.000",
+      "last_modified": "2026-12-07T17:18:06.540",
+      "cvss": 5.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146611"
+    },
+    {
+      "cve": "CVE-2026-146610",
+      "title": "CVE-2026-146610",
+      "description": "DooTask 0.25.39 through 1.11.0 contains a session token forgery vulnerability that allows attackers to impersonate users because Doo::tokenEncode uses a hard-coded 3DES-ECB key without nonce or MAC. Attackers who know a target's userid, email, encrypt salt and last login time can compute the issued token and authenticate as that user, including administrators.",
+      "published": "2026-12-07T15:22:50.803",
+      "last_modified": "2026-12-07T17:18:06.380",
+      "cvss": 9.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146610"
+    },
+    {
+      "cve": "CVE-2026-146609",
+      "title": "CVE-2026-146609",
+      "description": "DooTask 0.11.96 through 1.11.0 contains an information disclosure vulnerability in ReportController::store that allows authenticated users to obtain recipients' full User records via the receive array. Attackers can submit a report addressed to the administrator to retrieve the password hash, encrypt salt and last_at needed to reconstruct the session token.",
+      "published": "2026-12-07T15:22:50.607",
+      "last_modified": "2026-12-07T16:18:18.890",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146609"
+    },
+    {
+      "cve": "CVE-2026-146608",
+      "title": "CVE-2026-146608",
+      "description": "DooTask 0.4.0 through 1.11.0 contains a path traversal vulnerability in FileController::content__office that allows authenticated users to write files outside the upload directory via an unnormalized key parameter. Attackers can save PHP code as a document and append it into a Blade view such as main.blade.php, executing commands as the PHP process user, root in the official image.",
+      "published": "2026-12-07T15:22:50.400",
+      "last_modified": "2026-12-07T15:22:50.563",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146608"
+    },
+    {
+      "cve": "CVE-2026-146607",
+      "title": "CVE-2026-146607",
+      "description": "iFlytek SkillHub 0.2.4 through 0.2.30 lacks brute-force protection on 6-digit password reset codes, allowing unauthenticated attackers to take over accounts. Attackers can rotate Forwarded, X-Forwarded-For or X-Real-IP headers to bypass per-IP rate limits on the password-reset confirm endpoint and enumerate codes to reset administrator passwords.",
+      "published": "2026-12-07T15:22:50.183",
+      "last_modified": "2026-12-07T15:22:50.350",
+      "cvss": 9.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146607"
+    },
+    {
+      "cve": "CVE-2026-146606",
+      "title": "CVE-2026-146606",
+      "description": "CRMEB 4.4.2 before 8.0 contains an information disclosure vulnerability that allows unauthenticated attackers to read express provider credentials via the GET /api/logistics endpoint. Attackers can query PublicController::logistics, which returns the account, key and net_name columns, to obtain configured courier monthly settlement account names and passwords.",
+      "published": "2026-12-07T15:22:49.973",
+      "last_modified": "2026-12-07T17:18:06.220",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146606"
+    },
+    {
+      "cve": "CVE-2026-146605",
+      "title": "CVE-2026-146605",
+      "description": "CRMEB 6.0.0 contains an information disclosure vulnerability that allows unauthenticated attackers to read admin-only product fields through the /api/theme/product endpoint. Attackers can send GET requests to PublicController::themeProduct, which returns entire product rows without a field whitelist, exposing purchase cost, supply source links and barcodes.",
+      "published": "2026-12-07T15:22:49.773",
+      "last_modified": "2026-12-07T17:18:06.053",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146605"
+    },
+    {
+      "cve": "CVE-2026-146604",
+      "title": "CVE-2026-146604",
+      "description": "CRMEB 4.4.2 through 6.0.0 contains an unauthenticated sql injection vulnerability in the GET /api/store_list endpoint via the latitude parameter interpolated by SystemStoreDao::distance(). Attackers can bypass the app/Request.php filter, which skips the first positional parameter under PHP 7.x loose comparison, and perform time-based blind injection to read administrator password hashes.",
+      "published": "2026-12-07T15:22:49.573",
+      "last_modified": "2026-12-07T15:22:49.727",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146604"
+    },
+    {
+      "cve": "CVE-2026-146603",
+      "title": "CVE-2026-146603",
+      "description": "CRMEB 4.4.2 through 6.0.0 contains an authentication bypass in the customer service login that only verifies passwords when the submitted value is truthy. Attackers can submit the password string 0 with any existing account name like the default 13000000000 to obtain a kefu token and manipulate orders.",
+      "published": "2026-12-07T15:22:49.367",
+      "last_modified": "2026-12-07T15:22:49.530",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146603"
+    },
+    {
+      "cve": "CVE-2026-146602",
+      "title": "CVE-2026-146602",
+      "description": "CRMEB 5.2.0 through 6.0.0 contains an unauthenticated path traversal vulnerability in the POST /api/image_base64 endpoint that allows remote attackers to read arbitrary files. Attackers can supply a same-host image URL with a path like /../.env to retrieve base64-encoded files including application signing keys and database credentials.",
+      "published": "2026-12-07T15:22:49.153",
+      "last_modified": "2026-12-07T17:18:05.890",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146602"
+    },
+    {
+      "cve": "CVE-2026-146601",
+      "title": "CVE-2026-146601",
+      "description": "isomorphic-git before 1.45.1 contains an arbitrary file deletion vulnerability in applyTreeChanges that allows attackers to remove files outside the repository by abusing symlinked directories. Attackers controlling repository content can trigger git.cherryPick() or stash apply, whose unchecked fs.rm and fs.rmdir calls follow symlinks to delete files writable by the process.",
+      "published": "2026-12-07T15:22:48.937",
+      "last_modified": "2026-12-07T15:22:49.110",
+      "cvss": 8.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146601"
+    },
+    {
+      "cve": "CVE-2026-146600",
+      "title": "CVE-2026-146600",
+      "description": "Warpgate before 0.31.1 contains a resource exhaustion vulnerability in _auth_publickey_offer that allows unauthenticated attackers to trigger database or LDAP lookups for every offered SSH public key. Attackers can send an unlimited stream of public-key offers, which bypass login protection and IP blocking, to exhaust backend database or LDAP resources.",
+      "published": "2026-12-07T15:22:48.737",
+      "last_modified": "2026-12-07T16:18:18.707",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146600"
+    },
+    {
+      "cve": "CVE-2026-146599",
+      "title": "CVE-2026-146599",
+      "description": "Warpgate before 0.31.1 contains a resource exhaustion vulnerability that allows authenticated SSH users to grow gateway memory by opening unlimited channels while awaiting administrator approval. Attackers can loop direct-tcpip or direct-streamlocal channel opens appended to the uncapped direct_opens list until the approval timeout expires, causing denial of service.",
+      "published": "2026-12-07T15:22:48.530",
+      "last_modified": "2026-12-07T15:22:48.693",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146599"
+    },
+    {
+      "cve": "CVE-2026-146598",
+      "title": "CVE-2026-146598",
+      "description": "Warpgate before 0.31.1 contains a memory exhaustion vulnerability that allows authenticated RDP clients to exhaust gateway memory by declaring oversized dynamic virtual channel messages. Attackers can open a dynamic channel, declare a total size of up to about 4 GiB in DataFirst PDUs, and keep sending data fragments that the gateway retains, exhausting host memory.",
+      "published": "2026-12-07T15:22:48.307",
+      "last_modified": "2026-12-07T15:22:48.483",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146598"
+    },
+    {
+      "cve": "CVE-2026-146597",
+      "title": "CVE-2026-146597",
+      "description": "Warpgate before 0.31.1 contains a memory exhaustion vulnerability that allows authenticated RDP clients to exhaust gateway memory by abusing unbounded static virtual channel message reassembly. Attackers can send first-chunk PDUs declaring lengths up to about 4 GiB, or compressed chunks, without the final chunk to deny service to other users.",
+      "published": "2026-12-07T15:22:48.060",
+      "last_modified": "2026-12-07T17:18:05.730",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146597"
+    },
+    {
+      "cve": "CVE-2026-146596",
+      "title": "CVE-2026-146596",
+      "description": "Chaterm 0.9.0 before 0.12.6 contains a path traversal vulnerability in handleCrossTransfer that allows malicious SFTP servers to write files outside the chosen local folder. Attackers can return file names containing parent-directory sequences, backslashes, or absolute paths to create or overwrite local files with the Chaterm user's privileges.",
+      "published": "2026-12-07T15:22:47.863",
+      "last_modified": "2026-12-07T15:22:47.863",
+      "cvss": 8.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146596"
+    },
+    {
+      "cve": "CVE-2026-146595",
+      "title": "CVE-2026-146595",
+      "description": "Repowise 0.57.0 through 0.63.0 contains a credential disclosure vulnerability that allows repository-scoped token holders to exfiltrate server-global LLM provider API keys by setting an attacker-chosen base_url. Attackers can PATCH /api/providers/active with a repo_id to auto-trust their host, then call the validate endpoint to receive the operator's OpenAI or Anthropic key in a Bearer header.",
+      "published": "2026-12-07T15:22:47.680",
+      "last_modified": "2026-12-07T15:22:47.680",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146595"
+    },
+    {
+      "cve": "CVE-2026-146594",
+      "title": "CVE-2026-146594",
+      "description": "FreeRDP 2.0.0 before 3.34.0 contains a heap-based buffer overflow in freerdp_dsp_decode_mp3 that allows malicious RDP servers to corrupt client memory by sending oversized MP3 audio. Attackers can send an rdpsnd Wave PDU with roughly 30 KiB of low-bitrate MP3 so LAME writes attacker-chosen samples past the PCM heap buffer on clients with sound redirection enabled.",
+      "published": "2026-12-07T15:22:47.447",
+      "last_modified": "2026-12-07T15:22:47.630",
+      "cvss": 6.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146594"
+    },
+    {
+      "cve": "CVE-2026-146593",
+      "title": "CVE-2026-146593",
+      "description": "FreeRDP before 3.34.0 contains a heap out-of-bounds read vulnerability in smartcard_Transmit_Call that allows malicious RDP servers to read client heap memory when smartcard redirection is enabled. Attackers can send ESTABLISHCONTEXT, CONNECT and a TRANSMIT with a small cbRecvLength, causing the unchecked full answer length to serialize heap bytes back to the server.",
+      "published": "2026-12-07T15:22:47.233",
+      "last_modified": "2026-12-07T17:18:05.553",
+      "cvss": 3.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146593"
+    },
+    {
+      "cve": "CVE-2026-146592",
+      "title": "CVE-2026-146592",
+      "description": "Horde Mime_Viewer before 3.0.2 contains a cross-site scripting vulnerability that allows remote attackers to inject script by escaping richtext and enriched MIME parts before charset conversion. Attackers can send email declaring charset=utf-7 with UTF-7 encoded markup that becomes a live img onerror element, executing script in the victim's Horde IMP webmail session.",
+      "published": "2026-12-07T15:22:47.023",
+      "last_modified": "2026-12-07T15:22:47.023",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146592"
+    },
+    {
+      "cve": "CVE-2026-146591",
+      "title": "CVE-2026-146591",
+      "description": "Simple Shopping Cart 5.1.2 through 5.3.5 contains a payment bypass vulnerability that allows unauthenticated visitors to obtain digital product downloads by skipping payment status checks for manual checkout orders. Attackers can place a Pay by Check/Bank Transfer order so the thank-you page in WPSC_Thank_You::wpsc_ty_output_order_summary() reveals file_url download links for unpaid digital goods.",
+      "published": "2026-12-07T15:22:46.827",
+      "last_modified": "2026-12-07T16:18:18.507",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146591"
+    },
+    {
+      "cve": "CVE-2026-146590",
+      "title": "CVE-2026-146590",
+      "description": "edge.js before 6.5.2 contains a cross-site scripting vulnerability that allows attackers to inject HTML attributes because stringifyAttributes() wraps values in double quotes without escaping. Attackers can supply values containing a double quote through html.attrs() or $props.toAttrs() to inject event handler attributes that execute script in victims' browsers.",
+      "published": "2026-12-07T15:22:46.637",
+      "last_modified": "2026-12-07T15:22:46.637",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146590"
+    },
+    {
+      "cve": "CVE-2026-146589",
+      "title": "CVE-2026-146589",
+      "description": "Dolibarr ERP CRM 21.0.0 before 24.0.2 contains a missing authorization vulnerability in core/ajax/mailtemplate.php that lets authenticated users read website page data without Website permissions. Attackers can iterate page IDs in the selectedPosts parameter to disclose titles, descriptions, image paths and creation dates of unpublished drafts and other entities' pages.",
+      "published": "2026-12-07T15:22:46.430",
+      "last_modified": "2026-12-07T15:22:46.430",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146589"
+    },
+    {
+      "cve": "CVE-2026-146588",
+      "title": "CVE-2026-146588",
+      "description": "node-fetch through 3.3.2 contains a credential exposure vulnerability because isDomainOrSubdomain() in src/utils/is.js compares only hostnames when deciding to keep sensitive headers on redirects. Attackers controlling a service on another port of the same host can trigger a redirect, such as via an open redirect, to capture Authorization headers and session cookies.",
+      "published": "2026-12-07T15:22:46.230",
+      "last_modified": "2026-12-07T17:18:05.393",
+      "cvss": 8.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146588"
+    },
+    {
+      "cve": "CVE-2026-146587",
+      "title": "CVE-2026-146587",
+      "description": "Netdata Agent through 2.13.0 contains a use-after-free vulnerability in query result formatting that allows unauthenticated remote attackers to read freed heap memory via the data API. Attackers can send crafted /api/v2/data or /api/v3/data requests with a low cardinality_limit and options=details to leak heap contents or crash hardened agents.",
+      "published": "2026-12-07T15:22:46.037",
+      "last_modified": "2026-12-07T15:22:46.037",
+      "cvss": 6.9,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146587"
+    },
+    {
+      "cve": "CVE-2026-146579",
+      "title": "CVE-2026-146579",
+      "description": "Feathers @feathersjs/authentication-oauth from 5.0.40 before 5.0.53 contains an open redirect vulnerability in OAuthStrategy.getRedirect when oauth.redirect is a relative path. Attackers can lure victims into OAuth login with a crafted redirect parameter producing a protocol-relative URL, leaking the access token for account takeover.",
+      "published": "2026-12-07T15:22:45.843",
+      "last_modified": "2026-12-07T15:22:45.843",
+      "cvss": 7.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146579"
+    },
+    {
+      "cve": "CVE-2026-146578",
+      "title": "CVE-2026-146578",
+      "description": "Buggregator Trap before 1.26.0 contains a cross-site WebSocket hijacking vulnerability that allows remote attackers to access the trap --ui WebSocket server because it accepts handshakes from any origin without a token. Malicious websites visited by a developer can call the get:api/events, delete:api/events and pin RPC methods to read, subscribe to and delete captured events including cookies, API keys, emails and Xdebug sessions.",
+      "published": "2026-12-07T15:22:45.623",
+      "last_modified": "2026-12-07T15:22:45.623",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146578"
+    },
+    {
+      "cve": "CVE-2026-146577",
+      "title": "CVE-2026-146577",
+      "description": "Bar Assistant before 6.16.0 contains a server-side request forgery vulnerability that allows authenticated users to make the server fetch arbitrary URLs via POST /images and POST /import/cocktail image fields. Attackers can supply image URLs or redirects targeting loopback, private network, or cloud metadata addresses and read image responses through the stored thumbnail endpoint.",
+      "published": "2026-12-07T15:22:45.410",
+      "last_modified": "2026-12-07T17:18:05.227",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146577"
+    },
+    {
+      "cve": "CVE-2026-146576",
+      "title": "CVE-2026-146576",
+      "description": "Budget Board before 3.9.4 contains a server-side request forgery vulnerability that allows authenticated users to make the server request internal hosts by supplying a crafted base64-encoded setupToken to PUT /api/SimpleFin/UpdateAccessToken. Attackers can trigger blind POST and GET requests to loopback, private network, and cloud metadata addresses and enumerate internal hosts and ports through differing error responses.",
+      "published": "2026-12-07T15:22:45.220",
+      "last_modified": "2026-12-07T17:18:05.060",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146576"
+    },
+    {
+      "cve": "CVE-2026-146575",
+      "title": "CVE-2026-146575",
+      "description": "Wallos 5.10.0 before 5.13.1 contains an insecure direct object reference vulnerability in endpoints/subscription/add.php that allows authenticated users to modify other users' subscription links by supplying a foreign subscription id. Attackers can submit sequential subscription ids to replace or erase payer and category assignments in the subscription_payers and subscription_categories tables.",
+      "published": "2026-12-07T15:22:45.010",
+      "last_modified": "2026-12-07T17:18:04.890",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146575"
+    },
+    {
+      "cve": "CVE-2026-146574",
+      "title": "CVE-2026-146574",
+      "description": "LastSignal from 1.1.0 before 1.2.0 contains an incorrect authorization vulnerability that allows attackers with mailbox access to obtain a new recovery code by signing in via magic link on delivered accounts with unconfirmed recovery codes. Attackers can read the newly issued recovery code from the page to reset the account, revoking recipients' delivery links, or delete the account and its messages.",
+      "published": "2026-12-07T15:22:44.813",
+      "last_modified": "2026-12-07T15:22:44.813",
+      "cvss": 6.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146574"
+    },
+    {
+      "cve": "CVE-2026-146566",
+      "title": "CVE-2026-146566",
+      "description": "A flaw was found in sssd's Pluggable Authentication Modules (PAM) responder. A local, unprivileged user can exploit this issue by sending a request with a zero-length password authentication token. This causes the service to read memory beyond the request buffer, leading to an application crash and a denial of service.",
+      "published": "2026-12-07T15:22:44.577",
+      "last_modified": "2026-12-07T15:22:44.770",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146566"
+    },
+    {
+      "cve": "CVE-2026-145894",
+      "title": "CVE-2026-145894",
+      "description": "A flaw has been found in D-Link DCS-6501LH 3.03.02. This issue affects the function GetContentlen of the file aoni_ipc of the component mydlink StreamProxy. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.",
+      "published": "2026-12-07T15:22:42.330",
+      "last_modified": "2026-12-07T17:18:04.297",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145894"
+    },
+    {
+      "cve": "CVE-2026-145893",
+      "title": "CVE-2026-145893",
+      "description": "A vulnerability was detected in D-Link DCS-6501LH 3.03.02. This vulnerability affects the function ExecuteOneAccept of the file aoni_ipc of the component mydlink StreamProxy. Performing a manipulation of the argument Content-Length results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is now public and may be used.",
+      "published": "2026-12-07T15:22:42.057",
+      "last_modified": "2026-12-07T15:22:42.283",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145893"
+    },
+    {
+      "cve": "CVE-2026-145892",
+      "title": "CVE-2026-145892",
+      "description": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. This affects the function ValidateAuthorizationHeader of the component RTSP Server. Such manipulation of the argument Username leads to stack-based buffer overflow. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+      "published": "2026-12-07T15:22:41.770",
+      "last_modified": "2026-12-07T15:22:41.997",
+      "cvss": 10.0,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145892"
+    },
+    {
+      "cve": "CVE-2026-145891",
+      "title": "CVE-2026-145891",
+      "description": "A weakness has been identified in D-Link DCS-6501LH 3.03.02. Affected by this issue is the function ValidateAuthorizationHeader of the component aoni_ipc. This manipulation of the argument uri causes free of memory not on the heap. The attack may be initiated remotely. The exploit has been made available to the public and could be used for attacks.",
+      "published": "2026-12-07T15:22:41.500",
+      "last_modified": "2026-12-07T15:22:41.723",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145891"
+    },
+    {
+      "cve": "CVE-2026-145890",
+      "title": "CVE-2026-145890",
+      "description": "A security flaw has been discovered in D-Link DCS-6501LH 3.03.02. Affected by this vulnerability is the function RTSPServerParseMessage of the file /mnt/mtd/aoni_ipc of the component RTSP Server. The manipulation results in out-of-bounds write. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks.",
+      "published": "2026-12-07T15:22:41.217",
+      "last_modified": "2026-12-07T17:18:04.067",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145890"
+    },
+    {
+      "cve": "CVE-2026-144134",
+      "title": "CVE-2026-144134",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in POSIMYTH Innovations UiChemy uichemy allows Code Injection.This issue affects UiChemy: from n/a before 5.10.1.",
+      "published": "2026-12-07T15:22:28.523",
+      "last_modified": "2026-12-07T15:22:28.670",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144134"
+    },
+    {
+      "cve": "CVE-2026-144133",
+      "title": "CVE-2026-144133",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in TMS IvyForms ivyforms allows Code Injection.This issue affects IvyForms: from n/a before 1.6.",
+      "published": "2026-12-07T15:22:28.333",
+      "last_modified": "2026-12-07T15:22:28.490",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144133"
+    },
+    {
+      "cve": "CVE-2026-138025",
+      "title": "CVE-2026-138025",
+      "description": "In Eclipse Amlen versions before 1.1.1, when external LDAP authentication is enabled, the LDAP escaping helpers `ism_admin_ldapHexExtraLen()` and `ism_admin_ldapSearchFilterExtra()` return -1 for any input containing a control character (below 0x20). Callers only escape the value when the returned length is greater than zero, so escaping was silently skipped and the unescaped value was placed into the LDAP bind DN or search filter. A remote client using MQTT 3.1 can supply such a username, because for that protocol version only embedded NULs are rejected. This allows LDAP DN/filter injection, which can be used to probe the directory structure and, in some directory layouts, redirect the bind to a different entry. The issue only affects deployments that have configured external LDAP authentication, and a valid credential for the redirected entry is still required to authenticate.",
+      "published": "2026-12-07T15:22:12.850",
+      "last_modified": "2026-12-07T15:22:12.850",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138025"
+    },
+    {
+      "cve": "CVE-2026-138024",
+      "title": "CVE-2026-138024",
+      "description": "In Eclipse Amlen versions before 1.1.1, the HTTP framer stores the `Content-Length` request header in a signed 32-bit integer without checking its range. A value of 2147483648 or more becomes negative, which defeats the check that the full request body has been received. This leads to an out-of-bounds write and a `memcpy` with a huge length, causing the server process to crash. A remote attacker can trigger this with a single HTTP request that has no body, before authentication takes place, resulting in a denial of service.",
+      "published": "2026-12-07T15:22:12.690",
+      "last_modified": "2026-12-07T15:22:12.690",
+      "cvss": 8.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138024"
+    },
+    {
+      "cve": "CVE-2026-133546",
+      "title": "CVE-2026-133546",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions do not apply the enabled-user check to the account-management API (CWE-863). A user whose account is disabled, or not yet enabled, but who holds a valid login token can still create API keys, change their password and username, and enroll in two-factor authentication. An API key created while the account is disabled stays in place if an administrator later re-enables the account. The main data APIs remain blocked while the account is disabled.",
+      "published": "2026-12-07T15:22:10.613",
+      "last_modified": "2026-12-07T15:22:10.763",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133546"
+    },
+    {
+      "cve": "CVE-2026-133544",
+      "title": "CVE-2026-133544",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions have no way to revoke an individual login token or session (CWE-613). Changing a user's password does not invalidate tokens that were already issued, so a stolen token remains usable until it expires, by default after 24 hours. Disabling an account blocks its access to data, but its existing tokens work again if the account is re-enabled. Ending a token's access early requires disabling the account or changing the server's signing secret, which logs out all users. This weakness matters only after an attacker has already obtained a token.",
+      "published": "2026-12-07T15:22:10.447",
+      "last_modified": "2026-12-07T15:22:10.577",
+      "cvss": 4.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133544"
+    },
+    {
+      "cve": "CVE-2026-133543",
+      "title": "CVE-2026-133543",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions send login tokens in cleartext (CWE-319) when Core is exposed over plain HTTP without a proxy that enforces HTTPS. Komodo does not enforce TLS at the Core level itself, and the shipped example configuration permits plain-HTTP exposure. A network observer on the path between a client and Core could capture a login token and reuse it with that user's permissions until it expires, which by default is 24 hours.",
+      "published": "2026-12-07T15:22:10.283",
+      "last_modified": "2026-12-07T15:22:10.413",
+      "cvss": 6.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133543"
+    },
+    {
+      "cve": "CVE-2026-133542",
+      "title": "CVE-2026-133542",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions contain a DOM-based cross-site scripting vulnerability on the login page (CWE-79). After login, the page redirects to a destination taken from the URL without checking it, so a crafted login link can run attacker-supplied JavaScript inside the victim's logged-in Komodo session. That script can read the session token the browser stores, which grants access as the victim for up to 24 hours. The attacker needs no account on the target, but the victim must open the crafted link and log in.",
+      "published": "2026-12-07T15:22:10.120",
+      "last_modified": "2026-12-07T15:22:10.250",
+      "cvss": 6.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133542"
+    },
+    {
+      "cve": "CVE-2026-133541",
+      "title": "CVE-2026-133541",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions do not properly validate the branch name passed to git when cloning a Repo, Stack, or Build (CWE-88). A user who can set a malicious branch and execute the clone can add git options to the command. That can make git run a hook script from an attacker-controlled repository as root inside the Periphery agent. Where the Docker socket is mounted, this can extend to control of the Docker host.",
+      "published": "2026-12-07T15:22:09.970",
+      "last_modified": "2026-12-07T15:22:09.970",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133541"
+    },
+    {
+      "cve": "CVE-2026-133540",
+      "title": "CVE-2026-133540",
+      "description": "Mogh Tech's Komodo v2.3.4 and earlier versions do not properly escape four user-supplied Deployment settings before placing them into a shell command that starts a container (CWE-78). The settings are the extra arguments, the command, the network name, and the environment variable values. A user with Write and Execute permission on a Deployment can use them to run arbitrary commands as root inside the Periphery agent. Where the Docker socket is mounted, this can extend to control of the Docker host.",
+      "published": "2026-12-07T15:22:09.820",
+      "last_modified": "2026-12-07T15:22:09.820",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133540"
+    },
+    {
+      "cve": "CVE-2026-133539",
+      "title": "CVE-2026-133539",
+      "description": "Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC endpoint when no passkeys are configured, which is the shipped default (CWE-306). An unauthenticated remote attacker can run arbitrary commands as root inside Periphery, or open an interactive root terminal there. Where the Docker socket is mounted, the attacker may also be able to take control of the Docker host. This affects only end-of-life v1 releases. The endpoint was removed in Periphery v2.0.0. This record does not cover a separate authentication issue in v2 releases.",
+      "published": "2026-12-07T15:22:09.663",
+      "last_modified": "2026-12-07T15:22:09.663",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133539"
+    },
+    {
+      "cve": "CVE-2026-133538",
+      "title": "CVE-2026-133538",
+      "description": "Mogh Tech's Komodo, versions 1.13.0 through 2.3.4, ships with a published default value for the secret used to sign login tokens (CWE-1392). If a deployment keeps that default, an unauthenticated attacker who knows the published value can create valid login tokens for any user, including Komodo's internal System user, and gain privileged access to the Komodo API without credentials. Deployments that set their own secret, or leave it empty so that Komodo generates a random one at startup, are not affected.",
+      "published": "2026-12-07T15:22:09.463",
+      "last_modified": "2026-12-07T15:22:09.623",
+      "cvss": 9.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133538"
+    },
+    {
+      "cve": "CVE-2026-103170",
+      "title": "CVE-2026-103170",
+      "description": "The Login Management Export function in HCL AppScan Standard may expose sensitive information from login workflows in exported data.",
+      "published": "2026-12-07T15:22:03.680",
+      "last_modified": "2026-12-07T15:22:03.680",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103170"
+    },
+    {
+      "cve": "CVE-2025-59173",
+      "title": "CVE-2025-59173",
+      "description": "Ericsson Core Network Operations Manager (CNOM) versions prior to 2.7 contain an External Control of File Name or Path (CWE-73) and Improper Neutralization of Special Elements used in a Command (CWE-77) vulnerability where an authenticated attacker with administrative privileges can achieve remote code execution, potentially impacting the confidentiality, integrity and availability of the system.",
+      "published": "2026-12-07T15:22:03.443",
+      "last_modified": "2026-12-07T15:22:03.443",
+      "cvss": 8.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-59173"
+    },
+    {
+      "cve": "CVE-2026-90886",
+      "title": "CVE-2026-90886",
+      "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to consistently enforce access control policy restrictions on file uploads across all attachment code paths, which allows an authenticated user subject to a file upload restriction policy to upload and attach files to posts and scheduled posts via alternate API endpoints not covered by the restriction. Mattermost Advisory ID: MMSA-2026-00786",
+      "published": "2026-12-07T12:18:29.980",
+      "last_modified": "2026-12-07T15:23:04.190",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90886"
+    },
+    {
+      "cve": "CVE-2026-18940",
+      "title": "CVE-2026-18940",
+      "description": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in HTM Yazılım mismenu allows Stored XSS.\n\nThis issue affects mismenu: before v1.5.",
+      "published": "2026-12-07T12:18:29.790",
+      "last_modified": "2026-12-07T12:18:29.790",
+      "cvss": 5.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18940"
+    },
+    {
+      "cve": "CVE-2026-145889",
+      "title": "CVE-2026-145889",
+      "description": "A vulnerability was identified in TedLiangHK jqp-admin up to 6b028c92b4a13501aea1052bf558bafccf0410ad. Affected is the function Query of the file PageServiceImpl.java. The manipulation of the argument orderDir leads to sql injection. The attack can be initiated remotely. The exploit is publicly available and might be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available.",
+      "published": "2026-12-07T12:18:29.480",
+      "last_modified": "2026-12-07T12:18:29.740",
+      "cvss": 6.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145889"
+    },
+    {
+      "cve": "CVE-2026-145888",
+      "title": "CVE-2026-145888",
+      "description": "A vulnerability was determined in Molunerfinn PicGo up to 3.0.3. This impacts the function RemoteNoticeHandler.doActions of the file src/main/apis/app/remoteNotice/index.ts of the component Remote Notice Handler. Executing a manipulation can lead to open redirect. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 3.0.4 will fix this issue. This patch is called 01f86c175969f7a0a2cfbdcf3ad0634c47d009f0. Upgrading the affected component is recommended.",
+      "published": "2026-12-07T12:18:29.207",
+      "last_modified": "2026-12-07T15:22:41.003",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145888"
+    },
+    {
+      "cve": "CVE-2026-145887",
+      "title": "CVE-2026-145887",
+      "description": "A vulnerability was found in chrisvel tududi up to 1.5.0. This affects the function isPrivateOrLocalhost of the file backend/modules/caldav/api/remote-calendar-controller.js of the component CalDAV Module. Performing a manipulation of the argument server_url results in server-side request forgery. It is possible to initiate the attack remotely. Upgrading to version 1.6.0 mitigates this issue. It is suggested to upgrade the affected component.",
+      "published": "2026-12-07T12:18:28.937",
+      "last_modified": "2026-12-07T17:18:03.850",
+      "cvss": 5.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145887"
+    },
+    {
+      "cve": "CVE-2026-145886",
+      "title": "CVE-2026-145886",
+      "description": "A vulnerability has been found in chrisvel tududi up to 1.5.0. The impacted element is the function provisionUser of the file backend/modules/oidc/provisioningService.js of the component OIDC SSO Provisioning. Such manipulation leads to improper authentication. The attack may be performed from remote. Upgrading to version 1.6.0-rc.1 is sufficient to resolve this issue. The name of the patch is c435317bbe2d70890f0f5c45d4a889edfadba459. The affected component should be upgraded.",
+      "published": "2026-12-07T12:18:28.660",
+      "last_modified": "2026-12-07T12:18:28.887",
+      "cvss": 7.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145886"
+    },
+    {
+      "cve": "CVE-2026-144129",
+      "title": "CVE-2026-144129",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Iqonic Designs Graphina – Charts and Graphs For Elementor graphina-elementor-charts-and-graphs allows Stored XSS.This issue affects Graphina – Charts and Graphs For Elementor: from n/a before 3.1.15.",
+      "published": "2026-12-07T12:18:28.467",
+      "last_modified": "2026-12-07T12:18:28.620",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144129"
+    },
+    {
+      "cve": "CVE-2026-144127",
+      "title": "CVE-2026-144127",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in POSIMYTH Innovations Nexter Blocks the-plus-addons-for-block-editor allows Stored XSS.This issue affects Nexter Blocks: from n/a before 5.0.15.",
+      "published": "2026-12-07T12:18:28.273",
+      "last_modified": "2026-12-07T12:18:28.427",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144127"
+    },
+    {
+      "cve": "CVE-2026-144125",
+      "title": "CVE-2026-144125",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in POSIMYTH Innovations Nexter Blocks the-plus-addons-for-block-editor allows Stored XSS.This issue affects Nexter Blocks: from n/a before 5.0.15.",
+      "published": "2026-12-07T12:18:28.080",
+      "last_modified": "2026-12-07T12:18:28.240",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144125"
+    },
+    {
+      "cve": "CVE-2026-141265",
+      "title": "CVE-2026-141265",
+      "description": "Insertion of Sensitive Information Into Sent Data vulnerability in hexpm hex_core allows the API of a configured repository to receive the user's Hex.pm OAuth credentials. The same code is vendored in rebar3 (r3_hex_cli_auth).\n\nhex_cli_auth:with_api/3,4 sends the stored global OAuth token, which is the user's Hex.pm login, to the API of any configured repository that has no API key of its own. hex_cli_auth:workload_identity_auth/2 does the same with a CI job's OIDC token for the hexpm audience.\n\nThis issue affects rebar3: from 3.27.1 onward; hex_core: from 0.19.0 before 0.22.0.",
+      "published": "2026-12-07T12:18:27.223",
+      "last_modified": "2026-12-07T12:18:27.223",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141265"
+    },
+    {
+      "cve": "CVE-2026-141260",
+      "title": "CVE-2026-141260",
+      "description": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability in Hex allows a Hex API server to run commands on a Windows client.\n\nHex.Utils.system_open/1 opens a file or URL with the system's default handler. On Windows, and under WSL when xdg-open isn't installed, it runs cmd /c start \"\" Path with every character cmd acts on, % included, prefixed with a caret. cmd expands %NAME:search=replace% before it processes carets, so in ^%OS:T=^% the caret before the closing % is the replacement text. With OS set to Windows_NT, the expansion ends in a caret, which cancels the caret in front of the next escaped character. A URL such as https://example.test/?k=%OS:T=%&mkdir,injected_dir reaches cmd with an unescaped &, and the text after it runs as a command. A comma separates the command's arguments, so the URL needs no whitespace.\n\nTwo callers pass Hex.",
+      "published": "2026-12-07T12:18:27.033",
+      "last_modified": "2026-12-07T12:18:27.033",
+      "cvss": 7.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141260"
+    },
+    {
+      "cve": "CVE-2026-141137",
+      "title": "CVE-2026-141137",
+      "description": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability in hexpm hex_core allows the server of an OAuth device authorization to run commands on a Windows client. The same code is vendored in Hex (mix_hex_api_oauth) and rebar3 (r3_hex_api_oauth).\n\nhex_api_oauth:device_auth_flow/5, when called with the open_browser option, opens the verification_uri_complete from the server's device authorization response in the browser. On Windows it runs cmd /c start \"\" Url. The URL is accepted when its scheme is http or https.\n\nSince 0.20.0 every character cmd acts on, % included, is prefixed with a caret. cmd expands %NAME:search=replace% before it processes carets, so in ^%OS:T=^% the caret before the closing % is the replacement text. With OS set to Windows_NT, the expansion ends in a caret, which cancels the caret in front of the next escaped characte",
+      "published": "2026-12-07T12:18:26.770",
+      "last_modified": "2026-12-07T12:18:26.770",
+      "cvss": 7.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141137"
+    },
+    {
+      "cve": "CVE-2026-135217",
+      "title": "CVE-2026-135217",
+      "description": "A flaw was found in the legacy adaptive streaming (HLS, DASH and MSS) demuxers of GStreamer's gst-plugins-bad. When processing a media playlist or manifest, URIs referenced in the manifest content are fetched without restricting which URI schemes are permitted. An attacker who controls a manifest URL, or who can inject content into an HTTP manifest response, can include file:// URIs pointing to arbitrary local files, causing the affected application to read and process those files. In automated or server-side deployments such as media recorders, proxies and downloaders, this can lead to disclosure of sensitive local files. Existence of files can also be inferred through differing error responses even when content is not directly observable.",
+      "published": "2026-12-07T12:18:26.477",
+      "last_modified": "2026-12-07T15:22:11.130",
+      "cvss": 7.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135217"
+    },
+    {
+      "cve": "CVE-2026-135216",
+      "title": "CVE-2026-135216",
+      "description": "A flaw was found in GStreamer's robust MPEG audio (MPA-ROBUST) RTP depayloader. A remote, unauthenticated attacker who can send RTP packets to an application processing MPA-ROBUST audio streams can cause a NULL pointer dereference or out-of-bounds reads via a specially crafted packet, crashing the application. The out-of-bounds read values are not disclosed to the attacker and no out-of-bounds write was identified; the impact is limited to availability.",
+      "published": "2026-12-07T12:18:26.290",
+      "last_modified": "2026-12-07T15:22:10.967",
+      "cvss": 7.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135216"
+    },
+    {
+      "cve": "CVE-2026-135214",
+      "title": "CVE-2026-135214",
+      "description": "A flaw was found in GStreamer's RTP JPEG 2000 depayloader in gst-plugins-good. A remote, unauthenticated attacker who can deliver crafted RTP packets to an application that processes JPEG 2000 video streams from untrusted peers can cause an out-of-bounds read and write, resulting in a crash of the receiving process (denial of service).",
+      "published": "2026-12-07T12:18:26.107",
+      "last_modified": "2026-12-07T15:22:10.800",
+      "cvss": 7.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135214"
+    },
+    {
+      "cve": "CVE-2026-130566",
+      "title": "CVE-2026-130566",
+      "description": "URL redirection to untrusted site ('open redirect') vulnerability in DivvyDrive Bilişim Teknolojileri A.Ş. DivvyDrive allows Fake the Source of Data.\n\nThis issue affects DivvyDrive: from 4.8.3.10 before 4.8.3.20.",
+      "published": "2026-12-07T12:18:25.940",
+      "last_modified": "2026-12-07T12:18:25.940",
+      "cvss": 4.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130566"
+    },
+    {
+      "cve": "CVE-2026-124750",
+      "title": "CVE-2026-124750",
+      "description": "An improper certificate validation vulnerability in the TLS certificate verification of the Qt WebEngine module.",
+      "published": "2026-12-07T12:18:25.773",
+      "last_modified": "2026-12-07T12:18:25.773",
+      "cvss": 4.3,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124750"
+    },
+    {
+      "cve": "CVE-2026-123121",
+      "title": "CVE-2026-123121",
+      "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to enforce a size limit when reading responses from connected remote clusters which allows a malicious or compromised federated peer to exhaust server memory and terminate the process via oversized response bodies returned to outbound shared channel requests.. Mattermost Advisory ID: MMSA-2026-00592",
+      "published": "2026-12-07T12:18:25.590",
+      "last_modified": "2026-12-07T15:22:09.130",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123121"
+    },
+    {
+      "cve": "CVE-2026-115279",
+      "title": "CVE-2026-115279",
+      "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to restrict the advanced logging configuration to trusted configuration sources which allows a delegated administrator holding only the environment logging permission to write attacker-controlled content to arbitrary filesystem paths and achieve remote code execution via the configuration REST API.. Mattermost Advisory ID: MMSA-2026-00781",
+      "published": "2026-12-07T12:18:25.350",
+      "last_modified": "2026-12-07T15:22:08.980",
+      "cvss": 7.2,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115279"
+    },
     {
       "cve": "CVE-2026-145885",
       "title": "CVE-2026-145885",
@@ -21,7 +1137,7 @@
       "title": "CVE-2026-145884",
       "description": "A vulnerability was detected in samanhappy MCPHub up to 1.0.45. Impacted is the function createTransportFromConfig of the file src/services/mcpService.ts of the component MCP Server Configuration Expansion. The manipulation results in information disclosure. The attack can be executed remotely. Upgrading to version 1.0.46 is recommended to address this issue. The patch is identified as a5c224f90c8985b86b7f880a49268f86e998edbd. It is advisable to upgrade the affected component.",
       "published": "2026-12-07T11:17:34.307",
-      "last_modified": "2026-12-07T11:17:34.533",
+      "last_modified": "2026-12-07T16:18:17.880",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145884"
     },
@@ -39,7 +1155,7 @@
       "title": "CVE-2026-145882",
       "description": "A weakness has been identified in Zhouc02 PHP_Library_Management_System up to aa983c2944e9aba29ef6184cd685d6424c4df491. This vulnerability affects unknown code of the file changeAct.php. Executing a manipulation can lead to sql injection. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
       "published": "2026-12-07T11:17:33.690",
-      "last_modified": "2026-12-07T11:17:33.937",
+      "last_modified": "2026-12-07T17:18:03.627",
       "cvss": 7.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145882"
     },
@@ -48,7 +1164,7 @@
       "title": "CVE-2026-141995",
       "description": "This vulnerability exists in the eSSL eTimeTrackLite due to insufficient validation and sanitization of user supplied input in the parameter of an API endpoint. An unauthenticated remote attacker could exploit this vulnerability by sending a specially crafted SQL query through the affected parameter to the targeted system.\n\nSuccessful exploitation of this vulnerability could allow the attacker to execute arbitrary SQL queries, access or manipulate sensitive database records and execute arbitrary operating system commands on the targeted system.",
       "published": "2026-12-07T11:17:33.147",
-      "last_modified": "2026-12-07T11:17:33.147",
+      "last_modified": "2026-12-07T16:16:50.750",
       "cvss": 9.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141995"
     },
@@ -93,7 +1209,7 @@
       "title": "CVE-2026-145881",
       "description": "A security flaw has been discovered in SourceCodester Student Grading System with Report Card and Gwa 1.0. This affects an unknown part of the file database.sql. Performing a manipulation results in information disclosure. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
       "published": "2026-12-07T10:17:25.673",
-      "last_modified": "2026-12-07T10:17:26.110",
+      "last_modified": "2026-12-07T16:18:17.640",
       "cvss": 5.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145881"
     },
@@ -111,7 +1227,7 @@
       "title": "CVE-2026-145879",
       "description": "A vulnerability was determined in ngzxing IntellectKindergarten_Managamenet_System up to e01c2d383d08e78a4b96a923d6e7952f16829210. Affected by this vulnerability is an unknown functionality of the file loginTeacProcess.php. This manipulation of the argument ic causes sql injection. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
       "published": "2026-12-07T10:17:25.113",
-      "last_modified": "2026-12-07T10:17:25.347",
+      "last_modified": "2026-12-07T17:18:03.397",
       "cvss": 7.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145879"
     },
@@ -345,7 +1461,7 @@
       "title": "CVE-2026-145877",
       "description": "A vulnerability has been found in D-Link DIR-842R5 4.5.1. This impacts the function GetSetDBValue of the file /sbin/tr069 of the component TR-069/CWMP. The manipulation of the argument Device.Services.TR069.ManagementServer.URL leads to null pointer dereference. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
       "published": "2026-12-07T09:18:52.000",
-      "last_modified": "2026-12-07T09:18:52.257",
+      "last_modified": "2026-12-07T15:22:40.790",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145877"
     },
@@ -363,7 +1479,7 @@
       "title": "CVE-2026-145875",
       "description": "A vulnerability was detected in TOTOLINK LR350 9.3.5u. The impacted element is the function setModemImei of the file /www/cgi-bin/cstecgi.cgi. Performing a manipulation of the argument imei results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
       "published": "2026-12-07T09:18:51.420",
-      "last_modified": "2026-12-07T09:18:51.660",
+      "last_modified": "2026-12-07T17:18:03.163",
       "cvss": 9.9,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145875"
     },
@@ -381,7 +1497,7 @@
       "title": "CVE-2026-145873",
       "description": "A weakness has been identified in ShopeX ONEX OMS up to 8.17.0. Impacted is the function main in the library app/desktop/lib/finder/builder/settag.php of the component Finder Tag Builder. This manipulation of the argument filter causes deserialization. Remote exploitation of the attack is possible.",
       "published": "2026-12-07T09:18:50.833",
-      "last_modified": "2026-12-07T09:18:51.070",
+      "last_modified": "2026-12-07T16:18:17.410",
       "cvss": 5.1,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145873"
     },
@@ -399,7 +1515,7 @@
       "title": "CVE-2026-145871",
       "description": "A vulnerability was identified in xuey490 FssAdmin up to f0378993d64408c4ecbf97a262060340df6b18c0. This vulnerability affects the function buildFilePaths of the file server/app/Services/ToolGenerateService.php of the component Code Generator Module. The manipulation of the argument package_name leads to path traversal. The attack may be initiated remotely. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The identifier of the patch is 2071c523799185ee5d7854bfffd4244222a2a4e5. Applying a patch is the recommended action to fix this issue.",
       "published": "2026-12-07T09:18:50.237",
-      "last_modified": "2026-12-07T09:18:50.490",
+      "last_modified": "2026-12-07T17:18:02.923",
       "cvss": 6.6,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145871"
     },
@@ -417,7 +1533,7 @@
       "title": "CVE-2026-145869",
       "description": "A vulnerability was found in itsourcecode Restaurant Management System 1.0. Affected by this issue is some unknown functionality of the file admin/menu_update.php of the component Admin Menu Update Endpoint. Performing a manipulation of the argument ID results in sql injection. The attack can be initiated remotely. The exploit has been made public and could be used.",
       "published": "2026-12-07T09:18:49.663",
-      "last_modified": "2026-12-07T09:18:49.893",
+      "last_modified": "2026-12-07T16:18:17.157",
       "cvss": 6.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145869"
     },
@@ -435,7 +1551,7 @@
       "title": "CVE-2026-145867",
       "description": "A flaw has been found in eosphoros-ai DB-GPT up to 0.8.2. Affected is the function get_db_list/update_db_info of the file packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connect_config_db.py of the component Datasource Registry Dao. This manipulation of the argument user_id/db_name causes sql injection. It is possible to initiate the attack remotely. The exploit has been published and may be used. Upgrading to version 0.8.3 is able to address this issue. Patch name: 697195d95c98ee74e5441a56f0c36a05329d5dad. Upgrading the affected component is recommended.",
       "published": "2026-12-07T09:18:49.057",
-      "last_modified": "2026-12-07T09:18:49.307",
+      "last_modified": "2026-12-07T17:18:02.700",
       "cvss": 7.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145867"
     },
@@ -453,7 +1569,7 @@
       "title": "CVE-2026-145865",
       "description": "A security vulnerability has been detected in eosphoros-ai db-gpt up to 0.8.3. This affects the function resource_params_list of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/api_v1.py of the component OpenAPI v1 API. The manipulation leads to improper access controls. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. The pull request to fix this issue awaits acceptance.",
       "published": "2026-12-07T09:18:48.473",
-      "last_modified": "2026-12-07T09:18:48.723",
+      "last_modified": "2026-12-07T16:18:16.920",
       "cvss": 4.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145865"
     },
@@ -489,7 +1605,7 @@
       "title": "CVE-2026-144108",
       "description": "Missing Authorization vulnerability in WC Lovers WCFM Marketplace wc-multivendor-marketplace allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WCFM Marketplace: from n/a before 3.8.4.",
       "published": "2026-12-07T09:18:47.700",
-      "last_modified": "2026-12-07T09:18:47.847",
+      "last_modified": "2026-12-07T15:22:28.190",
       "cvss": 4.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144108"
     },
@@ -498,7 +1614,7 @@
       "title": "CVE-2026-144106",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Gutenify Blocks Gutenify gutenify allows Stored XSS.This issue affects Gutenify: from n/a before 1.9.6.",
       "published": "2026-12-07T09:18:47.413",
-      "last_modified": "2026-12-07T09:18:47.663",
+      "last_modified": "2026-12-07T12:18:27.937",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144106"
     },
@@ -507,7 +1623,7 @@
       "title": "CVE-2026-144090",
       "description": "Missing Authorization vulnerability in Webful Creations RepairBuddy computer-repair-shop allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects RepairBuddy: from n/a before 4.1243.",
       "published": "2026-12-07T09:18:47.227",
-      "last_modified": "2026-12-07T09:18:47.373",
+      "last_modified": "2026-12-07T16:18:03.077",
       "cvss": 4.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144090"
     },
@@ -516,7 +1632,7 @@
       "title": "CVE-2026-144089",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Ahmad WP Job Portal wp-job-portal allows Code Injection.This issue affects WP Job Portal: from n/a before 2.9.3.",
       "published": "2026-12-07T09:18:47.027",
-      "last_modified": "2026-12-07T09:18:47.187",
+      "last_modified": "2026-12-07T15:22:28.050",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144089"
     },
@@ -525,7 +1641,7 @@
       "title": "CVE-2026-144085",
       "description": "Allocation of Resources Without Limits or Throttling vulnerability in RomanCode MapSVG mapsvg-lite-interactive-vector-maps allows HTTP DoS.This issue affects MapSVG: from n/a before 9.0.17.",
       "published": "2026-12-07T09:18:46.853",
-      "last_modified": "2026-12-07T09:18:46.993",
+      "last_modified": "2026-12-07T15:22:27.910",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144085"
     },
@@ -534,7 +1650,7 @@
       "title": "CVE-2026-144084",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Rymera Web Co WC Vendors Marketplace wc-vendors allows Stored XSS.This issue affects WC Vendors Marketplace: from n/a before 2.7.4.1.",
       "published": "2026-12-07T09:18:46.673",
-      "last_modified": "2026-12-07T09:18:46.820",
+      "last_modified": "2026-12-07T12:18:27.790",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144084"
     },
@@ -543,7 +1659,7 @@
       "title": "CVE-2026-144083",
       "description": "Missing Authorization vulnerability in HashThemes Easy Elementor Addons easy-elementor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Easy Elementor Addons: from n/a before 2.7.4.",
       "published": "2026-12-07T09:18:46.490",
-      "last_modified": "2026-12-07T09:18:46.637",
+      "last_modified": "2026-12-07T15:22:27.777",
       "cvss": 4.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144083"
     },
@@ -552,7 +1668,7 @@
       "title": "CVE-2026-144082",
       "description": "Missing Authorization vulnerability in Rymera Web Co WC Vendors Marketplace wc-vendors allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WC Vendors Marketplace: from n/a before 2.7.4.1.",
       "published": "2026-12-07T09:18:46.300",
-      "last_modified": "2026-12-07T09:18:46.457",
+      "last_modified": "2026-12-07T15:22:27.640",
       "cvss": 4.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144082"
     },
@@ -561,7 +1677,7 @@
       "title": "CVE-2026-144075",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in HashThemes Easy Elementor Addons easy-elementor-addons allows Stored XSS.This issue affects Easy Elementor Addons: from n/a before 2.7.4.",
       "published": "2026-12-07T09:18:46.117",
-      "last_modified": "2026-12-07T09:18:46.267",
+      "last_modified": "2026-12-07T12:18:27.647",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144075"
     },
@@ -570,7 +1686,7 @@
       "title": "CVE-2026-144072",
       "description": "Missing Authorization vulnerability in RomanCode MapSVG mapsvg-lite-interactive-vector-maps allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MapSVG: from n/a before 9.0.18.",
       "published": "2026-12-07T09:18:45.933",
-      "last_modified": "2026-12-07T09:18:46.080",
+      "last_modified": "2026-12-07T17:17:45.280",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144072"
     },
@@ -579,7 +1695,7 @@
       "title": "CVE-2026-144071",
       "description": "Missing Authorization vulnerability in RomanCode MapSVG mapsvg-lite-interactive-vector-maps allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MapSVG: from n/a before 9.0.18.",
       "published": "2026-12-07T09:18:45.740",
-      "last_modified": "2026-12-07T09:18:45.897",
+      "last_modified": "2026-12-07T15:22:27.500",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144071"
     },
@@ -588,7 +1704,7 @@
       "title": "CVE-2026-144063",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Magepeople inc. WpTravelly tour-booking-manager allows Stored XSS.This issue affects WpTravelly: from n/a before 2.3.18.",
       "published": "2026-12-07T09:18:45.550",
-      "last_modified": "2026-12-07T09:18:45.707",
+      "last_modified": "2026-12-07T12:18:27.487",
       "cvss": 6.5,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144063"
     },
@@ -606,7 +1722,7 @@
       "title": "CVE-2026-142119",
       "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
       "published": "2026-12-07T09:18:45.063",
-      "last_modified": "2026-12-07T09:18:45.063",
+      "last_modified": "2026-12-07T16:18:02.723",
       "cvss": 9.8,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
     },
@@ -624,7 +1740,7 @@
       "title": "CVE-2026-141201",
       "description": "Joomla Extension - mrvinoth.com - CSRF in frontend video publish and remove in All Video Share < 4.5.1 - The frontend publish and remove tasks lacked a CSRF token check and accepted GET requests, allowing an attacker to publish, unpublish or delete videos on behalf of a logged-in user.",
       "published": "2026-12-07T09:18:44.717",
-      "last_modified": "2026-12-07T09:18:44.717",
+      "last_modified": "2026-12-07T16:16:50.750",
       "cvss": 5.1,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141201"
     },
@@ -633,7 +1749,7 @@
       "title": "CVE-2026-141200",
       "description": "Joomla Extension - mrvinoth.com - IDOR in frontend video edit in All Video Share < 4.5.1 - The frontend video form only checked component-level edit permissions and did not verify record ownership, allowing users with edit-own permission to modify, unpublish, feature or change the access level of videos owned by other users.",
       "published": "2026-12-07T09:18:44.570",
-      "last_modified": "2026-12-07T09:18:44.570",
+      "last_modified": "2026-12-07T16:16:50.750",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141200"
     },
@@ -642,7 +1758,7 @@
       "title": "CVE-2026-141035",
       "description": "Missing Authorization vulnerability in Magepeople inc. WpTravelly tour-booking-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WpTravelly: from n/a before 2.3.18.",
       "published": "2026-12-07T09:18:44.197",
-      "last_modified": "2026-12-07T09:18:44.383",
+      "last_modified": "2026-12-07T15:22:13.183",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141035"
     },
@@ -690,1126 +1806,10 @@
       "last_modified": "2026-12-07T09:18:41.023",
       "cvss": null,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108991"
-    },
-    {
-      "cve": "CVE-2026-108987",
-      "title": "CVE-2026-108987",
-      "description": "A heap buffer overflow vulnerability in the IMS SDP parser due to insufficient bounds checking when processing session attributes, where only limited values can be overwritten.",
-      "published": "2026-12-07T09:18:39.970",
-      "last_modified": "2026-12-07T09:18:39.970",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108987"
-    },
-    {
-      "cve": "CVE-2026-145863",
-      "title": "CVE-2026-145863",
-      "description": "A security flaw has been discovered in itsourcecode Restaurant Management System 1.0. The affected element is an unknown function of the file admin/event_save.php of the component Admin Panel. Performing a manipulation of the argument what results in sql injection. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks.",
-      "published": "2026-12-07T05:19:04.000",
-      "last_modified": "2026-12-07T05:19:04.243",
-      "cvss": 7.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145863"
-    },
-    {
-      "cve": "CVE-2026-145862",
-      "title": "CVE-2026-145862",
-      "description": "A vulnerability was identified in Edimax BR-6288ACL 1.12. Impacted is an unknown function of the file /goform/formFilter. Such manipulation of the argument Comment leads to cross site scripting. The attack may be launched remotely. The exploit is publicly available and might be used.",
-      "published": "2026-12-07T05:19:03.713",
-      "last_modified": "2026-12-07T05:19:03.943",
-      "cvss": 3.5,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145862"
-    },
-    {
-      "cve": "CVE-2026-145861",
-      "title": "CVE-2026-145861",
-      "description": "A vulnerability was determined in Edimax BR-6288ACL 1.12. This issue affects some unknown processing of the file /goform/formWlSiteSurvey5G. This manipulation of the argument ifname causes buffer overflow. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
-      "published": "2026-12-07T05:19:03.430",
-      "last_modified": "2026-12-07T05:19:03.657",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145861"
-    },
-    {
-      "cve": "CVE-2026-145860",
-      "title": "CVE-2026-145860",
-      "description": "A vulnerability was found in Edimax BR-6288ACL 1.12. This vulnerability affects the function formWlSiteSurvey of the file /goform/formWlSiteSurvey. The manipulation of the argument ifname results in buffer overflow. The attack can be launched remotely. The exploit has been made public and could be used.",
-      "published": "2026-12-07T05:19:02.830",
-      "last_modified": "2026-12-07T05:19:03.317",
-      "cvss": 9.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145860"
-    },
-    {
-      "cve": "CVE-2026-137446",
-      "title": "CVE-2026-137446",
-      "description": "Incorrect Authorization vulnerability in ash-project ash allows an actor whom the policies deny a generic action to make the application run that action's transaction hooks.\n\nAsh.Actions.Action.run/3 (lib/ash/actions/action.ex) ran the around_transaction and before_transaction hooks of a generic action before it authorized the actor, and on a transactional action it also ran the after_transaction hooks with the resulting error. The caller receives Ash.Error.Forbidden, but the hook code has already run with the caller's arguments. Applications use these hooks for work outside the data layer transaction, such as calling external services or sending messages. Create, update, destroy and bulk actions authorize before these hooks; the bulk actions were fixed for the same ordering in CVE-2025-48042.\n\nThis issue affects ash: from 3.5.32 before 3.39.2.",
-      "published": "2026-12-07T05:19:02.047",
-      "last_modified": "2026-12-07T05:19:02.047",
-      "cvss": 2.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137446"
-    },
-    {
-      "cve": "CVE-2026-130415",
-      "title": "CVE-2026-130415",
-      "description": "Inefficient Algorithmic Complexity vulnerability in Absinthe.Relay.Connection in absinthe-graphql absinthe_relay allows an attacker to exhaust server CPU via a crafted after pagination cursor.\n\ncursor_to_offset/1 in lib/absinthe/relay/connection.ex parses the offset in a client-supplied cursor with Integer.parse/1, which accepts an integer of any size and sign. offset/1 does not clamp the after offset, unlike the before offset. from_list/3 then calls offset_to_cursor/1 for every returned edge, which converts the large negative offset back to decimal text in time quadratic in the number of digits. The max: option does not limit this. Connection fields resolved with from_list/3 are affected.\n\nThis issue affects absinthe_relay: from 0.9.0 before 2.0.0.",
-      "published": "2026-12-07T05:19:01.667",
-      "last_modified": "2026-12-07T05:19:01.667",
-      "cvss": 8.2,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130415"
-    },
-    {
-      "cve": "CVE-2026-129345",
-      "title": "CVE-2026-129345",
-      "description": "Allocation of Resources Without Limits or Throttling vulnerability in BeamMCP.Schema in ScriptKittyOS beam_mcp allows an MCP client to exhaust server memory via a tools/call request whose arguments fail validation below a long key that the client chose.\n\nWhen arguments contain unknown properties or lack required properties, BeamMCP.Schema.validate/2 returns a refusal that names each of them. names/2 in lib/beam_mcp/schema.ex writes the path to the enclosing object again for every name. Below a schema-valued additionalProperties, a path segment is a key from the request, so the size of the refusal is the product of the key length and the number of names. Version 1.0.1 limits each segment to 32 graphemes and each list to 64 names. A letter followed by many combining marks is one grapheme, so such a key still appears in full for every listed name.\n\nThis issue affects beam_mcp: from 0.10.1 b",
-      "published": "2026-12-07T05:19:01.360",
-      "last_modified": "2026-12-07T05:19:01.360",
-      "cvss": 6.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129345"
-    },
-    {
-      "cve": "CVE-2026-125657",
-      "title": "CVE-2026-125657",
-      "description": "Allocation of Resources Without Limits or Throttling vulnerability in ash-project ash_graphql allows a client that can read one record of a depth-limited resource to bypass the resource's depth_limit and force an arbitrarily deep relationship traversal.\n\ndepth_limit caps how many relationships a query on a resource may nest. It is enforced by middleware attached to each root field the resource generates, but the schema-level relay node(id:) field, defined when relay_ids?: true is set, does not carry that middleware. AshGraphql.Graphql.Resolver.resolve_node/2 decodes the relay id and runs the resource's primary-key get query directly, so a selection such as node(id: ...) { ... on Product { variants { edges { node { product { variants { ... } } } } } } } executes even though the resource's own list and get fields refuse it. Each relationship level multiplies the records loaded. The fix app",
-      "published": "2026-12-07T05:19:00.347",
-      "last_modified": "2026-12-07T05:19:00.347",
-      "cvss": 8.7,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125657"
-    },
-    {
-      "cve": "CVE-2026-118892",
-      "title": "CVE-2026-118892",
-      "description": "Allocation of Resources Without Limits or Throttling vulnerability in the HTTP transport of ScriptKittyOS beam_mcp allows a client that the host's authorize/1 hook admits to make the server hold memory far above the 1 MiB request body cap via an HTTP/2 request body sent as many 1-byte DATA frames.\n\nOver HTTP/2, read_by_deadline/5 in lib/beam_mcp/transport/http.ex asks the adapter for one DATA frame per read and keeps each piece in a nested list until the body is complete. The body cap counts bytes, not frames, so each 1-byte frame costs list cells and a binary term. The stream process holds this memory until the body completes or the read deadline (15 seconds by default) ends the request.\n\nThis issue affects beam_mcp: from 0.6.0 before 1.0.1.",
-      "published": "2026-12-07T05:18:56.107",
-      "last_modified": "2026-12-07T05:18:56.107",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118892"
-    },
-    {
-      "cve": "CVE-2026-145859",
-      "title": "CVE-2026-145859",
-      "description": "A vulnerability has been found in Edimax BR-6288ACL 1.12. This affects an unknown part of the file /goform/formINTSch of the component Web Management Interface. The manipulation of the argument MacAddr leads to out-of-bounds write. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used.",
-      "published": "2026-12-07T04:17:15.797",
-      "last_modified": "2026-12-07T04:17:16.023",
-      "cvss": 7.7,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145859"
-    },
-    {
-      "cve": "CVE-2026-145858",
-      "title": "CVE-2026-145858",
-      "description": "A flaw has been found in Edimax BR-6288ACL 1.12. Affected by this issue is the function mp of the file /goform/mp. Executing a manipulation of the argument command can lead to os command injection. It is possible to launch the attack remotely. The exploit has been published and may be used.",
-      "published": "2026-12-07T04:17:15.530",
-      "last_modified": "2026-12-07T04:17:15.757",
-      "cvss": 10.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145858"
-    },
-    {
-      "cve": "CVE-2026-68669",
-      "title": "CVE-2026-68669",
-      "description": "In preloader, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege, if an attacker has physical access to the device, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11059162; Issue ID: MSV-8112.",
-      "published": "2026-12-07T03:18:29.283",
-      "last_modified": "2026-12-07T03:18:29.283",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68669"
-    },
-    {
-      "cve": "CVE-2026-68668",
-      "title": "CVE-2026-68668",
-      "description": "In Bluetooth service, there is a possible permission bypass due to a missing permission check. This could lead to remote information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11123001; Issue ID: MSV-8316.",
-      "published": "2026-12-07T03:18:29.163",
-      "last_modified": "2026-12-07T03:18:29.163",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68668"
-    },
-    {
-      "cve": "CVE-2026-68667",
-      "title": "CVE-2026-68667",
-      "description": "In Bluetooth service, there is a possible application crash due to improper input validation. This could lead to remote denial of service if a malicious actor has already obtained the System privilege. User interaction is needed for exploitation. Patch ID: ALPS11122926; Issue ID: MSV-8456.",
-      "published": "2026-12-07T03:18:29.043",
-      "last_modified": "2026-12-07T03:18:29.043",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68667"
-    },
-    {
-      "cve": "CVE-2026-68666",
-      "title": "CVE-2026-68666",
-      "description": "In gnss service, there is a possible escalation of privilege due to improper input validation. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11243361; Issue ID: MSV-9127.",
-      "published": "2026-12-07T03:18:28.917",
-      "last_modified": "2026-12-07T03:18:28.917",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68666"
-    },
-    {
-      "cve": "CVE-2026-68665",
-      "title": "CVE-2026-68665",
-      "description": "In Modem, there is a possible out of bounds read due to a missing bounds check. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01483489; Issue ID: MSV-9360.",
-      "published": "2026-12-07T03:18:28.800",
-      "last_modified": "2026-12-07T03:18:28.800",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68665"
-    },
-    {
-      "cve": "CVE-2026-68664",
-      "title": "CVE-2026-68664",
-      "description": "In Modem, there is a possible way for attacker to prevent handling of MT SIP message due to improper input validation. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01313190; Issue ID: MSV-9500.",
-      "published": "2026-12-07T03:18:28.667",
-      "last_modified": "2026-12-07T03:18:28.667",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68664"
-    },
-    {
-      "cve": "CVE-2026-68663",
-      "title": "CVE-2026-68663",
-      "description": "In Modem, there is a possible information disclosure due to failure to encrypt user information in a timely manner. This could lead to local information disclosure if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: MOLY01787371; Issue ID: MSV-9506.",
-      "published": "2026-12-07T03:18:28.547",
-      "last_modified": "2026-12-07T03:18:28.547",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68663"
-    },
-    {
-      "cve": "CVE-2026-68662",
-      "title": "CVE-2026-68662",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538386; Issue ID: MSV-9729.",
-      "published": "2026-12-07T03:18:28.420",
-      "last_modified": "2026-12-07T03:18:28.420",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68662"
-    },
-    {
-      "cve": "CVE-2026-68661",
-      "title": "CVE-2026-68661",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538719; Issue ID: MSV-9735.",
-      "published": "2026-12-07T03:18:28.313",
-      "last_modified": "2026-12-07T03:18:28.313",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68661"
-    },
-    {
-      "cve": "CVE-2026-68660",
-      "title": "CVE-2026-68660",
-      "description": "In wlan, there is a possible out of bounds write due to a race condition. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538721; Issue ID: MSV-9736.",
-      "published": "2026-12-07T03:18:28.193",
-      "last_modified": "2026-12-07T03:18:28.193",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68660"
-    },
-    {
-      "cve": "CVE-2026-68659",
-      "title": "CVE-2026-68659",
-      "description": "In wlan STA driver, there is a possible system crash due to a missing bounds check. This could lead to local denial of service if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11421239; Issue ID: MSV-9739.",
-      "published": "2026-12-07T03:18:28.060",
-      "last_modified": "2026-12-07T03:18:28.060",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68659"
-    },
-    {
-      "cve": "CVE-2026-68658",
-      "title": "CVE-2026-68658",
-      "description": "In wlan STA driver, there is a possible system crash due to a missing bounds check. This could lead to local denial of service if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11421267; Issue ID: MSV-9745.",
-      "published": "2026-12-07T03:18:27.920",
-      "last_modified": "2026-12-07T03:18:27.920",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68658"
-    },
-    {
-      "cve": "CVE-2026-68657",
-      "title": "CVE-2026-68657",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879326; Issue ID: MSV-9813.",
-      "published": "2026-12-07T03:18:27.770",
-      "last_modified": "2026-12-07T03:18:27.770",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68657"
-    },
-    {
-      "cve": "CVE-2026-68656",
-      "title": "CVE-2026-68656",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01878873; Issue ID: MSV-9814.",
-      "published": "2026-12-07T03:18:27.623",
-      "last_modified": "2026-12-07T03:18:27.623",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68656"
-    },
-    {
-      "cve": "CVE-2026-68655",
-      "title": "CVE-2026-68655",
-      "description": "In Modem, there is a possible information disclosure due to a logic error. This could lead to remote information disclosure, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879366; Issue ID: MSV-9823.",
-      "published": "2026-12-07T03:18:27.483",
-      "last_modified": "2026-12-07T03:18:27.483",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68655"
-    },
-    {
-      "cve": "CVE-2026-68654",
-      "title": "CVE-2026-68654",
-      "description": "In Modem, there is a possible information disclosure due to a logic error. This could lead to remote information disclosure, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879859; Issue ID: MSV-9824.",
-      "published": "2026-12-07T03:18:27.180",
-      "last_modified": "2026-12-07T03:18:27.180",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68654"
-    },
-    {
-      "cve": "CVE-2026-68653",
-      "title": "CVE-2026-68653",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege, if an attacker has physical access to the device, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01876657; Issue ID: MSV-9829.",
-      "published": "2026-12-07T03:18:27.063",
-      "last_modified": "2026-12-07T03:18:27.063",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68653"
-    },
-    {
-      "cve": "CVE-2026-68652",
-      "title": "CVE-2026-68652",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: MOLY01879704; Issue ID: MSV-9849.",
-      "published": "2026-12-07T03:18:26.947",
-      "last_modified": "2026-12-07T03:18:26.947",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68652"
-    },
-    {
-      "cve": "CVE-2026-146400",
-      "title": "CVE-2026-146400",
-      "description": "Webmin before 2.680 contains a credential disclosure vulnerability in send_status_webhook in status/monitor.pl that sends stored monitor user and pass values in webhook query strings. Users with only the sched permission can set the webhook URL via save_sched.cgi to a server they control and collect stored HTTP, FTP, LDAP, and MySQL credentials when monitors change state.",
-      "published": "2026-12-07T03:18:26.720",
-      "last_modified": "2026-12-07T03:18:26.883",
-      "cvss": 6.0,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146400"
-    },
-    {
-      "cve": "CVE-2026-146399",
-      "title": "CVE-2026-146399",
-      "description": "Webmin through 2.680 contains a stored cross-site scripting vulnerability in status/edit_mon.cgi that renders remote monitor history values without HTML escaping. Attackers controlling a monitored remote Webmin server, or on-path for plaintext RPC, can return script-laden service_status values that execute in a central Webmin user's session.",
-      "published": "2026-12-07T03:18:26.507",
-      "last_modified": "2026-12-07T03:18:26.670",
-      "cvss": 4.7,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146399"
-    },
-    {
-      "cve": "CVE-2026-146398",
-      "title": "CVE-2026-146398",
-      "description": "Webmin through 2.680 contains a cross-site scripting vulnerability that allows unauthenticated attackers to inject script by supplying a page parameter substituted unencoded into the LOGINURL banner placeholder. Attackers can send a crafted login link to session_login.cgi or pam_login.cgi that breaks out of the href attribute with an autofocus handler, running script with the victim's Webmin session.",
-      "published": "2026-12-07T03:18:26.287",
-      "last_modified": "2026-12-07T03:18:26.460",
-      "cvss": 4.7,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146398"
-    },
-    {
-      "cve": "CVE-2026-145837",
-      "title": "CVE-2026-145837",
-      "description": "A security vulnerability has been detected in Tenda AC5 03.03.14.11. Impacted is an unknown function of the file /cgi-bin/DownloadFlash of the component Web Management Interface. The manipulation leads to information disclosure. The attack can be initiated remotely.",
-      "published": "2026-12-07T03:18:26.017",
-      "last_modified": "2026-12-07T03:18:26.243",
-      "cvss": 5.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145837"
-    },
-    {
-      "cve": "CVE-2026-145836",
-      "title": "CVE-2026-145836",
-      "description": "A weakness has been identified in Tenda AC5 03.03.14.11. This issue affects some unknown processing of the file /js/aes/util.js of the component Web Management Portal. Executing a manipulation can lead to use of hard-coded cryptographic key\r . It is possible to launch the attack remotely.",
-      "published": "2026-12-07T03:18:25.640",
-      "last_modified": "2026-12-07T03:18:25.967",
-      "cvss": 7.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145836"
-    },
-    {
-      "cve": "CVE-2026-145835",
-      "title": "CVE-2026-145835",
-      "description": "A security flaw has been discovered in Tenda AC5 03.03.14.11. This vulnerability affects unknown code of the file /cgi-bin/upgrade of the component Firmware Upgrade Handler. Performing a manipulation results in download of code without integrity check. It is possible to initiate the attack remotely.",
-      "published": "2026-12-07T03:18:25.327",
-      "last_modified": "2026-12-07T03:18:25.583",
-      "cvss": 8.6,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145835"
-    },
-    {
-      "cve": "CVE-2026-68671",
-      "title": "CVE-2026-68671",
-      "description": "In Modem, there is a possible system crash due to improper input validation. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01154113; Issue ID: MSV-11510.",
-      "published": "2026-12-07T02:19:05.323",
-      "last_modified": "2026-12-07T02:19:05.323",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68671"
-    },
-    {
-      "cve": "CVE-2026-68651",
-      "title": "CVE-2026-68651",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: MOLY01879763; Issue ID: MSV-9861.",
-      "published": "2026-12-07T02:19:05.207",
-      "last_modified": "2026-12-07T02:19:05.207",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68651"
-    },
-    {
-      "cve": "CVE-2026-68650",
-      "title": "CVE-2026-68650",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: MOLY01879795; Issue ID: MSV-9864.",
-      "published": "2026-12-07T02:19:05.093",
-      "last_modified": "2026-12-07T02:19:05.093",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68650"
-    },
-    {
-      "cve": "CVE-2026-68649",
-      "title": "CVE-2026-68649",
-      "description": "In wlan, there is a possible system crash due to a missing bounds check. This could lead to local denial of service with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00540414; Issue ID: MSV-9918.",
-      "published": "2026-12-07T02:19:04.983",
-      "last_modified": "2026-12-07T02:19:04.983",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68649"
-    },
-    {
-      "cve": "CVE-2026-68648",
-      "title": "CVE-2026-68648",
-      "description": "In display, there is a possible memory corruption due to a race condition. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11453293; Issue ID: MSV-10027.",
-      "published": "2026-12-07T02:19:04.873",
-      "last_modified": "2026-12-07T02:19:04.873",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68648"
-    },
-    {
-      "cve": "CVE-2026-68647",
-      "title": "CVE-2026-68647",
-      "description": "In display, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11505834; Issue ID: MSV-10063.",
-      "published": "2026-12-07T02:19:04.767",
-      "last_modified": "2026-12-07T02:19:04.767",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68647"
-    },
-    {
-      "cve": "CVE-2026-68646",
-      "title": "CVE-2026-68646",
-      "description": "In secmem, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11488123; Issue ID: MSV-10249.",
-      "published": "2026-12-07T02:19:04.653",
-      "last_modified": "2026-12-07T02:19:04.653",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68646"
-    },
-    {
-      "cve": "CVE-2026-68645",
-      "title": "CVE-2026-68645",
-      "description": "In ccci, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11493654; Issue ID: MSV-10251.",
-      "published": "2026-12-07T02:19:04.540",
-      "last_modified": "2026-12-07T02:19:04.540",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68645"
-    },
-    {
-      "cve": "CVE-2026-68644",
-      "title": "CVE-2026-68644",
-      "description": "In ccci, there is a possible escalation of privilege due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11493654; Issue ID: MSV-10252.",
-      "published": "2026-12-07T02:19:04.430",
-      "last_modified": "2026-12-07T02:19:04.430",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68644"
-    },
-    {
-      "cve": "CVE-2026-68643",
-      "title": "CVE-2026-68643",
-      "description": "In display, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11527306; Issue ID: MSV-10271.",
-      "published": "2026-12-07T02:19:04.323",
-      "last_modified": "2026-12-07T02:19:04.323",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68643"
-    },
-    {
-      "cve": "CVE-2026-68642",
-      "title": "CVE-2026-68642",
-      "description": "In cameraisp, there is a possible escalation of privilege due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507375; Issue ID: MSV-10272.",
-      "published": "2026-12-07T02:19:04.210",
-      "last_modified": "2026-12-07T02:19:04.210",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68642"
-    },
-    {
-      "cve": "CVE-2026-68641",
-      "title": "CVE-2026-68641",
-      "description": "In cameraisp, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11506573; Issue ID: MSV-10282.",
-      "published": "2026-12-07T02:19:04.097",
-      "last_modified": "2026-12-07T02:19:04.097",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68641"
-    },
-    {
-      "cve": "CVE-2026-68640",
-      "title": "CVE-2026-68640",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507270; Issue ID: MSV-10308.",
-      "published": "2026-12-07T02:19:03.983",
-      "last_modified": "2026-12-07T02:19:03.983",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68640"
-    },
-    {
-      "cve": "CVE-2026-68639",
-      "title": "CVE-2026-68639",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11506996; Issue ID: MSV-10309.",
-      "published": "2026-12-07T02:19:03.873",
-      "last_modified": "2026-12-07T02:19:03.873",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68639"
-    },
-    {
-      "cve": "CVE-2026-68638",
-      "title": "CVE-2026-68638",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507443 / ALPS11507460; Issue ID: MSV-10310.",
-      "published": "2026-12-07T02:19:03.773",
-      "last_modified": "2026-12-07T02:19:03.773",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68638"
-    },
-    {
-      "cve": "CVE-2026-68637",
-      "title": "CVE-2026-68637",
-      "description": "In imgsys, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507477; Issue ID: MSV-10311.",
-      "published": "2026-12-07T02:19:03.667",
-      "last_modified": "2026-12-07T02:19:03.667",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68637"
-    },
-    {
-      "cve": "CVE-2026-68636",
-      "title": "CVE-2026-68636",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507483; Issue ID: MSV-10312.",
-      "published": "2026-12-07T02:19:03.557",
-      "last_modified": "2026-12-07T02:19:03.557",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68636"
-    },
-    {
-      "cve": "CVE-2026-68635",
-      "title": "CVE-2026-68635",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507490; Issue ID: MSV-10313.",
-      "published": "2026-12-07T02:19:03.450",
-      "last_modified": "2026-12-07T02:19:03.450",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68635"
-    },
-    {
-      "cve": "CVE-2026-68634",
-      "title": "CVE-2026-68634",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11507496; Issue ID: MSV-10314.",
-      "published": "2026-12-07T02:19:03.343",
-      "last_modified": "2026-12-07T02:19:03.343",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68634"
-    },
-    {
-      "cve": "CVE-2026-68633",
-      "title": "CVE-2026-68633",
-      "description": "In cameraisp, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11525645; Issue ID: MSV-10518.",
-      "published": "2026-12-07T02:19:03.247",
-      "last_modified": "2026-12-07T02:19:03.247",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68633"
-    },
-    {
-      "cve": "CVE-2026-68632",
-      "title": "CVE-2026-68632",
-      "description": "In cameraisp, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11525640; Issue ID: MSV-10519.",
-      "published": "2026-12-07T02:19:03.130",
-      "last_modified": "2026-12-07T02:19:03.130",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68632"
-    },
-    {
-      "cve": "CVE-2026-68631",
-      "title": "CVE-2026-68631",
-      "description": "In cameraisp, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11525635; Issue ID: MSV-10522.",
-      "published": "2026-12-07T02:19:03.020",
-      "last_modified": "2026-12-07T02:19:03.020",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68631"
-    },
-    {
-      "cve": "CVE-2026-68630",
-      "title": "CVE-2026-68630",
-      "description": "In cameraisp, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11525631; Issue ID: MSV-10597.",
-      "published": "2026-12-07T02:19:02.913",
-      "last_modified": "2026-12-07T02:19:02.913",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68630"
-    },
-    {
-      "cve": "CVE-2026-68629",
-      "title": "CVE-2026-68629",
-      "description": "In venc, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11550439; Issue ID: MSV-11273.",
-      "published": "2026-12-07T02:19:02.803",
-      "last_modified": "2026-12-07T02:19:02.803",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68629"
-    },
-    {
-      "cve": "CVE-2026-68628",
-      "title": "CVE-2026-68628",
-      "description": "In AOV, there is a possible escalation of privilege due to double free. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11569865; Issue ID: MSV-11390.",
-      "published": "2026-12-07T02:19:02.693",
-      "last_modified": "2026-12-07T02:19:02.693",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68628"
-    },
-    {
-      "cve": "CVE-2026-68627",
-      "title": "CVE-2026-68627",
-      "description": "In imgsys, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege if a malicious actor has already obtained the System privilege. User interaction is not needed for exploitation. Patch ID: ALPS11571931; Issue ID: MSV-11391.",
-      "published": "2026-12-07T02:19:02.540",
-      "last_modified": "2026-12-07T02:19:02.540",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68627"
-    },
-    {
-      "cve": "CVE-2026-68626",
-      "title": "CVE-2026-68626",
-      "description": "In GPU pdma, there is a possible escalation of privilege due to use after free. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11341157; Issue ID: MSV-9432.",
-      "published": "2026-12-07T02:19:02.423",
-      "last_modified": "2026-12-07T02:19:02.423",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68626"
-    },
-    {
-      "cve": "CVE-2026-68625",
-      "title": "CVE-2026-68625",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) denial of service with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00534663; Issue ID: MSV-9631.",
-      "published": "2026-12-07T02:19:02.320",
-      "last_modified": "2026-12-07T02:19:02.320",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68625"
-    },
-    {
-      "cve": "CVE-2026-68624",
-      "title": "CVE-2026-68624",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) denial of service with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00534664; Issue ID: MSV-9632.",
-      "published": "2026-12-07T02:19:02.213",
-      "last_modified": "2026-12-07T02:19:02.213",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68624"
-    },
-    {
-      "cve": "CVE-2026-68623",
-      "title": "CVE-2026-68623",
-      "description": "In wlan, there is a possible system crash due to a missing bounds check. This could lead to local denial of service with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00534667; Issue ID: MSV-9662.",
-      "published": "2026-12-07T02:19:02.103",
-      "last_modified": "2026-12-07T02:19:02.103",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68623"
-    },
-    {
-      "cve": "CVE-2026-68622",
-      "title": "CVE-2026-68622",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) denial of service with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538387; Issue ID: MSV-9732.",
-      "published": "2026-12-07T02:19:01.990",
-      "last_modified": "2026-12-07T02:19:01.990",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68622"
-    },
-    {
-      "cve": "CVE-2026-68621",
-      "title": "CVE-2026-68621",
-      "description": "In wlan, there is a possible out of bounds write due to a race condition. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538725; Issue ID: MSV-9737.",
-      "published": "2026-12-07T02:19:01.890",
-      "last_modified": "2026-12-07T02:19:01.890",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68621"
-    },
-    {
-      "cve": "CVE-2026-68620",
-      "title": "CVE-2026-68620",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) code execution with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00538728; Issue ID: MSV-9790.",
-      "published": "2026-12-07T02:19:01.783",
-      "last_modified": "2026-12-07T02:19:01.783",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68620"
-    },
-    {
-      "cve": "CVE-2026-68619",
-      "title": "CVE-2026-68619",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01874017; Issue ID: MSV-9809.",
-      "published": "2026-12-07T02:19:01.680",
-      "last_modified": "2026-12-07T02:19:01.680",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68619"
-    },
-    {
-      "cve": "CVE-2026-68618",
-      "title": "CVE-2026-68618",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879226; Issue ID: MSV-9812.",
-      "published": "2026-12-07T02:19:01.573",
-      "last_modified": "2026-12-07T02:19:01.573",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68618"
-    },
-    {
-      "cve": "CVE-2026-68617",
-      "title": "CVE-2026-68617",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879173 / MOLY01874017; Issue ID: MSV-9819.",
-      "published": "2026-12-07T02:19:01.463",
-      "last_modified": "2026-12-07T02:19:01.463",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68617"
-    },
-    {
-      "cve": "CVE-2026-68616",
-      "title": "CVE-2026-68616",
-      "description": "In Modem, there is a possible out of bounds write due to an incorrect bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879848; Issue ID: MSV-9822.",
-      "published": "2026-12-07T02:19:01.350",
-      "last_modified": "2026-12-07T02:19:01.350",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68616"
-    },
-    {
-      "cve": "CVE-2026-68615",
-      "title": "CVE-2026-68615",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01878862; Issue ID: MSV-9836.",
-      "published": "2026-12-07T02:19:01.230",
-      "last_modified": "2026-12-07T02:19:01.230",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68615"
-    },
-    {
-      "cve": "CVE-2026-68614",
-      "title": "CVE-2026-68614",
-      "description": "In Modem, there is a possible out of bounds read due to a missing bounds check. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879390; Issue ID: MSV-9847.",
-      "published": "2026-12-07T02:19:01.100",
-      "last_modified": "2026-12-07T02:19:01.100",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68614"
-    },
-    {
-      "cve": "CVE-2026-68613",
-      "title": "CVE-2026-68613",
-      "description": "In Modem, there is a possible out of bounds read due to an incorrect bounds check. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879392; Issue ID: MSV-9848.",
-      "published": "2026-12-07T02:19:00.983",
-      "last_modified": "2026-12-07T02:19:00.983",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68613"
-    },
-    {
-      "cve": "CVE-2026-68612",
-      "title": "CVE-2026-68612",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879729; Issue ID: MSV-9850.",
-      "published": "2026-12-07T02:19:00.867",
-      "last_modified": "2026-12-07T02:19:00.867",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68612"
-    },
-    {
-      "cve": "CVE-2026-68611",
-      "title": "CVE-2026-68611",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879810; Issue ID: MSV-9865.",
-      "published": "2026-12-07T02:19:00.767",
-      "last_modified": "2026-12-07T02:19:00.767",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68611"
-    },
-    {
-      "cve": "CVE-2026-68610",
-      "title": "CVE-2026-68610",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) code execution with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00539158; Issue ID: MSV-9892.",
-      "published": "2026-12-07T02:19:00.660",
-      "last_modified": "2026-12-07T02:19:00.660",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68610"
-    },
-    {
-      "cve": "CVE-2026-68609",
-      "title": "CVE-2026-68609",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00539164; Issue ID: MSV-9912.",
-      "published": "2026-12-07T02:19:00.553",
-      "last_modified": "2026-12-07T02:19:00.553",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68609"
-    },
-    {
-      "cve": "CVE-2026-68608",
-      "title": "CVE-2026-68608",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00540407; Issue ID: MSV-9913.",
-      "published": "2026-12-07T02:19:00.450",
-      "last_modified": "2026-12-07T02:19:00.450",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68608"
-    },
-    {
-      "cve": "CVE-2026-68607",
-      "title": "CVE-2026-68607",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00540409; Issue ID: MSV-9916.",
-      "published": "2026-12-07T02:19:00.347",
-      "last_modified": "2026-12-07T02:19:00.347",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68607"
-    },
-    {
-      "cve": "CVE-2026-68606",
-      "title": "CVE-2026-68606",
-      "description": "In Modem, there is a possible out of bounds read due to a missing bounds check. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01880607; Issue ID: MSV-9998.",
-      "published": "2026-12-07T02:19:00.237",
-      "last_modified": "2026-12-07T02:19:00.237",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68606"
-    },
-    {
-      "cve": "CVE-2026-68605",
-      "title": "CVE-2026-68605",
-      "description": "In Modem, there is a possible system crash due to incorrect error handling. This could lead to remote denial of service, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01880605; Issue ID: MSV-10000.",
-      "published": "2026-12-07T02:19:00.127",
-      "last_modified": "2026-12-07T02:19:00.127",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68605"
-    },
-    {
-      "cve": "CVE-2026-68604",
-      "title": "CVE-2026-68604",
-      "description": "In gpu, there is a possible memory corruption due to use after free. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11475077; Issue ID: MSV-10200.",
-      "published": "2026-12-07T02:19:00.017",
-      "last_modified": "2026-12-07T02:19:00.017",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68604"
-    },
-    {
-      "cve": "CVE-2026-68603",
-      "title": "CVE-2026-68603",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00542443; Issue ID: MSV-10232.",
-      "published": "2026-12-07T02:18:59.907",
-      "last_modified": "2026-12-07T02:18:59.907",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68603"
-    },
-    {
-      "cve": "CVE-2026-68602",
-      "title": "CVE-2026-68602",
-      "description": "In wlan, there is a possible escalation of privilege due to a race condition. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00542446; Issue ID: MSV-10263.",
-      "published": "2026-12-07T02:18:59.800",
-      "last_modified": "2026-12-07T02:18:59.800",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68602"
-    },
-    {
-      "cve": "CVE-2026-68601",
-      "title": "CVE-2026-68601",
-      "description": "In wlan, there is a possible out of bounds write due to a race condition. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00542447; Issue ID: MSV-10264.",
-      "published": "2026-12-07T02:18:59.687",
-      "last_modified": "2026-12-07T02:18:59.687",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68601"
-    },
-    {
-      "cve": "CVE-2026-68600",
-      "title": "CVE-2026-68600",
-      "description": "In DA, there is a possible out of bounds write due to an integer overflow. This could lead to local escalation of privilege, if an attacker has physical access to the device, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11506914; Issue ID: MSV-10281.",
-      "published": "2026-12-07T02:18:59.570",
-      "last_modified": "2026-12-07T02:18:59.570",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68600"
-    },
-    {
-      "cve": "CVE-2026-68599",
-      "title": "CVE-2026-68599",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00543193; Issue ID: MSV-10523.",
-      "published": "2026-12-07T02:18:59.467",
-      "last_modified": "2026-12-07T02:18:59.467",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68599"
-    },
-    {
-      "cve": "CVE-2026-68598",
-      "title": "CVE-2026-68598",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) denial of service with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00543189; Issue ID: MSV-10524.",
-      "published": "2026-12-07T02:18:59.363",
-      "last_modified": "2026-12-07T02:18:59.363",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68598"
-    },
-    {
-      "cve": "CVE-2026-68597",
-      "title": "CVE-2026-68597",
-      "description": "In wlan, there is a possible out of bounds write due to a missing bounds check. This could lead to remote (proximal/adjacent) code execution with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00543192; Issue ID: MSV-10525.",
-      "published": "2026-12-07T02:18:59.250",
-      "last_modified": "2026-12-07T02:18:59.250",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68597"
-    },
-    {
-      "cve": "CVE-2026-68596",
-      "title": "CVE-2026-68596",
-      "description": "In venc, there is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11550439; Issue ID: MSV-11272.",
-      "published": "2026-12-07T02:18:59.143",
-      "last_modified": "2026-12-07T02:18:59.143",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68596"
-    },
-    {
-      "cve": "CVE-2026-68594",
-      "title": "CVE-2026-68594",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01874020; Issue ID: MSV-9828.",
-      "published": "2026-12-07T02:18:59.020",
-      "last_modified": "2026-12-07T02:18:59.020",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68594"
-    },
-    {
-      "cve": "CVE-2026-68593",
-      "title": "CVE-2026-68593",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01878945; Issue ID: MSV-9837.",
-      "published": "2026-12-07T02:18:58.907",
-      "last_modified": "2026-12-07T02:18:58.907",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68593"
-    },
-    {
-      "cve": "CVE-2026-68592",
-      "title": "CVE-2026-68592",
-      "description": "In Modem, there is a possible out of bounds write due to a missing bounds check. This could lead to remote escalation of privilege, if a UE has connected to a rogue base station controlled by the attacker, with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: MOLY01879769; Issue ID: MSV-9863.",
-      "published": "2026-12-07T02:18:58.780",
-      "last_modified": "2026-12-07T02:18:58.780",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68592"
-    },
-    {
-      "cve": "CVE-2026-20505",
-      "title": "CVE-2026-20505",
-      "description": "In gpu, there is a possible system crash due to use after free. This could lead to local denial of service with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: ALPS11255780; Issue ID: MSV-9185.",
-      "published": "2026-12-07T02:18:58.587",
-      "last_modified": "2026-12-07T02:18:58.587",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-20505"
-    },
-    {
-      "cve": "CVE-2026-146397",
-      "title": "CVE-2026-146397",
-      "description": "Chaterm 0.7.1 before 0.12.4 contains a path traversal vulnerability in installPlugin and installStorePluginFromBuffer that allows attackers to write files outside the plugins directory via unvalidated plugin id and version values. Attackers can craft a .chaterm plugin package whose plugin.json id or version contains parent-directory sequences to write files to arbitrary user-writable locations once a user installs it.",
-      "published": "2026-12-07T02:18:58.340",
-      "last_modified": "2026-12-07T02:18:58.340",
-      "cvss": 6.8,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146397"
-    },
-    {
-      "cve": "CVE-2026-146396",
-      "title": "CVE-2026-146396",
-      "description": "Chaterm 0.9.0 before 0.12.5 contains a path traversal vulnerability in handleDirectoryDownload that allows malicious SFTP servers to write files outside the selected download folder. Attackers controlling an SFTP server can return directory or entry names containing parent-directory sequences or backslashes to create or overwrite files writable by the user.",
-      "published": "2026-12-07T02:18:57.990",
-      "last_modified": "2026-12-07T02:18:57.990",
-      "cvss": 8.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146396"
-    },
-    {
-      "cve": "CVE-2026-145922",
-      "title": "CVE-2026-145922",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/page_alloc: retry allocations that raced with a zonelist rebuild\n\nOnlining the first block of a zone rebuilds every zonelist in place,\nshifting the slots after the new zone.  The iterator approves a slot,\nthen the allocator loads the zone from it, so a GFP_KERNEL request can\nland in ZONE_MOVABLE and a nodemask request on a node outside its mask:\n\n  CPU 0                             CPU 1\n  prepare_alloc_pages()\n    first_zones_zonelist(nodemask {1})\n      slot 0 (NORMAL1) approved\n                                    online_pages()\n                                      build_all_zonelists()\n                                        [NORMAL1, NORMAL2, ...]\n                                        -> [MOVABLE1, NORMAL1, ...]\n  get_page_from_freelist()\n    zone = zonelist_zone(slot 0)    /* MOVABLE1 */\n    allocates from MO",
-      "published": "2026-12-07T02:18:57.843",
-      "last_modified": "2026-12-07T02:18:57.843",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145922"
-    },
-    {
-      "cve": "CVE-2026-145921",
-      "title": "CVE-2026-145921",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngve: Fix race between stats query and queue reconfig\n\nFix a concurrency bug where network statistics queries race with queue\nreconfiguration or interface teardown, causing a Use-After-Free (UAF) or\nNULL pointer dereference.\n\nCurrently, statistics queries access priv->tx and priv->rx without\nlocking. When an interface is brought down or reconfigured,\ngve_queues_mem_remove() frees these arrays. A concurrent stats query\ncan dereference freed queue structures and crash the kernel.\n\nThis issue was discovered and actually triggered by the\ndrivers/net/stats.py selftest. When an interface was brought down,\nquerying per-queue statistics via Netlink caused a kernel NULL pointer\ndereference in gve_get_rx_queue_stats():\n\n  BUG: kernel NULL pointer dereference, address: 00000000000000a0\n  RIP: 0010:gve_get_rx_queue_stats+0x17/0x50 [",
-      "published": "2026-12-07T02:18:57.723",
-      "last_modified": "2026-12-07T02:18:57.723",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145921"
-    },
-    {
-      "cve": "CVE-2026-145920",
-      "title": "CVE-2026-145920",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngve: Block invalid ring sizes when device options are 0\n\nOn older device versions, minimum ring sizes in the device option are\nreported as 0. The driver imports these 0 values, allowing userspace\n(`ethtool -G`) to request invalidly small ring sizes.\n\nThis issue was discovered and actually triggered by the\ndrivers/net/ring_reconfig.py selftest (ringparam test case). Halving the\nring size down to 1 triggered a kernel NULL pointer dereference in\ngve_tx_alloc_rings_dqo():\n\n  BUG: kernel NULL pointer dereference, address: 0000000000000002\n  RIP: 0010:gve_tx_alloc_rings_dqo+0x1c4/0x510 [gve]\n  Call Trace:\n   <TASK>\n   gve_queues_mem_alloc+0x29/0xa0 [gve]\n   gve_adjust_config+0x1b/0x140 [gve]\n   gve_set_ringparam+0x1f4/0x250 [gve]\n   ethnl_set_rings+0x260/0x440\n   ...\n\nFix this by falling back to the driver's default minimum r",
-      "published": "2026-12-07T02:18:57.620",
-      "last_modified": "2026-12-07T02:18:57.620",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145920"
-    },
-    {
-      "cve": "CVE-2026-145919",
-      "title": "CVE-2026-145919",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: Only accept LE responses to outstanding requests\n\nThe LE and ECRED response handlers match channels by identifier without\nchecking whether they sent the request. An incoming channel stores the\nidentifier chosen by the peer, so an unsolicited response can bypass\ndeferred setup, delete an established channel, or leave an unaccepted\nsocket and channel allocated after l2cap_chan_del().\n\nExtend the BR/EDR lookup from commit a518b9a9ef6e (\"Bluetooth: L2CAP:\nOnly accept connection responses to outstanding requests\") to LE.\nRequire the matching connect-request flag and add a reconfigure-request\nflag. Check reconfigure identifiers under the channel lock, since\nBT_RCVMTU can replace a request without the connection lock. Match all\nmembers of a rejected ECRED request, which share one identifier.\n\nA reconfigure re",
-      "published": "2026-12-07T02:18:57.500",
-      "last_modified": "2026-12-07T02:18:57.500",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145919"
-    },
-    {
-      "cve": "CVE-2026-145918",
-      "title": "CVE-2026-145918",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: pin parent dentries in SMB2 CREATE ACL path\n\nsmb2_open() and smb_inherit_dacl() read a child's d_parent without a\ndentry reference. A concurrent SMB request can move the child and\nremove the parent while CREATE uses its inode for permission, status,\nand ACL inheritance work. A remote SMB race with concurrent opener and\nmover connections on a writable KSMBD acl_xattr share triggered an\n8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4\nKASAN guests. With oops=panic, it also caused an Oops and kernel panic\non an ext4 guest.\n\nTake a parent dentry reference around each parent inode or ACL access\nin these paths and release it when the operation completes. Treat a\nnegative parent dentry as -ENOENT for the affected operation.\n\nOn a tmpfs KASAN QEMU guest, two 3,000-round reproducer instances\ncompleted w",
-      "published": "2026-12-07T02:18:57.363",
-      "last_modified": "2026-12-07T02:18:57.363",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145918"
-    },
-    {
-      "cve": "CVE-2026-145917",
-      "title": "CVE-2026-145917",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: refuse to read a handle that is not open for reading\n\nsmb2_create_open_flags() picks the open mode from the read and write\nbits of the desired access. FILE_EXECUTE and FILE_READ_ATTRIBUTES select\nneither, so a request for FILE_WRITE_DATA | FILE_EXECUTE |\nFILE_READ_ATTRIBUTES opens the file O_WRONLY.\n\nsmb2_read() accepts FILE_READ_ATTRIBUTES and ksmbd_vfs_read() accepts\nFILE_EXECUTE, so a later READ on that handle passes both checks and\nreaches __kernel_read() on a file that has no FMODE_READ:\n\n  WARNING: fs/read_write.c:518 at __kernel_read\n   __kernel_read\n   ksmbd_vfs_read\n   smb2_read\n   handle_ksmbd_work\n\nAny client that can open a file with write access on a share, including\na guest session, can trigger it; with panic_on_warn it takes the machine\ndown.\n\nReturn STATUS_ACCESS_DENIED when the file is not readab",
-      "published": "2026-12-07T02:18:57.247",
-      "last_modified": "2026-12-07T02:18:57.247",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145917"
-    },
-    {
-      "cve": "CVE-2026-145916",
-      "title": "CVE-2026-145916",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrust_binder: push BR_TRANSACTION_COMPLETE before BR_FAILED_REPLY\n\nWhen building a reply fails in Thread::reply_inner(), BR_FAILED_REPLY is\ndelivered to the caller before BR_TRANSACTION_COMPLETE is pushed to the\nreplying thread's work list.\n\nIn a nested transaction, the caller can wake up upon receiving\nBR_FAILED_REPLY and send an outer reply to the replying thread before\nBR_TRANSACTION_COMPLETE is queued. This causes the outer BR_REPLY to\narrive ahead of BR_TRANSACTION_COMPLETE, which is not legal. This leads\nto userspace tripping on an assertion.\n\nThus, push BR_TRANSACTION_COMPLETE in Thread::reply_inner() before\ndelivering BR_FAILED_REPLY to the caller.\n\nAs a nice side effect, this lets us remove the now-unused\nBR_TRANSACTION_COMPLETE error path in Thread::transaction().",
-      "published": "2026-12-07T02:18:57.147",
-      "last_modified": "2026-12-07T02:18:57.147",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145916"
-    },
-    {
-      "cve": "CVE-2026-145915",
-      "title": "CVE-2026-145915",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: make DSQ iterator stay drained after NULL\n\nnldsq_cursor_next_task() unlinks the iteration cursor when it reaches the\nend of the DSQ.  A later call sees list_empty(&cursor->node), starts\nfrom the DSQ head again, and returns the first task of the same\niteration.\n\nThe verifier relies on the iterator contract that once next() returns\nNULL it keeps returning NULL: process_iter_next_call() marks the\niterator DRAINED and treats the result of later next() calls as the\nconstant zero.  A restarted DSQ iteration therefore hands the BPF\nprogram a task pointer while the verifier believes R0 == 0.\n\nRemember the drained state in the cursor flags and return NULL on every\nlater next() call.  The cursor has spare flag bits and the BPF-visible\niterator layout is unchanged.",
-      "published": "2026-12-07T02:18:57.037",
-      "last_modified": "2026-12-07T02:18:57.037",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145915"
-    },
-    {
-      "cve": "CVE-2026-145914",
-      "title": "CVE-2026-145914",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkprobes: Switch ftrace ops when adding probe with post_handler\n\nWhen an ftrace-based kprobe is registered without a post_handler, it is\narmed using kprobe_ftrace_ops. If a second probe with a post_handler is\nsubsequently registered at the same address, register_aggr_kprobe() sets\nap->post_handler to aggr_post_handler, but leaves the probe armed using\nkprobe_ftrace_ops.\n\nWhen the probe is later disarmed or disabled, disarm_kprobe_ftrace()\nchecks whether p->post_handler is non-NULL and attempts to disarm from\nkprobe_ipmodify_ops. This fails with -ENOENT, decrements\nkprobe_ipmodify_enabled below zero, leaves the probe armed on\nkprobe_ftrace_ops, and aborts unregistration, leading to a use-after-free\nif the probe module is unloaded.\n\nSwitch the armed probe from kprobe_ftrace_ops to kprobe_ipmodify_ops in\nregister_aggr_kprob",
-      "published": "2026-12-07T02:18:56.910",
-      "last_modified": "2026-12-07T02:18:56.910",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145914"
-    },
-    {
-      "cve": "CVE-2026-145913",
-      "title": "CVE-2026-145913",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npNFS: avoid repeatedly cancelling I/O for the same lseg\n\nCommit b739a5bd9d9f (\"NFSv4/flexfiles: Cancel I/O if the layout is\nrecalled or revoked\") added I/O cancellation when a layout segment is\ninvalidated while outstanding references remain.\n\nThe invalid segment stays on the layout's segment list until those\nreferences drain. Subsequent scans can find it again and repeatedly\ninvoke the layout driver's cancel_io() callback. For flexfiles, this\ncancels matching RPC tasks and disconnects data server RPC clients.\nDuring RPC/RDMA data server recovery, repeated cancellation can cause a\nreconnect loop that consumes essentially all client CPU and prevents\nforward progress.\n\nRecord cancellation requests per mirror stripe in the flexfiles layout\nsegment. Each stripe is cancelled at most once, regardless of how many\ntimes the inv",
-      "published": "2026-12-07T02:18:56.783",
-      "last_modified": "2026-12-07T02:18:56.783",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145913"
-    },
-    {
-      "cve": "CVE-2026-145912",
-      "title": "CVE-2026-145912",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: skip metadata-only opens in sharing checks\n\nA READ_CONTROL open without sharing can block later reads, writes and\ndeletes even though it holds no data, execute or delete access.\n\nKeep the existing attribute-only exception. For other pairs, require\nboth effective access masks to hold one of those rights. MS-FSA\n2.1.5.1.2 grants FILE_WRITE_DATA when an open overwrites a file or\nstream, or creates a named stream on an existing file. Use that granted\naccess for sharing checks while keeping the requested access on the\nreturned handle.\n\nThe Time Machine AFP_AfpInfo synthesis keeps its requested access.\nksmbd implements FILE_SUPERSEDE by truncating the file, so count it as\na write.\n\nThis also prevents an overwrite from truncating a file while another\nopen that holds data, execute or delete access does not share writing.",
-      "published": "2026-12-07T02:18:56.670",
-      "last_modified": "2026-12-07T02:18:56.670",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145912"
-    },
-    {
-      "cve": "CVE-2026-145911",
-      "title": "CVE-2026-145911",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()\n\nmvebu_gpio_write_level_mask() is called with a raw spinlock taken but\nthe underlying regmap uses a standard spinlock which can sleep on\nRT_PREEMPT kernels. Add the .use_raw_spinlock attribute to the\nappropriate regmap config.",
-      "published": "2026-12-07T02:18:56.560",
-      "last_modified": "2026-12-07T02:18:56.560",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145911"
-    },
-    {
-      "cve": "CVE-2026-145910",
-      "title": "CVE-2026-145910",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\next4: don't track metadata buffers on an inode during fast commit replay\n\nFast commit replay runs without a journal handle and before\nEXT4_SB(sb)->s_journal is set, so it effectively runs in nojournal mode.\n__ext4_handle_dirty_metadata() then hands every extent tree block and\ndirectory block it dirties to mmb_mark_buffer_dirty().\n\nCommit d4fdde3257a5 (\"fs: set I_METADATA_WRITEBACK in\nmmb_mark_buffer_dirty()\") sets this flag on the inode, which can\ntrigger a NULL pointer dereference on a per-cpu pointer during the\nfast commit replay.  This is because the iput at the end of each fast\ncommit update triggers write_inode_now(), and with\nI_METADATA_WRITEBACK set, writeback_single_inode() will end up calling\next4_writepages(), before ext4_percpu_param_init() has initialized\ns_writepages_rwsem.\n\nA similar crash was fixed in com",
-      "published": "2026-12-07T02:18:56.463",
-      "last_modified": "2026-12-07T02:18:56.463",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145910"
-    },
-    {
-      "cve": "CVE-2026-145909",
-      "title": "CVE-2026-145909",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't replay handle reopens inside SMB2_open()\n\ncifs_reopen_file_retry() reopens a read's or write's handle with backoff,\nper the hard and retrans mount options, giving up on umount -f.  It calls\ncifs_reopen_file() -> SMB2_open(), which replays replayable errors on its\nown, also per hard and retrans.  So each reopen is retried at both\nlayers: up to (retrans + 1)^2 opens on a soft mount, and, on a hard\nmount, forever inside SMB2_open() without ever returning to\ncifs_reopen_file_retry() to notice umount -f - a worker doing writeback\nthen can't be stopped.\n\nHave cifs_reopen_file_retry() tell SMB2_open() not to replay, so these\nreopens are bounded and stopped only by cifs_reopen_file_retry().  Other\ncallers of cifs_reopen_file() keep SMB2_open()'s replay; SMB1 opens are\nunchanged.\n\nA reopen reconnects the durab",
-      "published": "2026-12-07T02:18:56.353",
-      "last_modified": "2026-12-07T02:18:56.353",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145909"
-    },
-    {
-      "cve": "CVE-2026-145908",
-      "title": "CVE-2026-145908",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nw1: w1_therm: lock the list of slaves for the bulk read\n\nThe callbacks of the file therm_bulk_read walk the list of the slaves of\nthe master, trigger_bulk_read() three times and therm_bulk_read_show()\nonce, without the list_mutex which protects it.  In the meantime the\nthread of the master may find out that a sensor has gone:\n\n  write to therm_bulk_read              w1_process()\n  trigger_bulk_read()                     w1_slave_detach()\n    list_for_each_entry(sl, ...)            w1_unref_slave()\n      bulk_read_slave(sl)                     list_del()\n                                              w1_therm_remove_slave()\n                                                kfree(sl->family_data)\n                                              kfree(sl)\n      SLAVE_CONVERT_TRIGGERED(sl) = 1\n\nThe walk reads, and writes to, memo",
-      "published": "2026-12-07T02:18:56.233",
-      "last_modified": "2026-12-07T02:18:56.233",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145908"
-    },
-    {
-      "cve": "CVE-2026-145907",
-      "title": "CVE-2026-145907",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirmware: arm_scmi: imx: Track copied syslog words\n\nThe MISC syslog iterator records the number of returned words plus\nfirmware-reported remaining words in the caller's size output.\n\nThe debugfs consumer uses that value to dump its fixed-size buffer. A\nmalformed or inconsistent response can therefore make it read beyond\nthe copied data and allocation.\n\nReturn the accumulated number of words copied into the caller's buffer\ninstead. The generic iterator bounds this count to the initial buffer\ncapacity before processing each response.",
-      "published": "2026-12-07T02:18:56.130",
-      "last_modified": "2026-12-07T02:18:56.130",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145907"
-    },
-    {
-      "cve": "CVE-2026-145906",
-      "title": "CVE-2026-145906",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirmware: arm_scmi: imx: Validate MISC control response size\n\nscmi_imx_misc_ctrl_get() uses @num to report the number of\nvalues returned by firmware, but it did not retain the caller's value\nas the capacity of @val.\n\nA response with more values than the caller allocated was copied into\n@val unchecked. For example, the MQS regmap callback supplies storage\nfor one value. Retain the input capacity and reject responses exceeding\nit before copying, then update @num only after a successful copy.\n\nDocument the in/out @num contract of the exported helper.",
-      "published": "2026-12-07T02:18:56.013",
-      "last_modified": "2026-12-07T02:18:56.013",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145906"
-    },
-    {
-      "cve": "CVE-2026-145905",
-      "title": "CVE-2026-145905",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirmware: arm_scmi: Unregister notifier on enable failure\n\nscmi_notifier_register() adds the caller's notifier block before\nenabling the corresponding event at the platform.\n\nIf enablement fails, the caller receives an error and can free its\nnotifier block. A concurrent registration can retain and later enable\nthe handler, leaving the failed caller's block in its notification\nchain. Event delivery can then dereference the freed block.\n\nRemove the notifier block before dropping the handler reference when\nevent enablement fails.",
-      "published": "2026-12-07T02:18:55.900",
-      "last_modified": "2026-12-07T02:18:55.900",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145905"
-    },
-    {
-      "cve": "CVE-2026-145904",
-      "title": "CVE-2026-145904",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemory: tegra: Shut down Tegra210 EMC timers before teardown\n\nThe training and refresh timers can outlive the EMC state on removal\nor probe failure after clock attachment, causing use-after-free.\n\nShut down both timers before detaching the clock provider and releasing\nthe timing tables to wait for callbacks and prevent rearming. Initialize\nthem before clock attachment, since set_rate() can start training.",
-      "published": "2026-12-07T02:18:55.783",
-      "last_modified": "2026-12-07T02:18:55.783",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145904"
-    },
-    {
-      "cve": "CVE-2026-145903",
-      "title": "CVE-2026-145903",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nirqchip/gic-v4: Clear the domain and fwnode pointers after freeing them\n\nThe GICv4 allocation and teardown paths free their irq domains and\nfwnodes but leave the pointers set, and the allocation error paths test\nthose pointers before removing them. struct its_vm and struct its_vpe\nare embedded in KVM's per-VM and per-vCPU state, so nothing re-zeroes\nthem between two attempts, and an error path taken after an earlier one\nalready freed the domain calls irq_domain_remove() on freed memory.\n\nReaching this takes two allocation failures, one to leave the stale\npointer behind and one to send the next attempt down the error path.",
-      "published": "2026-12-07T02:18:55.670",
-      "last_modified": "2026-12-07T02:18:55.670",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145903"
-    },
-    {
-      "cve": "CVE-2026-145902",
-      "title": "CVE-2026-145902",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nirqchip/gic-v4: Unwind what its_alloc_vcpu_irqs() allocated on failure\n\nA failure in the its_alloc_vcpu_sgis() loop leaves behind both the SGI\ndomains created for the vPEs below the failing index and the vPE irqs\nallocated before the loop, since irq_domain_remove() frees neither. Each\nleaked vPE takes its ITS state with it, a vpe_id and an LPI pending\ntable.\n\nFree both from a second label before the existing unwind. With the\nfreed pointers now cleared, its_free_sgi_irqs() can skip a vPE with no\nSGI domain and be reused there. The check has to precede the lookup:\nirq_find_mapping(NULL, 0) falls back to irq_default_domain, and the\nlive irq it returns would then be freed.",
-      "published": "2026-12-07T02:18:55.557",
-      "last_modified": "2026-12-07T02:18:55.557",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145902"
-    },
-    {
-      "cve": "CVE-2026-145901",
-      "title": "CVE-2026-145901",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix reset_control leak when put after controller unregister\n\nAfter commit 8c91302a29bc (\"reset: protect struct reset_control with its\nown mutex\"), reset_control_put_internal() returns early if `rcdev` is\nNULL.\n\nWhen a reset controller is unregistered while consumers still hold\nreset_control handles, reset_controller_unregister() sets `rstc->rcdev`\nto NULL.  When consumers later release their handles via\nreset_control_put(), the early return skips kref_put(), resulting in\nleaking resources.\n\nCall kref_put() in reset_control_put_internal() even if `rcdev` is NULL.",
-      "published": "2026-12-07T02:18:55.460",
-      "last_modified": "2026-12-07T02:18:55.460",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145901"
-    },
-    {
-      "cve": "CVE-2026-145900",
-      "title": "CVE-2026-145900",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix circular locking dependency in reset_controller_unregister()\n\nreset_control_acquire() and reset_control_put_internal() acquire\n`rcdev->lock` inside the `rstc->srcu` read-side critical section\n(`rstc->srcu` -> `rcdev->lock`).\n\nHowever, reset_controller_unregister() holds `rcdev->lock` while calling\nsynchronize_srcu(&rstc->srcu) (`rcdev->lock` -> `rstc->srcu`), causing a\nlockdep circular locking dependency warning and a potential ABBA\ndeadlock.\n\nRun synchronize_srcu() outside `rcdev->lock`.",
-      "published": "2026-12-07T02:18:55.363",
-      "last_modified": "2026-12-07T02:18:55.363",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145900"
-    },
-    {
-      "cve": "CVE-2026-145899",
-      "title": "CVE-2026-145899",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/msm/gem: Fix VM_BIND range check\n\nUse size_add() to guard against overflow.\n\nPatchwork: https://patchwork.freedesktop.org/patch/765329/",
-      "published": "2026-12-07T02:18:55.263",
-      "last_modified": "2026-12-07T02:18:55.263",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145899"
-    },
-    {
-      "cve": "CVE-2026-145898",
-      "title": "CVE-2026-145898",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/msm/gem: Disallow nr_bos for VM_BIND contexts\n\nIf using VM_BIND, it is invalid to attach BOs to a GEM_SUBMIT ioctl.\nOnly the VM_BIND ioctl should be used for binding objects.\n\nPatchwork: https://patchwork.freedesktop.org/patch/765330/",
-      "published": "2026-12-07T02:18:55.153",
-      "last_modified": "2026-12-07T02:18:55.153",
-      "cvss": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145898"
     }
   ],
-  "total_results": 1331,
+  "total_results": 1455,
   "truncated": true,
   "selection": "latest_published",
-  "start_index": 1131
+  "start_index": 1255
 }
