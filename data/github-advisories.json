@@ -1,38 +1,173 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-07T11:41:26+00:00",
+  "fetched_at": "2026-12-08T08:41:56+00:00",
   "window_days": 3,
-  "window_start": "2026-12-05",
-  "window_end": "2026-12-07",
-  "count": 3,
+  "window_start": "2026-12-06",
+  "window_end": "2026-12-08",
+  "count": 18,
   "items": [
     {
-      "cve": "CVE-2026-140229",
-      "ghsa": "GHSA-9239-v992-p74f",
-      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
-      "description": "### Summary\n\nThe `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings.\n\n### Details\n\nThe check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk` — by then that input chunk's entire inflated output is resident:\n\n```ts\n// src/parse.ts:550-555\nthis[UNZIP].on('data', chunk => {\n  if (this[CHECKDECOMPRESSIONRATIO](chunk)) {\n    this[CONSUMECHUNK](chunk)\n  }\n})\n```\n\nCompressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget be",
-      "severity": "high",
-      "published": "2026-12-05T00:16:01+00:00",
-      "link": "https://github.com/advisories/GHSA-9239-v992-p74f"
-    },
-    {
-      "cve": "CVE-2026-145366",
-      "ghsa": "GHSA-jjv7-h974-mjch",
-      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
-      "description": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry.\n\nThe signer authorizes only the real identity, the issuer copies the whole SAN into the leaf, and istiod's client-certificate authenticator (CA gRPC server and XDS mTLS) then acts on the extra one",
-      "severity": "high",
-      "published": "2026-12-04T23:01:14+00:00",
-      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch"
-    },
-    {
-      "cve": "CVE-2026-145367",
-      "ghsa": "GHSA-2crx-44xc-8wq7",
-      "title": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
-      "description": "### Summary\n\nIn ambient mode, `istiod` does not correctly convert the `trustDomains` and `notTrustDomains` source fields, or the `source.trustDomain` condition, of an `AuthorizationPolicy` into the policy that ztunnel enforces. As a result, a `DENY` rule that relies on them can have no effect, and an `ALLOW` rule that combines them with other source fields can admit callers that it is meant to exclude. Sidecars and waypoint proxies enforce these restrictions.\n\n### Details\n\n`handleRule` in [`pilot/pkg/serviceregistry/ambient/authorization.go`](https://github.com/istio/istio/blob/1.32.0/pilot/pkg/serviceregistry/ambient/authorization.go#L612-L621) converts `AuthorizationPolicy` rules for ztunnel. It builds each source match from IP blocks, namespaces, service accounts and principals. It never reads `trustDomains` or `notTrustDomains`. The intended behavior is to match them against the trus",
+      "cve": "CVE-2026-97379",
+      "ghsa": "GHSA-m823-94r5-rmmj",
+      "title": "Dragonfly: Content-Disposition CRLF Header Injection",
+      "description": "### Impact\nMalicious users could potentially upload files with filenames containing `\\r\\n` characters. If Dragonfly happens to be running in a server that is not checking/sanitizing headers for CRLF characters then it could be used to inject new headers, given that responses from Dragonfly include the header `Content-Disposition: filename=\"FILENAME\"`.\nModern Ruby web servers do tend to sanitize or check for these characters but depending on the library used it's not a given.\n\n### Patches\nPatch release with fix is v1.4.2\n\n### Workarounds\nUsers can ensure it doesn't happen if they haven't upgraded by using a web server that disallows headers containing \\r and \\n characters.\n\n### References\n[RFC7230](https://datatracker.ietf.org/doc/html/rfc7230) lays out the guidelines for HTTP headers and how they should not contain CRLF characters.",
       "severity": "medium",
-      "published": "2026-12-04T23:00:04+00:00",
-      "link": "https://github.com/advisories/GHSA-2crx-44xc-8wq7"
+      "published": "2026-12-07T23:00:49+00:00",
+      "link": "https://github.com/advisories/GHSA-m823-94r5-rmmj"
+    },
+    {
+      "cve": "CVE-2026-84991",
+      "ghsa": "GHSA-647v-fx48-f595",
+      "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+      "description": "### Summary\nThe `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required.\n\n### Details\nThe vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`:\n\n```ts\nasync function parseBody(readable: Readable) {\n    const chunks = [];\n\n    for await (const chunk of readable) {\n        chunks.push(typeof chunk === \"string\" ? Buffer.from(chunk) : chunk);\n    }\n\n    return Buffer.concat(chunks).toString(\"utf-8\");\n}\n```\n\nThe function accumulates every incoming chunk into a `chunks[]` array with no byte counter or uppe",
+      "severity": "high",
+      "published": "2026-12-07T22:59:37+00:00",
+      "link": "https://github.com/advisories/GHSA-647v-fx48-f595"
+    },
+    {
+      "cve": "CVE-2026-85281",
+      "ghsa": "GHSA-5r4m-2pw8-7gvw",
+      "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+      "description": "## Summary\n\nexpress-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass.\n\n## Affected component / versions\n\n- Package: `express-restify-mongoose` (npm)\n- Affected versions: all versions through latest (tested against 8.x)\n- Vulnerable files:\n  - `src/getQuerySchema.ts` (accepts arbitrary query objects)\n  - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering)\n\n## Details\n\n### Root cause (CWE-943, CWE-94)\n\n`src/getQuerySchema.ts` line ~79:\n```typescript\nconst QuerySchema = z\n  .preprocess((value) => {\n    if (!allowRegex && `${va",
+      "severity": "high",
+      "published": "2026-12-07T22:58:45+00:00",
+      "link": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw"
+    },
+    {
+      "cve": "CVE-2026-81492",
+      "ghsa": "GHSA-4h7c-rcfg-mqmw",
+      "title": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
+      "description": "### Summary\n`GetNationalSignificantNumber()` allocates a byte slice whose length is taken directly from the `number_of_leading_zeros` field of the `PhoneNumber` protobuf message, with no upper bound. This function is called transitively by `Format`, `FormatByPattern`, `IsValidNumber`, `GetNumberType`, `GetRegionCodeForNumber`, `IsPossibleNumber`, `GetTimezonesForNumber` and others. An application that receives a `*phonenumbers.PhoneNumber` from an untrusted source (gRPC, protobuf/JSON on a message queue, etc.) and then formats or validates it can be driven to allocate up to ~2 GiB per call from a ~15-byte wire message, causing out-of-memory denial of service.\n\n### Details\n**Affected versions:** `<= v1.8.0` and `>= 2.0.0, < 2.0.4`\n\nRoot cause is in `phonenumberutil.go` (named `phonenumbers.go` prior to v1.8.0), function `GetNationalSignificantNumber`, lines 1494–1506 in v1.8.0:\n\n```go\nfun",
+      "severity": "medium",
+      "published": "2026-12-07T22:57:50+00:00",
+      "link": "https://github.com/advisories/GHSA-4h7c-rcfg-mqmw"
+    },
+    {
+      "cve": "CVE-2026-81193",
+      "ghsa": "GHSA-374v-j3m9-frpm",
+      "title": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "description": "### Summary\n`phonenumbers.Parse()` panics with `slice bounds out of range` when given an RFC3966-style string in which the literal `tel:` appears *after* the `;phone-context=` parameter. `buildNationalNumberForParsing` locates the two markers with independent `strings.Index` calls and then slices `input[idx(\"tel:\")+4 : idx(\";phone-context=\")]` without checking their relative order, so a start index greater than the end index crashes the goroutine. Because `Parse()` is the library's primary entry point for raw user-supplied strings, any handler that calls it on untrusted input without a `recover()` can be terminated by a single ~25-byte request.\n\n### Details\n**Affected versions:** `<= v1.8.0` and `>= 2.0.0, < 2.0.4`\n\nRoot cause is in `phonenumberutil.go` (named `phonenumbers.go` prior to v1.8.0), function `buildNationalNumberForParsing`, lines 2839–2864 in v1.8.0:\n\n```go\nindexOfPhoneConte",
+      "severity": "high",
+      "published": "2026-12-07T22:56:46+00:00",
+      "link": "https://github.com/advisories/GHSA-374v-j3m9-frpm"
+    },
+    {
+      "cve": "CVE-2026-77284",
+      "ghsa": "GHSA-c57w-9q2x-54pc",
+      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+      "description": "### Impact\nMorgan's `mirror` command trusts the `filename` and `url` fields returned by a\npackage index without validation. A malicious or compromised index — or a\nnetwork attacker able to tamper with index responses — can supply a filename\ncontaining path separators or `..`, or a non-HTTP download URL, causing Morgan\nto write attacker-controlled content to arbitrary locations outside the index\ndirectory.\n\nWhen mirroring, Morgan reads the PEP 691 Simple API JSON from the configured\nindex and, for each file, builds a destination path by joining the index path,\nthe package name, and the index-supplied filename:\n\n```python\nfilepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"])\n```\n\nThe filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz`\nsurvives `packaging`'s sdist/wheel filename parsing and directs the subsequent\ndownload to write outside th",
+      "severity": "high",
+      "published": "2026-12-07T22:55:38+00:00",
+      "link": "https://github.com/advisories/GHSA-c57w-9q2x-54pc"
+    },
+    {
+      "cve": "CVE-2026-63008",
+      "ghsa": "GHSA-9cxw-hp3c-637x",
+      "title": "Kimai: DQL Injection via unsanitized search term meta-field name in SearchHelper",
+      "description": "### Summary\n\nThe `SearchHelper` class in Kimai interpolates user-controlled meta-field names from search terms directly into DQL (Doctrine Query Language) queries without sanitization. When a search term is formatted as `FIELDNAME:VALUE`, the `FIELDNAME` portion is parsed by `SearchTermPart` and used as-is to construct DQL subquery aliases via string concatenation in `sprintf()`.\n\n### Details\n\n**Affected file:** `src/Repository/Search/SearchHelper.php`\n\nThe vulnerable code constructs a DQL subquery using unsanitized user input:\n\n`$metaName` is obtained from `SearchTermPart::getField()` which returns raw user input (everything before the `:` in a search term, split by spaces). No validation ensures the value is a valid DQL identifier.\n\n### PoC\n\n_A PoC was provided, but removed for security reasons._\n\n### Impact\n\n1. **Denial of Service** — Any authenticated user can cause errors (log entri",
+      "severity": "medium",
+      "published": "2026-12-07T22:55:11+00:00",
+      "link": "https://github.com/advisories/GHSA-9cxw-hp3c-637x"
+    },
+    {
+      "cve": "CVE-2026-62970",
+      "ghsa": "GHSA-x88r-fhx7-52h6",
+      "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
+      "description": "### Summary\nThe management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1/users/{user_id}/access` authenticate via `_extract_basic_auth`, which validates **only that the Basic-auth username equals the `{user_id}` path segment — the password is never checked**. An attacker who knows a victim's username (not a secret) sends `Authorization: Basic base64(\"victim:ANYTHING\")` and can: **rewrite the victim's stored MCP app-password scopes** (grant `files.write`/`contacts.write`/… to escalate, or strip them to deny the victim access), and **read the victim's provisioned scopes, loginName and metadata**.\n\nThe real credential validator `_validate_nextcloud_credentials` (an OCS auth round-trip) exists and is used by `provision_app_password` / `delete_app_password` — but is **not** called by these handlers. The asymmetry proves the omission is a bug, not by-design.\n\n### Affected\n`",
+      "severity": "high",
+      "published": "2026-12-07T22:54:18+00:00",
+      "link": "https://github.com/advisories/GHSA-x88r-fhx7-52h6"
+    },
+    {
+      "cve": "CVE-2026-64854",
+      "ghsa": "GHSA-h9jm-vfr6-ppcp",
+      "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "description": "### Summary\n\nA pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges.\n\n### Details\n\nWhen versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` flags), `LdapIAMService.buildSearchFilter()` interpolates the request's access-key-id directly into an LDAP search filter with no escaping:\n\n```go\n// auth/iam_ldap.go (buildSearchFilter)\nsearchFilter.WriteString(fmt.Sprintf(\"(%v=%v)\", ld.accessAtr, access))\n...\nreturn fmt.Sprintf(\"(&%v)\", searchFilter.String())\n```\nhttps://github.com/versity/versitygw/blob/aa52aa08d712/auth/iam_ldap.go#L159-L168\n\n`ldap.EscapeFilter()` is never called anywhere in the codebase.\n\nThe `access` value is taken from the",
+      "severity": "critical",
+      "published": "2026-12-07T22:48:48+00:00",
+      "link": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+    },
+    {
+      "cve": "CVE-2026-64853",
+      "ghsa": "GHSA-4j3m-92w4-89g3",
+      "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+      "description": "## Summary\n\nversitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.ValidateCopySource`) but the POSIX/ScoutFS storage backend re-parses the very same header with a *different* parser (`backend.ParseCopySource`) before joining it onto the on-disk path. The two parsers disagree about where the object key ends versus where the `?versionId=` query suffix begins: the validator URL-decodes the header *first* and then splits on a decoded `?versionId=`, whereas the backend splits on a *raw* (pre-decode) `?versionId=` and then decodes. By percent-encoding the `?versionId=` separator (`%3FversionId%3D`), an attacker makes the validator believe the object key is a short benign string (e.g. `safe`) — so the `IsObjectNameValid` traversal check passes — while the backend folds the entire decoded remainder, including `../` sequences, back into the object key. `backend.posix.CopyObje",
+      "severity": "high",
+      "published": "2026-12-07T22:42:44+00:00",
+      "link": "https://github.com/advisories/GHSA-4j3m-92w4-89g3"
+    },
+    {
+      "cve": "CVE-2026-62375",
+      "ghsa": "GHSA-q4wx-wj4j-4657",
+      "title": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+      "description": "## Summary\n\nA VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clamping it to the actual list size. A single crafted search request drives either a multi-gigabyte allocation (`OutOfMemoryError`) or, by overflowing the `int` sum to a negative value, a `NegativeArraySizeException` — faulting the backend search handler.\n\n## Impact\n\nA single VLV search request causes server-side memory exhaustion / request-handler disruption — a denial of service of the directory server. No confidentiality or integrity impact.\n\n## Reachability\n\nThe unclamped allocation exists in both the VLV-index path (`VLVIndex.readRange`) and the **default in-memory sort path** (`EntryContaine",
+      "severity": "high",
+      "published": "2026-12-07T22:41:50+00:00",
+      "link": "https://github.com/advisories/GHSA-q4wx-wj4j-4657"
+    },
+    {
+      "cve": "CVE-2026-62373",
+      "ghsa": "GHSA-qj63-3vrg-vcfx",
+      "title": "OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter",
+      "description": "## Summary\n\nThe CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX authentication credentials only (`jmx.remote.rmi.server.credentials.filter.pattern`). No connector-wide `jmx.remote.rmi.server.serial.filter.pattern` and no JVM-wide `jdk.serialFilter` are configured. As a result, once a client authenticates, the arguments of MBean operations (the `Object[] params` of `invoke()`) are unmarshalled by the JMX/RMI server with no serial filter at all.\n\n## Impact\n\nAn authenticated directory user holding the `JMX_READ` privilege, on a deployment where the JMX connection handler is enabled, can drive native Java deserialization of arbitrary object graphs through MBean operation arguments. With a suitable gadget on the server classpath this can lead to RCE; absent a gadget it is still an unrestricted-deserialization sink (DoS via resource-exhausting graphs). It is the post-au",
+      "severity": "medium",
+      "published": "2026-12-07T22:41:25+00:00",
+      "link": "https://github.com/advisories/GHSA-qj63-3vrg-vcfx"
+    },
+    {
+      "cve": "CVE-2026-77304",
+      "ghsa": "GHSA-fpxw-qr53-pxfp",
+      "title": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
+      "description": "### Impact\n\n`llm-council-core`'s `verify()` assembles a prompt from file contents read out of a git snapshot and sends it to the configured third-party LLM provider(s) (OpenRouter, Anthropic, OpenAI, …). Two independent defects caused **committed credential files to be included in that prompt**, and therefore transmitted off-machine (CWE-200).\n\n**1. `target_paths=None` bypassed all filtering (#543).** The text/garbage filters ran only when a caller passed an explicit `target_paths`. With `target_paths` omitted — the **default** at both `run_verification()` and the MCP `verify` tool — the pipeline ran `git diff-tree --name-only` and passed the result straight to the file fetcher: no text check, no garbage check, no warning. **Any commit that merely touched a `.env` transmitted its full contents**, along with binary blobs and lockfiles.\n\n**2. Credential files on the text allowlist (#540).*",
+      "severity": "medium",
+      "published": "2026-12-07T22:40:50+00:00",
+      "link": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp"
+    },
+    {
+      "cve": "CVE-2026-59972",
+      "ghsa": "GHSA-2756-j7rr-9464",
+      "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "description": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory.\n\nAlthough CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix.\n\nFor example:\n\n* Extraction directory: `/tmp/dest`\n* Malicious archive entry: `../dest-evil/escaped.txt`\n\nThis results in a file being written to:\n\n```text\n/tmp/dest-evil/escaped.txt\n```\n\nwhich is outside the intended extraction root.\n\n## Affected Versions\n\n* All versions up to and including `0.12.3`\n* No patched version currently available\n\n## Vulnerability Type\n\n* CWE-22: Improper Limitation of a Pathname to a Restricted Director",
+      "severity": "high",
+      "published": "2026-12-07T22:12:24+00:00",
+      "link": "https://github.com/advisories/GHSA-2756-j7rr-9464"
+    },
+    {
+      "cve": "CVE-2026-115875",
+      "ghsa": "GHSA-grm3-hcqf-hm28",
+      "title": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "description": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges.\n\n### Impact\n\nThe knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory — anywhere the server process is able to write.\n\nAffected endpoints — the document create and replace routes under `/knowledge/documents`, on whichever API prefix a given release serves (`/api/v1` in all affected versions, `/api/v2` additionally from 1.2.0):\n\n- `POST /knowledge/documents`\n- `PUT /knowledge/documents/{doc_id}`\n\nThe trigger is the filename itself, so an installation is affected whenever it ingests documents from a source it does not control.\n\n### Affected versions\n\nVersion numbers ref",
+      "severity": "high",
+      "published": "2026-12-07T20:17:25+00:00",
+      "link": "https://github.com/advisories/GHSA-grm3-hcqf-hm28"
+    },
+    {
+      "cve": "CVE-2026-104088",
+      "ghsa": "GHSA-rh46-vc3j-w2w3",
+      "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "description": "### Impact\n\nOpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would result in token issues when handled as a login request. While these operations would by default not specify policies, identity entity resolution would still occur, potentially leading to attached policies on this token. All existing community-maintained plugins did not perform policy resolution on any internal operations and thus token scope would be limited.\n\n### Patches\n\nThis has been patched in v2.6.2.\n\n### Credits\n\nGia Bui (@yabeow) from Calif.io reported the inline auth problem and expanded impact was disclosed by @cipherboy.",
+      "severity": "critical",
+      "published": "2026-12-07T20:15:04+00:00",
+      "link": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3"
+    },
+    {
+      "cve": "CVE-2026-140119",
+      "ghsa": "GHSA-5qxq-cgm8-6j7r",
+      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "description": "## Summary\n\nnode-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a c",
+      "severity": "high",
+      "published": "2026-12-07T15:34:40+00:00",
+      "link": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
+    },
+    {
+      "cve": "CVE-2026-140118",
+      "ghsa": "GHSA-343g-5v7x-x325",
+      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "description": "## Summary\n`tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts).\n\n## Root Cause\nThe CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `e",
+      "severity": "high",
+      "published": "2026-12-07T15:34:18+00:00",
+      "link": "https://github.com/advisories/GHSA-343g-5v7x-x325"
     }
   ]
 }
