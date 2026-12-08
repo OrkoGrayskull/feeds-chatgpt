@@ -1,12 +1,84 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-08T13:21:43+00:00",
+  "fetched_at": "2026-12-08T17:06:01+00:00",
   "window_days": 3,
   "window_start": "2026-12-06",
   "window_end": "2026-12-08",
-  "count": 18,
+  "count": 26,
   "items": [
+    {
+      "cve": null,
+      "ghsa": "GHSA-pmhq-qp9h-4gr9",
+      "title": "d9: Directus incorrectly handles `_in` filter",
+      "description": "> Port of upstream [GHSA-hxgm-ghmv-xjjm](https://github.com/advisories/GHSA-hxgm-ghmv-xjjm) (CVE-2024-39701). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #416, released in `@wbce-d9/utils` 10.0.4, `@wbce-d9/api` 12.6.0, `@wbce-d9/directus9` 12.0.20.\n\n### Summary\nDirectus >=9.23.0, <=v10.5.3 improperly handles _in, _nin operators.\nIt evaluates empty arrays as valid so expressions like {\"role\": {\"_in\": $CURRENT_USER.some_field}} would evaluate to true allowing the request to pass.\n\n### Details\nThis results in Broken Access Control because the rule fails to do what it was intended to do: Pass rule if **field** matches any of the **values**. ref: https://docs.directus.io/reference/filter-rules.html#filter-operators\nIn my example this would translate to \"Pass rule if **<collection>.role** matches any of **[]**\". Which should fail. This instead passes in Directus <= v10.5.3",
+      "severity": "medium",
+      "published": "2026-12-08T16:48:32+00:00",
+      "link": "https://github.com/advisories/GHSA-pmhq-qp9h-4gr9"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-qmqf-6vxq-c7f4",
+      "title": "d9: Unauthenticated open redirect via unvalidated SAML `RelayState` in the ACS endpoint",
+      "description": "## Description\n\n### Summary\nThe SAML assertion consumer service (ACS) endpoint uses the attacker-supplied `RelayState` value as an HTTP redirect target without any validation, on both the success and the error path. The error path is reachable without a valid SAML assertion, so an unauthenticated attacker can turn `POST /auth/login/<provider>/acs` into an open redirect to an arbitrary external domain. This is a trusted-domain phishing primitive.\n\n### Details\nFile `api/src/auth/drivers/saml.ts`:\n- Line 173: `const relayState: string | undefined = req.body?.RelayState;` is taken\n  directly from the request body.\n- Line 199 (success path): `return res.redirect(relayState);` after setting the\n  access and refresh cookies.\n- Line 213 (error path): `return res.redirect(`${relayState.split('?')[0]}?reason=${reason}`);`\n  This path is entered whenever `sp.parseLoginResponse` fails, which does no",
+      "severity": "medium",
+      "published": "2026-12-08T16:41:59+00:00",
+      "link": "https://github.com/advisories/GHSA-qmqf-6vxq-c7f4"
+    },
+    {
+      "cve": "CVE-2026-108391",
+      "ghsa": "GHSA-7fcv-4hr6-54fw",
+      "title": "Mobile Next: HTTP server mode is reachable from the network without authentication",
+      "description": "## Summary\n\nWhen mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device.\n\nSSE mode was opt-in via `--port`; the default stdio transport was not affected.\n\n## Details\n\n`app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist.\n\n```typescript\napp.listen(port, () => {\n    error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`);\n});\n```\n\n## PoC\n\n```bash\n# mobile-mcp started with: npx @mobilenext/mobile-mcp -",
+      "severity": "high",
+      "published": "2026-12-08T16:32:18+00:00",
+      "link": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-xhgj-x4mj-6c93",
+      "title": "d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop",
+      "description": "### Summary\nThe URL import feature validates the target IP against a deny list before fetching. The\nDNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket\nIP is re-checked. However the default deny list only contains `0.0.0.0` and\n`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable out of the box, there\nis no allowlist, and no redirect limit is configured. An authenticated user with import\npermission can reach internal services and read their responses (full-read SSRF).\n\n### Details\n- `api/src/services/files.ts:274-278`: `importOne` fetches the user URL via axios.\n- `api/src/request/request-interceptor.ts:16-28`: resolves the hostname and calls\n  `validateIP` before the request.\n- `api/src/request/response-interceptor.ts:5`: re-validates the real\n  `config.request.socket.remoteAddress` (this is what defeats the CVE-2023-26492\n  rebinding vec",
+      "severity": "medium",
+      "published": "2026-12-08T16:31:50+00:00",
+      "link": "https://github.com/advisories/GHSA-xhgj-x4mj-6c93"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-f42p-ffpq-jh5c",
+      "title": "d9: `isRedirectAllowedOnLogin` bypass caused when backslash-prefixed targets are treated as relative; port is ignored in the PUBLIC_URL check",
+      "description": "### Summary\nThe central login redirect validator only rejects targets starting with `//`. Targets using a backslash (`/\\evil.example`, `\\/evil.example`) are neither parseable as a URL nor start with `//`, so they are accepted as relative. Browsers normalize backslashes to slashes for special schemes, turning such a `Location` into a protocol-relative authority, i.e. an open redirect. Additionally the PUBLIC_URL comparison ignores the port. This validator is the only redirect guard on the SSO start routes, so the bypass propagates to them.\n\n### Details\nFile `api/src/utils/is-redirect-allowed-on-login.ts`:\n- Lines 23-31: for values that do not parse as a `URL`, only `startsWith('//')` is\n  checked; everything else is treated as an allowed relative path. Backslash variants\n  are not caught, and no test covers them\n  (`api/src/utils/is-redirect-allowed-on-login.test.ts` covers only `//exampl",
+      "severity": "medium",
+      "published": "2026-12-08T16:13:11+00:00",
+      "link": "https://github.com/advisories/GHSA-f42p-ffpq-jh5c"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-qvr7-q37g-v896",
+      "title": "d9: Directus Has a Missing Cross-Origin Opener Policy",
+      "description": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11.\n\n## Summary\n\nDirectus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord).\n\n## Impact\n\nA successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the ",
+      "severity": "high",
+      "published": "2026-12-08T16:04:06+00:00",
+      "link": "https://github.com/advisories/GHSA-qvr7-q37g-v896"
+    },
+    {
+      "cve": "CVE-2026-145478",
+      "ghsa": "GHSA-qchf-7rv9-8wmm",
+      "title": "d9: OpenID login's arbitrary query parameters override `redirect_uri`, `state`, `nonce` and `code_challenge`",
+      "description": "### Summary\nThe OpenID login handler forwards every request query parameter (except `prompt` and `redirect`) into the authorization URL, and merges them after the security parameters. An attacker-supplied `redirect_uri` therefore overrides the server-set one. Depending on the identity provider's redirect-URI validation, this can lead to authorization code theft and account takeover.\n\n### Details\nFile `api/src/auth/drivers/openid.ts`:\n- Lines 215-221: all query params except `prompt`/`redirect` are collected into\n  `additionalParams` and passed to `provider.generateAuthUrl(codeVerifier, prompt, additionalParams)`.\n- Lines 110-121: `generateAuthUrl` builds the params object as\n  `{ ...paramsConfig, code_challenge, code_challenge_method, state, nonce, redirect_uri, ...additionalParams }`.\n  Because `...additionalParams` is spread **after** `redirect_uri`, `state`, `nonce` and\n  `code_challe",
+      "severity": "medium",
+      "published": "2026-12-08T16:03:22+00:00",
+      "link": "https://github.com/advisories/GHSA-qchf-7rv9-8wmm"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-2mh4-2jfx-3h7r",
+      "title": "d9: Response cache key omits role and share scope; anonymous, share and public-role requests can share cached responses",
+      "description": "### Summary\nThe response cache key is derived only from version, user, path and query. Share-token requests leave `user` as `null`, so anonymous requests, share-session requests and all public-role requests collapse onto the same cache key. With caching enabled, a response generated for one context can be served to another, disclosing data across trust boundaries.\n\n### Details\n- `api/src/utils/get-cache-key.ts:12`: the hashed object is `{ version, user, path, query }`.\n  There is no `role` and no share scope in the key.\n- `api/src/middleware/authenticate.ts` (JWT/share path): for share tokens, `user` is not\n  set (remains `null`), because `req.accountability.user` is only populated when\n  `payload.id` exists. Different roles and share scopes therefore hash to the same key\n  when the user id is null.\n- `api/src/middleware/cache.ts:22-51`: serves cached responses keyed by the above.\n\n### P",
+      "severity": "medium",
+      "published": "2026-12-08T16:03:02+00:00",
+      "link": "https://github.com/advisories/GHSA-2mh4-2jfx-3h7r"
+    },
     {
       "cve": "CVE-2026-97379",
       "ghsa": "GHSA-m823-94r5-rmmj",
