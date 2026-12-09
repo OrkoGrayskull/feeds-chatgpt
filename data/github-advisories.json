@@ -1,12 +1,21 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-09T08:01:53+00:00",
+  "fetched_at": "2026-12-09T19:19:57+00:00",
   "window_days": 3,
   "window_start": "2026-12-07",
   "window_end": "2026-12-09",
-  "count": 62,
+  "count": 63,
   "items": [
+    {
+      "cve": "CVE-2026-80092",
+      "ghsa": "GHSA-699m-v2jh-245p",
+      "title": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "description": "### Impact\n\nThis update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.\n\nApplications using the affected sign-in and downstream API flow should upgrade. The potential impact depends on the application's functionality, the downstream APIs it calls, and the delegated permissions available to signed-in users.\n\nAPI-only applications, applications using application-only credentials, and services that do not use this interactive web-application flow are not affected.\n\n### Patches\n\nThe issue is fixed in `Microsoft.Identity.Web` 3.16.0 and 4.16.1. Applications should upgrade to the fixed version for their supported major version, then rebuild and redeploy.\n\nThe update strengthens how signed-in user context is associated with delegated downstream API access. No application ",
+      "severity": "medium",
+      "published": "2026-12-09T19:11:13+00:00",
+      "link": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+    },
     {
       "cve": null,
       "ghsa": "GHSA-vwcw-r26r-22cc",
