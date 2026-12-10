@@ -1,12 +1,21 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-10T16:56:31+00:00",
+  "fetched_at": "2026-12-10T21:15:27+00:00",
   "window_days": 3,
   "window_start": "2026-12-08",
   "window_end": "2026-12-10",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-133296",
+      "ghsa": "GHSA-c5hg-8685-jpp7",
+      "title": "Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability",
+      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nKestrel request-body minimum data rate enforcement for HTTP/2 and HTTP/3 can be evaded by slow streams on a connection, allowing a denial of service.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/540\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Low\n- **Score:** 3.7 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C`\n- **Weakness:** CWE-400 (Uncontrolled Resource Consumption)\n\n## Affected Platforms\n\n- **Platforms:** Windows, Linux, macOS\n- **Architectures:** All\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and fixed package v",
+      "severity": "low",
+      "published": "2026-12-10T19:15:05+00:00",
+      "link": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+    },
     {
       "cve": "CVE-2026-133298",
       "ghsa": "GHSA-c35g-x539-955v",
@@ -897,15 +906,6 @@
       "severity": "medium",
       "published": "2026-12-08T20:24:29+00:00",
       "link": "https://github.com/advisories/GHSA-x6qc-fv74-f8r2"
-    },
-    {
-      "cve": "CVE-2026-82401",
-      "ghsa": "GHSA-2grc-qr7q-6m36",
-      "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
-      "description": "## Summary\n\nThe `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary <base> <head>` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file writes on the server by creating a pull request.\n\n## Details\n\n### Root Cause\n\n`git-module/repo_diff.go:163-173` constructs the diff command as:\n```go\ncmd := NewCommand(\"diff\", \"--full-index\", \"--binary\", base, head)\n```\n\nWhen `head = \"--output=/path/to/target\"`, git interprets it as the `--output` option, writing diff content to an attacker-specified path.\n\n### Data Flow\n\n1. Attacker pushes branch named `--output=/tmp/pwned` via: `git update-ref 'refs/heads/--output=/tmp/pwned' HEAD && git push origin 'refs/heads/--output=/tmp/pwned'`\n2. Attacker creates PR via compare URL: `/:owner/:repo/compare/main...--output=/tmp/pwned`\n3. ",
-      "severity": "critical",
-      "published": "2026-12-08T19:30:28+00:00",
-      "link": "https://github.com/advisories/GHSA-2grc-qr7q-6m36"
     }
   ]
 }
