@@ -1,12 +1,57 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-11T18:19:29+00:00",
+  "fetched_at": "2026-12-11T22:19:07+00:00",
   "window_days": 3,
   "window_start": "2026-12-09",
   "window_end": "2026-12-11",
   "count": 100,
   "items": [
+    {
+      "cve": "CVE-2026-97383",
+      "ghsa": "GHSA-fph3-ppxq-vg3g",
+      "title": "AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer",
+      "description": "### Vulnerabilities and Impacts\n- AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n- Vulnerability — auth token logged in plaintext in specific edge Cases during production (line 5929)\nCONFIRMED:\nprint(f'|| Authenticating agent: {agent_id} with token: {token}')\nlogger.info(f\"[==] Authenticating agent: {agent_id} with token: {token}\")\nBoth stdout AND log file contain the auth token in plaintext when the conditions matched during production, possible leftover of debugging process that only triggers in specific Scenarios, still worth noticing,\nAnyone with log access can extract valid tokens.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup vali",
+      "severity": "medium",
+      "published": "2026-12-11T22:19:03+00:00",
+      "link": "https://github.com/advisories/GHSA-fph3-ppxq-vg3g"
+    },
+    {
+      "cve": "CVE-2026-75515",
+      "ghsa": "GHSA-94v4-2fvf-ff8p",
+      "title": "async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation",
+      "description": "### Impact\n\nA malicious UPnP device on the local\nnetwork — or an attacker able to inject SSDP responses — can cause an\napplication using `async-upnp-client` to issue HTTP requests to arbitrary\ninternal or external hosts, including cloud-metadata endpoints\n(`169.254.169.254`), loopback services, and other internal systems.\n\nTwo weaknesses contribute:\n\n1. **Unvalidated service URLs (primary).** After fetching a device description\n   from a validated `LOCATION`, the library took the `controlURL`, `SCPDURL`,\n   and `eventSubURL` values from the description XML and resolved them with\n   `urljoin()`. Since `urljoin()` returns an absolute URL unchanged, a rogue\n   device could supply absolute URLs to any host, bypassing the `LOCATION`\n   validation entirely; the library would then fetch the SCPD and send SOAP\n   control/eventing requests to those URLs.\n2. **Weak discovery-location validation.**",
+      "severity": "low",
+      "published": "2026-12-11T22:17:09+00:00",
+      "link": "https://github.com/advisories/GHSA-94v4-2fvf-ff8p"
+    },
+    {
+      "cve": "CVE-2026-96635",
+      "ghsa": "GHSA-r2r4-v3vq-qv2g",
+      "title": "AdminNeo: X-Forwarded-Prefix open redirect",
+      "description": "## Summary\n\nAdminNeo's reverse-proxy support prepends the client-supplied `X-Forwarded-Prefix` header to `$_SERVER[\"REQUEST_URI\"]` on every request, with no configuration gate and no validation. Because `REQUEST_URI` always begins with `/`, an attacker header like `X-Forwarded-Prefix: https://evil.example` yields a fully attacker-controlled absolute URL that then flows into `Location:` redirects, the `Set-Cookie` path attribute, and self-referential links AdminNeo emits.\n\nOriginally reported by @Infinit3i in Adminer: https://github.com/vrana/adminer/security/advisories/GHSA-8478-xrj3-h9c2\n\n## Severity\n\nMedium. Authenticated open redirect (state-changing table/edit POSTs), plus unauthenticated control of the session-cookie `path` attribute and of self-referential URLs, from a single spoofable request header. The header is honored even when AdminNeo is not behind a reverse proxy.\n\n## Root ",
+      "severity": "medium",
+      "published": "2026-12-11T22:16:22+00:00",
+      "link": "https://github.com/advisories/GHSA-r2r4-v3vq-qv2g"
+    },
+    {
+      "cve": "CVE-2026-86057",
+      "ghsa": "GHSA-vr25-6vrh-869j",
+      "title": "btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext",
+      "description": "### Summary\nA raw target (`raw://` / `raw+ssh://`) configured with `encrypt = \"gpg\"` or `encrypt = \"openssl_enc\"` was written **unencrypted**. The configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, so the raw endpoint received no encryption method and produced plaintext stream files — with no error or warning.\n\n### Impact\nAnyone who configured GPG or OpenSSL encryption for a raw target has backups stored in cleartext, potentially on offsite or untrusted destinations. A documented feature silently failed to a security downgrade.\n\n### Patches\nUpgrade to **0.8.4**. The loader now carries the encryption settings and threads them to the endpoint; the whole path **fails closed** — if encryption is requested but cannot be applied, the backup aborts with an error instead of writing plaintext. Encryption is validated at config load (gpg requi",
+      "severity": "medium",
+      "published": "2026-12-11T22:15:09+00:00",
+      "link": "https://github.com/advisories/GHSA-vr25-6vrh-869j"
+    },
+    {
+      "cve": "CVE-2026-85280",
+      "ghsa": "GHSA-hwp8-w8pv-xq8f",
+      "title": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
+      "description": "### Summary\n  `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding\n  the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than\n  memoizing already-resolved aliases. A YAML document with a short chain of anchors, each\n  does not benefit from the stdlib decoder's built-in max-nesting-depth guard (in place since\n  Go 1.15). The same payload that crashes swag is rejected cleanly by `encoding/json.Unmarshal`.\n\n\n\n### Impact\n  Denial of Service: an unauthenticated remote attacker who can get a YAML document parsed by\nYAMLToJSON `(directly, or via any go-openapi/go-swagger consumer that\n  validates or imports specs) can crash the serving process with a single request. Because the\n  crash is a runtime `fatal error`, it is not recoverable within the process and takes down all\n  in-flight requests being served by that process, n",
+      "severity": "high",
+      "published": "2026-12-11T22:14:20+00:00",
+      "link": "https://github.com/advisories/GHSA-hwp8-w8pv-xq8f"
+    },
     {
       "cve": "CVE-2026-85710",
       "ghsa": "GHSA-qh3v-q696-68m4",
@@ -861,51 +906,6 @@
       "severity": "medium",
       "published": "2026-12-09T22:01:40+00:00",
       "link": "https://github.com/advisories/GHSA-wq8c-j948-fxjx"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-mgv8-5r6j-2gjq",
-      "title": "django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation",
-      "description": "## Affected version notes\n\nVerified by inspecting `cms/admin/pageadmin.py` at every release tag. The vulnerable branch was\nintroduced by df4066639 (“fix: Added the new delete confirmation for pages also to delete\ntranslation”, #8111, 2025-01-30) and is present in every 5.0.x and 5.1.x release.\n\n---\n\n## Summary\n\nA user with permission to change pages can store HTML in a page's URL path via the **Overwrite URL**\nfield. The page delete confirmation screen renders that value without escaping, so the markup\nexecutes in the browser of any user who opens the confirmation screen for that page — typically an\nadministrator. This allows an ordinary content editor to escalate to administrator.\n\n## Impact\n\n`PageDeleteMessageMixin.get_deleted_objects()` in `cms/admin/pageadmin.py` applies `mark_safe()` to\nthe display string for related `PageUrl` objects. Because `PageUrl` is not registered in the Djan",
-      "severity": "medium",
-      "published": "2026-12-09T22:00:02+00:00",
-      "link": "https://github.com/advisories/GHSA-mgv8-5r6j-2gjq"
-    },
-    {
-      "cve": "CVE-2026-110800",
-      "ghsa": "GHSA-93hm-8q29-c8cr",
-      "title": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
-      "description": "### Summary\n\nA Server-Side Request Forgery (SSRF) vulnerability was discovered in Zitadel affecting:\n\n- **Organization Domain HTTP Verification:** Verifies organization domain ownership by fetching a challenge token from an organization-controlled domain over HTTPS.\n\nOrganization domain HTTP verification was not routed through the protected HTTP client introduced in [GHSA-29jh-8cfq-rr8x](https://github.com/zitadel/zitadel/security/advisories/GHSA-29jh-8cfq-rr8x). Instead, the challenge fetch used Go's default `http.Get`, bypassing the internal denylist and related hardening (DNS rebinding protection before dial, redirect denylist checks, HTTPS-to-HTTP downgrade prevention, redirect limits, timeout, and max response body size).\n\nBecause an attacker can supply an organization-controlled domain—including one that redirects to loopback addresses, internal IPs, or cloud link-local addresses—t",
-      "severity": "low",
-      "published": "2026-12-09T19:51:05+00:00",
-      "link": "https://github.com/advisories/GHSA-93hm-8q29-c8cr"
-    },
-    {
-      "cve": "CVE-2026-110796",
-      "ghsa": "GHSA-45f2-5q3r-xgg6",
-      "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
-      "description": "### Summary\n\nZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified.\n\n### Impact\n\nAn attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim.\n\nThis affects applications that authenticate users through ZITADEL’s hosted **Login V2** and/or legacy **Login V1** UI (OIDC/SAML). Existing passwords or second factors on the account do not prevent enrollment of the additional attacker-controlled authenticator.\n\nLegitimate passkey registration via",
-      "severity": "critical",
-      "published": "2026-12-09T19:50:49+00:00",
-      "link": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
-    },
-    {
-      "cve": "CVE-2026-110801",
-      "ghsa": "GHSA-738m-7888-jfv8",
-      "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
-      "description": "### Summary\n\nZITADEL’s hosted **Login V1** UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged identity fields to the “external account not found” registration endpoint, an attacker could pre-create an account for a victim’s public external user ID (for example a GitHub numeric user id). The victim’s later genuine “Sign in with …” then logged into that pre-created account.\n\n### Impact\n\nAn attacker who can reach a Login V1 authentication flow can:\n\n- Create a user account without a real IdP login, when the selected IdP allows **manual** account creation\n- Bind that account to an attacker-chosen external IdP identity (`IDPConfigID` + `ExternalUserID`)\n- Pre-hijack a victim’s future first-time external login when the victim’s external user ID is kno",
-      "severity": "critical",
-      "published": "2026-12-09T19:50:36+00:00",
-      "link": "https://github.com/advisories/GHSA-738m-7888-jfv8"
-    },
-    {
-      "cve": "CVE-2026-103934",
-      "ghsa": "GHSA-r2vf-x7cg-3g52",
-      "title": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
-      "description": "### Summary\nTwo weaknesses in the code:\n1. Object property access is not sanitized properly (see `c` and `F` variable declarations)\n2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times.\n\n### Impact\nSandbox escape vulnerability in enclave-vm allows untrusted code to bypass security restrictions.\n\n**Who is impacted:** Any application using enclave-vm to execute untrusted code in a sandboxed environment.\n\n**Severity:** The sandbox was bypassed, potentially allowing arbitrary code execution outside the sandbox.\n\n### Proof of Concept\n```javascript\nconst c = String.fromCharCode(99,111,110,115,116,114,117,99,116,111,114);\nlet f = callTool('users.bulkGet', {\n  \"ids\": [\n    \"usr_001\",\n    \"usr_002\",\n    \"usr_003\"\n  ]\n}).then;\nf = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind;\nf = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f",
-      "severity": "critical",
-      "published": "2026-12-09T19:38:10+00:00",
-      "link": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52"
     }
   ]
 }
