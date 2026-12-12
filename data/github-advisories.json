@@ -1,12 +1,282 @@
 {
   "feed": "github-advisories",
   "source": "https://api.github.com/advisories?type=reviewed&per_page=100&sort=published&direction=desc",
-  "fetched_at": "2026-12-11T22:19:07+00:00",
+  "fetched_at": "2026-12-12T12:31:26+00:00",
   "window_days": 3,
-  "window_start": "2026-12-09",
-  "window_end": "2026-12-11",
-  "count": 100,
+  "window_start": "2026-12-10",
+  "window_end": "2026-12-12",
+  "count": 99,
   "items": [
+    {
+      "cve": null,
+      "ghsa": "GHSA-qw8j-4xj7-6f28",
+      "title": "convex: DNS rebinding can execute code on a developer’s computer in anonymous mode",
+      "description": "## Summary\n**Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.**\n\nIn `convex` 1.41.0 to 1.47.0, the local dashboard that `npx convex dev` serves in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) was vulnerable to DNS rebinding. A malicious website could read the deployment's admin key from the dashboard server, then deploy code to the local deployment and run it on the developer's computer.\n\nConvex cloud deployments, self-hosted deployments and local deployments of logged-in users are not affected.\n\n**We strongly recommend updating to `convex@1.48.0` or later.**\n\n## Details\nIn anonymous mode, the CLI starts an HTTP server on `127.0.0.1` (port 6790 by default) that serves the dashboard. The dashboard gets the deployment's URL and admin key from the endpoint `/api/current_deployment` of the same server:\n\nhttps://github.com/convex/convex-",
+      "severity": "high",
+      "published": "2026-12-12T00:40:34+00:00",
+      "link": "https://github.com/advisories/GHSA-qw8j-4xj7-6f28"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-p8mc-r577-q897",
+      "title": "convex: Cross-origin exposure of anonymous deployment keys enables local code execution",
+      "description": "## Summary\n**Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.**\n\nFrom `convex` 1.22.0 to 1.40.0, `npx convex dev` in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) started a local HTTP server that returned the URL and admin key of every anonymous deployment, with `Access-Control-Allow-Origin: *`. Any website visited while it ran could read the admin keys with a single `fetch`, deploy code to the local deployment, and run that code on the developer's computer.\n\nConvex cloud deployments and self-hosted deployments are not affected.\n\n`convex@1.41.0` partially fixed this issue, but versions 1.41.0 to 1.47.0 are still exposed through DNS rebinding ([GHSA-qw8j-4xj7-6f28](https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28)). **We strongly recommend updating to `convex@1.48.0` or later.**\n\n## Details\nIn anonymous",
+      "severity": "high",
+      "published": "2026-12-12T00:38:49+00:00",
+      "link": "https://github.com/advisories/GHSA-p8mc-r577-q897"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-gmj2-gq3j-vqmj",
+      "title": "Sparkle binary-diff symlink overwrite bypasses prior delta archive path protection",
+      "description": "## Summary\n\nThe CVE-2026-47121 fix walks intermediate path components but deliberately excludes the final one, which is safe for every delta sink that removes the item first except the binary-diff command, where a symlink-following writability check suppresses the defensive removal and bspatch then truncates the target outside the destination tree.\n\n## The defect\n\nThe fe7b718 fix walks the intermediate path components and deliberately EXCLUDES the last one (SUBinaryDeltaApply.m line 196). That exclusion is safe for every sink that removes the item before writing it. There is one sink where it is not: SPUDeltaItemCommandBinaryDiff. There, isWritableFileAtPath: (line 324) FOLLOWS symlinks. On a symlink pointing at an existing writable file it returns YES, which SUPPRESSES the defensive removeItemAtPath:. Control then reaches bspatch.c line 347 (`fopen(argv[2], \"w\")`) with no O_NOFOLLOW, wh",
+      "severity": "medium",
+      "published": "2026-12-12T00:33:23+00:00",
+      "link": "https://github.com/advisories/GHSA-gmj2-gq3j-vqmj"
+    },
+    {
+      "cve": "CVE-2026-130175",
+      "ghsa": "GHSA-8hq6-r8cw-gqwh",
+      "title": "Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
+      "description": "### Summary\nAn authorization regression introduced in v8.7.0 allows any active user with **no company\nmembership** (empty `company_user` pivot) to pass the canonical FMCS instance-authorization\ngate `Company::isCurrentUserHasAccess()` for targets belonging to **any other company**,\nwhile identically-permissioned company-scoped users are correctly denied. This functionally\nresurrects GHSA-jqgw-vpjc-86fc (cross-company checkout-acceptance delete + reminder emails),\nbecause that fix delegates its decision to exactly this gate. Exploitable on default settings\n(FMCS on, `null_company_is_floater` = false).\n\n### Details\nPR #19290 (\"Rename company_id on users table\", commit `115d1a4f5`, shipped in v8.7.0) migrated\nthe scalar `users.company_id` column to `legacy_company_id` and removed a conjunct from\n`app/Models/Company.php::isCurrentUserHasAccess()` without re-evaluating it:\n\nBefore (≤ v8.6.3, ",
+      "severity": "high",
+      "published": "2026-12-12T00:23:21+00:00",
+      "link": "https://github.com/advisories/GHSA-8hq6-r8cw-gqwh"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-wpxp-gqx6-4p5w",
+      "title": "convex-helpers: Default-deny RLS bypass via ID-only database calls",
+      "description": "### Summary\n\nWhen row-level security (RLS) from `convex-helpers/server/rowLevelSecurity` was configured with `{ defaultPolicy: \"deny\" }`, the default-deny policy was not applied to `db.get(id)` calls that omit the table name when the document belongs to a table with no entry in the rules object. The wrapped reader returned the document instead of `null`, and the wrapped writer let `db.patch(id, …)`, `db.replace(id, …)` and `db.delete(id)` proceed on that document.\n\n### Details\n\nTo check a read, the RLS wrapper needs to know which table a document is in. When `db.get` is called with only an ID, the wrapper infers the table by testing the ID against each table that has a rule. If the ID belongs to a table with no rule, that lookup returns nothing, and the wrapper skipped the policy check and returned the document regardless of `defaultPolicy`.\n\nWrites inherited the same gap: `patch`, `repl",
+      "severity": "medium",
+      "published": "2026-12-12T00:21:24+00:00",
+      "link": "https://github.com/advisories/GHSA-wpxp-gqx6-4p5w"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-hmvv-g278-4x95",
+      "title": "Convex-dev/auth: Account takeover via verification-code brute force",
+      "description": "### Summary\n\n**We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.**\n\n`@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthenticated attacker can sign in as another user of the application by performing a brute-force attack.\n\nApplications that use email or phone verification codes in any form (OTP sign-in, email verification, or password reset) should update. Not every configuration is exploitable, but the distinction depends on implementation details that we will publish with the full advisory, so we recommend that all users update rather than assess their configuration.\n\nFull details and a proof of concept will be published 30 days after this advisory.\n\n### Details\nWithheld until the 30-day update.\n\n### Proof of concept\nWithheld until the 30-day update.\n\n### Impact\nF",
+      "severity": "critical",
+      "published": "2026-12-12T00:16:36+00:00",
+      "link": "https://github.com/advisories/GHSA-hmvv-g278-4x95"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-g8h8-gjm6-rcx9",
+      "title": "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nA vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/536\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** High\n- **Score:** 8.1 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C`\n- **Weakness:** CWE-416 (Use After Free)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are ",
+      "severity": "high",
+      "published": "2026-12-12T00:11:41+00:00",
+      "link": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9"
+    },
+    {
+      "cve": "CVE-2026-139922",
+      "ghsa": "GHSA-cq3q-3qc2-2cpx",
+      "title": "msquic: Remote pre-auth QUIC path-compaction UAF leading to SYSTEM DoS",
+      "description": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.\n\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922",
+      "severity": "high",
+      "published": "2026-12-12T00:11:37+00:00",
+      "link": "https://github.com/advisories/GHSA-cq3q-3qc2-2cpx"
+    },
+    {
+      "cve": "CVE-2026-118738",
+      "ghsa": "GHSA-jfx5-jp5x-pm67",
+      "title": "Microsoft Security Advisory CVE-2026-118738 | .NET Spoofing Vulnerability",
+      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in the .NET diagnostics tools. This advisory also provides guidance on what developers can do to update their applications to remove this vulnerability.\n\nAn affected diagnostic tool on Windows can make an outbound connection to an attacker-controlled server, which may disclose an NTLMv2 hash.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/549\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Medium\n- **Score:** 4.7 (base score)\n- **Vector:** `CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N`\n- **Weakness:** CWE-73 (External Control of File Name or Path)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64; Arm32 in older releases\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\n",
+      "severity": "medium",
+      "published": "2026-12-12T00:10:24+00:00",
+      "link": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-mf59-3w52-vvfv",
+      "title": "d9: Mail Service template name is not confined to the templates directory (path traversal / out-of-root template render)",
+      "description": "> Fixed in d9 by #540, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\nThe Mail Service's renderTemplate resolves a user-influenced template name with path.resolve/path.join and never checks the result stays inside the templates directory, so a ../ value or an absolute path renders a .liquid file outside the templates root into the email body. The template value is controlled by any user who can configure a Flow \"Send Email\" operation. Broken containment confirmed dynamically on an isolated local d9 v12.0.27 (127.0.0.1 only). Honest scope: full host-file disclosure is not possible, as only files ending in `.liquid` can be rendered from outside the templates root, so this is primarily a defense-in-depth gap. Corresponds to upstream Directus advisory GHSA-5h38-6755-g83w.\n\n### Details\n\n`api/src/services/mail/index.ts`, `renderTemplate`:\n\n```ts\nprivate async re",
+      "severity": "medium",
+      "published": "2026-12-12T00:00:13+00:00",
+      "link": "https://github.com/advisories/GHSA-mf59-3w52-vvfv"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-j4r8-p2w5-vqg7",
+      "title": "d9: Update/delete-by-query evaluates filters without read permissions (hidden-field/row oracle)",
+      "description": "> Fixed in d9 by #534, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\nAn authenticated user with update (or delete) permission on any collection can filter \"by query\" on fields and rows they have no read permission for. The key-resolution read runs without the caller's accountability, so the response reveals which items matched — a boolean oracle that recovers the exact values of hidden fields and the existence of hidden rows. No update or delete permission is needed: the request is refused with 403 only when at least one item matches, and succeeds when none does, so even an unauthenticated caller gets the same oracle. Confirmed dynamically on an isolated local d9 v12.0.27 (127.0.0.1 only). It corresponds to upstream Directus advisory GHSA-2xcm-7h22-3m66, which is not covered by this repo's upstream-vulnerabilities/ folder. \n\n### Details\n\n`api/src/services",
+      "severity": "medium",
+      "published": "2026-12-11T23:57:45+00:00",
+      "link": "https://github.com/advisories/GHSA-j4r8-p2w5-vqg7"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-xgcf-vwwf-555c",
+      "title": "d9: Directus GraphQL Field Duplication Denial of Service",
+      "description": "> Port of upstream [GHSA-7hmh-pfrp-vcx4](https://github.com/advisories/GHSA-7hmh-pfrp-vcx4) (CVE-2024-39895). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #528, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n### Summary\nA denial of service (DoS) attack by field duplication in GraphQL is a type of attack where an attacker exploits the flexibility of GraphQL to overwhelm a server by requesting the same field multiple times in a single query. This can cause the server to perform redundant computations and consume excessive resources, leading to a denial of service for legitimate users.\n\n### Details\nRequest to the endpoint /graphql are sent when visualizing graphs generated at a dashboard:\n![image](https://github.com/directus/directus/assets/114263468/185eb60f-9092-47d4-81f4-add1a53e99c8)\n\n![DoS5](https://github.com/directus/directus/assets/114263468/f43",
+      "severity": "medium",
+      "published": "2026-12-11T23:55:22+00:00",
+      "link": "https://github.com/advisories/GHSA-xgcf-vwwf-555c"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-3422-566c-6jgv",
+      "title": "d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter",
+      "description": "> Port of upstream [GHSA-gwvv-rr68-cmv6](https://github.com/directus/directus/security/advisories/GHSA-gwvv-rr68-cmv6). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #527, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n## Summary\n\nA single unauthenticated `GET` request to the Directus items API can crash the Node.js process and keep it down. The `deep` query parameter, when supplied as a JSON string, is parsed and its keys are used to build an object path that is written with a prototype-walking setter, with no validation of the key names. A crafted payload uses inherited built-in method names (rather than `__proto__`, `constructor`, or `prototype`) to corrupt a shared JavaScript built-in. Directus later invokes that built-in in its logging path, which now throws outside any request handler and terminates the server. The instance stays down until it i",
+      "severity": "high",
+      "published": "2026-12-11T23:39:20+00:00",
+      "link": "https://github.com/advisories/GHSA-3422-566c-6jgv"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-vj8w-6ggc-jp53",
+      "title": "d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints",
+      "description": "> Port of upstream [GHSA-xw72-c69j-h2rj](https://github.com/directus/directus/security/advisories/GHSA-xw72-c69j-h2rj). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #529, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n## Summary\n\nDirectus exposed the utility endpoints `POST /utils/hash/generate` and `POST /utils/hash/verify` to unauthenticated callers. The verify endpoint validated a caller-supplied Argon2 hash directly. Because Argon2 reads its cost parameters (memory, iterations, parallelism) from the encoded hash string, an unauthenticated attacker could supply a hash with very high cost parameters and force the server to perform an expensive verification for each request.\n\n### Impact\n\nAn unauthenticated attacker can trigger high-cost password-verification work with a small number of requests. Because each verification can be configured to allocat",
+      "severity": "high",
+      "published": "2026-12-11T23:35:14+00:00",
+      "link": "https://github.com/advisories/GHSA-vj8w-6ggc-jp53"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-x6rf-prwv-q8pp",
+      "title": "d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions",
+      "description": "> Port of upstream [GHSA-7vcx-mhxq-9j96](https://github.com/directus/directus/security/advisories/GHSA-7vcx-mhxq-9j96). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #530, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n## Summary\n\nDenial of service on `GET /assets/<id>` in Directus. The transform-eligibility check in `AssetsService.getAsset` validates only the source image's stored dimensions against `ASSETS_TRANSFORM_IMAGE_MAX_DIMENSION` (default `6000`). The user-supplied target dimensions in the `width` and `height` query parameters are passed to Sharp's resize operation with no equivalent cap, so a tiny source image can be transformed into a very large raster, materialising a gigabyte-scale RGBA pixel buffer per request.\n\nOn deployments that have configured any of the four `directus_settings` branding-image fields (`project_logo`, `public_backgrou",
+      "severity": "high",
+      "published": "2026-12-11T23:34:40+00:00",
+      "link": "https://github.com/advisories/GHSA-x6rf-prwv-q8pp"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-8fq9-3c25-x53p",
+      "title": "d9: Quadratic permission-rule growth in batch writes exhausts the database connection pool (denial of service)",
+      "description": "> Fixed in d9 by #539, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\nAuthorizationService.validatePayload writes the validation rules it builds back into the permission object of the request's accountability. Every item of a batch write reuses that object, so item k is validated against a rule nested k levels deep and validating N items costs O(N²). A batch of 2,000 small items keeps one database connection for about 70 seconds instead of 6. About ten such requests at once — the default connection-pool size — make every other database-backed request, including logins, time out. Any role with create (or update) permission on a collection with a required field or a field validation rule can do it; with public create permission, no account is needed.\n\n### Details\n\nIn `api/src/services/authorization.ts` (`validatePayload`, unchanged since the fork from Direct",
+      "severity": "medium",
+      "published": "2026-12-11T23:00:55+00:00",
+      "link": "https://github.com/advisories/GHSA-8fq9-3c25-x53p"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-8882-8vh7-g5jc",
+      "title": "d9: Public registration sends the verification email to the submitted address instead of the matched account",
+      "description": "> Port of upstream [GHSA-8xp8-xrh2-88vr](https://github.com/directus/directus/security/advisories/GHSA-8xp8-xrh2-88vr). The same vulnerability affects d9's public registration (#375). Fixed in d9 by #533, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n## Summary\n\nPublic registration resolves existing accounts with a case-normalized email comparison, but it builds the email verification token and selects the email recipient from the address exactly as submitted in the request. On MySQL and MariaDB, whose default collations are accent insensitive, an accented variant of an existing address matches that account's row while the verification link is delivered to the mailbox of the submitted variant. This separates the account that gets verified from the address that receives the verification link.\n\n## Details\n\nRegistration matches an existing account with a lowercased compa",
+      "severity": "medium",
+      "published": "2026-12-11T23:00:24+00:00",
+      "link": "https://github.com/advisories/GHSA-8882-8vh7-g5jc"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-x9gr-mm2r-m58r",
+      "title": "d9: Unauthenticated invite re-send ignores permissions and `invite_url` allow list, enabling takeover of pending accounts",
+      "description": "> Fixed in d9 by #535, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\n`POST /users/invite` re-sends the invitation of a user who is already invited with the same role without any permission check, and without checking `invite_url` against `USER_INVITE_URL_ALLOW_LIST`. Any caller, unauthenticated included, who knows the email of a pending invitee and the UUID of its role can have a fresh invitation mailed to the invitee, with a link to a URL they control. If the invitee follows that link, the invite token reaches the attacker, who can accept the invitation, set the password and take over the pending account.\n\n### Details\n\n`UsersService.inviteUser` relied on `createOne` (new user) or `updateOne` (invited user whose role changes) to run the permission check, and to throw the `invite_url` allow-list error stored as `preMutationException`. When the user is alre",
+      "severity": "medium",
+      "published": "2026-12-11T22:36:47+00:00",
+      "link": "https://github.com/advisories/GHSA-x9gr-mm2r-m58r"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-xgmw-vgg5-rr4v",
+      "title": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nA vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/535\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Critical\n- **Score:** 9.8 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C`\n- **Weakness:** CWE-416 (Use After Free)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package ",
+      "severity": "critical",
+      "published": "2026-12-11T22:35:41+00:00",
+      "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v"
+    },
+    {
+      "cve": "CVE-2026-135352",
+      "ghsa": "GHSA-4jrm-58g5-fxfv",
+      "title": "MsQuic use-after-free in NEWCONNECTIONID processing allows remote code execution",
+      "description": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.\n\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352",
+      "severity": "critical",
+      "published": "2026-12-11T22:35:09+00:00",
+      "link": "https://github.com/advisories/GHSA-4jrm-58g5-fxfv"
+    },
+    {
+      "cve": "CVE-2026-149199",
+      "ghsa": "GHSA-h4rx-7jm8-fr3g",
+      "title": "CliInvoke has argument injection via missing option terminator in RunnerConfigurationFactory non-shell branch",
+      "description": "## Summary\n\nThe CliInvoke runner factory has a missing argument-terminator flaw on its non-shell runner code path. When a caller uses `RunnerConfigurationFactory.CreateRunnerConfiguration` (v3.x) or the equivalent `RunnerProcessFactory` (v2.x) with a runner that is not detected as PowerShell or cmd (for example, `sudo`, `doas`, `pkexec`, `runas`), the factory composes the runner's argument vector by appending `processConfigToBeRun.TargetFilePath` and its arguments directly after the runner's own arguments, with no `--` option terminator between them. A caller that receives an attacker-influenced `TargetFilePath` starting with `-` causes the value to be delivered to the runner as an option rather than as the positional command name. Against `sudo`, this permits injection of options such as `-i`, `-s`, `-e`, or `--preserve-env=...`, altering privilege-escalation behavior at the OS level.\n\n",
+      "severity": "high",
+      "published": "2026-12-11T22:31:31+00:00",
+      "link": "https://github.com/advisories/GHSA-h4rx-7jm8-fr3g"
+    },
+    {
+      "cve": null,
+      "ghsa": "GHSA-g5c8-w9fp-h5vm",
+      "title": "convex-helpers stream and paginator cursors can bypass index range constraints",
+      "description": "## Summary\n\nIn `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with.\n\nWhen such a cursor falls outside the declared range (for example `q.eq(\"userId\", …)`), the helper may execute queries that escape that range.\n\nThese cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand.\n\nWe rolled out a temporary server-side fix to all Convex cloud deployments that applies the ",
+      "severity": "high",
+      "published": "2026-12-11T22:28:20+00:00",
+      "link": "https://github.com/advisories/GHSA-g5c8-w9fp-h5vm"
+    },
+    {
+      "cve": "CVE-2026-77566",
+      "ghsa": "GHSA-gxhm-8569-26mq",
+      "title": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete",
+      "description": "### Impact\n\nThe webhook update and delete operations resolve the target webhook integration solely by\nits identifier and never verify that it belongs to the organization in the request path.\nAn authenticated user who is only an administrator of their **own** organization can\ntherefore modify or delete webhook integrations belonging to **any other organization**,\ngiven knowledge of the target webhook's UUID.\n\n```\nPUT    /organizations/{org}/integrations/webhook/{id}\nDELETE /organizations/{org}/integrations/webhook/{id}\n```\n\nBoth routes are placed under the organization “update access control” group\n(router/org_router.go:86, 100, 105), which enforces `NeededScope([\"manage\"])` and\n`OrganizationAccessControlMiddleware(ObjectOrganization, ActionUpdate)`. These checks only\nvalidate that the caller is an admin of the **organization named in the path** — which the\nattacker satisfies using their ",
+      "severity": "high",
+      "published": "2026-12-11T22:28:03+00:00",
+      "link": "https://github.com/advisories/GHSA-gxhm-8569-26mq"
+    },
+    {
+      "cve": "CVE-2026-77563",
+      "ghsa": "GHSA-pr5r-qq8m-ppjq",
+      "title": "DevGuard: Remote Code Execution via config files (checkov)",
+      "description": "### Summary\n\nDevGuard allows repository administrators to supply scanner configuration files that are consumed by the DevGuard scanner (e.g. in the CI/CD pipeline) during security scans. Because of a filename mismatch between the configuration the UI manages and the file the scanner actually reads, an attacker who controls an administrator account can write a hidden, UI-invisible Checkov configuration that causes Checkov to download and execute arbitrary code, resulting in Remote Code Execution on the system running the scan (developer machine and/or CI/CD runner).\n\n### Impact\n\n**Vulnerability type:** Remote Code Execution (RCE) via unsafe scanner configuration.\n\n**Who is impacted:** Any DevGuard deployment where the DevGuard scanner or the CI/CD pipeline runs the Checkov (`iac`) scan and where an attacker can obtain administrator-level access to a repository/asset.\n\nThe configuration of",
+      "severity": "medium",
+      "published": "2026-12-11T22:27:32+00:00",
+      "link": "https://github.com/advisories/GHSA-pr5r-qq8m-ppjq"
+    },
+    {
+      "cve": "CVE-2026-77527",
+      "ghsa": "GHSA-479r-gv45-rqj9",
+      "title": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
+      "description": "### Impact\n\nThe “Minimum release age” (cooldown period) of the dependency proxy / dependency firewall\nis a supply-chain protection: it blocks package versions that were published more recently\nthan the configured number of hours, mitigating attacks that rely on freshly published\nmalicious package versions. The value is range-checked only in the UI (`min={0}`) and is\nnot validated server-side.\n\nAs a result, a value of `-1` (or `0`) submitted via the API is accepted, stored, and\ndisplayed as the \"Minimum release age\", but **causes every cooldown check to be skipped**,\nsilently nullifying the protection.\n\n**Who is impacted:** DevGuard deployments that rely on the dependency proxy's\n\"Minimum release age\" cooldown as a supply-chain defense.\n\n### Preconditions\n\n- An authenticated account permitted to update the dependency-proxy configuration for the\n  target organization/project/asset.\n\n### Pa",
+      "severity": "medium",
+      "published": "2026-12-11T22:27:05+00:00",
+      "link": "https://github.com/advisories/GHSA-479r-gv45-rqj9"
+    },
+    {
+      "cve": "CVE-2026-95858",
+      "ghsa": "GHSA-xv5j-cwgj-22r4",
+      "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+      "description": "### Summary\n@circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools — including run_pipeline, which accepts arbitrary pipeline YAML — using the server's org PAT, yielding code execution in the org's CI with access to its",
+      "severity": "critical",
+      "published": "2026-12-11T22:26:20+00:00",
+      "link": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4"
+    },
+    {
+      "cve": "CVE-2026-87007",
+      "ghsa": "GHSA-5jp3-339h-vxqw",
+      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+      "description": "**Summary**\n\nIn `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the CDP-driven JS-rendering tiers (LightPanda — the default JS renderer — and Chrome) then drive the target page via `Page.navigate` and follow every subsequent redirect, JS-triggered navigation, and in-page XHR/fetch entirely inside the browser's own network stack, with no further call into `url_safety` at any point, allowing an authenticated (or, on a default no-key deployment, unauthenticated) caller who sets `renderJs:true` to pivot the crawler into RFC1918/loopback/link-local address space via a single external open redirect and read back the internal service's response in the API response body.\n\n**Product**\n\nfastCRW / `crw` — `crw-server` (REST API, also reachable identically through the in-process ",
+      "severity": "high",
+      "published": "2026-12-11T22:24:21+00:00",
+      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw"
+    },
+    {
+      "cve": "CVE-2026-95857",
+      "ghsa": "GHSA-4pxc-9x5p-39fc",
+      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+      "description": "### Impact\nThe get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath.\n\nAdditionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components.\n\nAny user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentiall",
+      "severity": "high",
+      "published": "2026-12-11T22:23:03+00:00",
+      "link": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc"
+    },
+    {
+      "cve": "CVE-2026-87003",
+      "ghsa": "GHSA-6vhf-4wcm-2r83",
+      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
+      "description": "## Summary\nAn improper link resolution flaw in gortex's repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the `search_text` MCP tool's live re-read sink, which never applies the project's own `guardSymlinkWithinRepo` confinement check.\n\n## Product\n`zzet/gortex` — https://github.com/zzet/gortex\n\n## Tested Version\nCommit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository HEAD at audit time. Confirmed still present at the latest tagged release `v0.62.0`, i.e. after the fix for the unrelated `GHSA-w42c-h7hr-f67p` (`v0.55.0`) landed.\n\n## Reporter Estimated CVSS v3.1\n**`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N` — 5.5 (Medium)**\n\n- `AV:L` — matches this project's own scoring precedent f",
+      "severity": "medium",
+      "published": "2026-12-11T22:22:43+00:00",
+      "link": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83"
+    },
+    {
+      "cve": "CVE-2026-87001",
+      "ghsa": "GHSA-5j8x-q7q6-58j5",
+      "title": "OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field",
+      "description": "**Summary**: An attacker who controls the content of a repository analyzed by `openlore generate` can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the `domain` value returned by the Stage-3 LLM extraction call is used verbatim to build a spec's output path with no traversal sanitization and no confinement check before `fs.writeFile`.\n\n## Product\n\nOpenLore (`clay-good/OpenLore`), npm package `openlore`, spec-generation pipeline (`openlore generate` / the OpenSpec-format generator + writer). Not the deterministic `analyze`/`orient`/MCP guardrail path — this is the one code path in the project that intentionally puts an LLM in the loop for generation, per the project's own README/spec (\"an LLM is used only where generation is unavoidable (spec authoring), never in the retrieval or guardr",
+      "severity": "medium",
+      "published": "2026-12-11T22:19:34+00:00",
+      "link": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5"
+    },
     {
       "cve": "CVE-2026-97383",
       "ghsa": "GHSA-fph3-ppxq-vg3g",
@@ -627,285 +897,6 @@
       "severity": "critical",
       "published": "2026-12-09T23:01:05+00:00",
       "link": "https://github.com/advisories/GHSA-hgm3-wq4h-8vvq"
-    },
-    {
-      "cve": "CVE-2026-129244",
-      "ghsa": "GHSA-4v26-c537-jvxc",
-      "title": "GeoServer: WFS stored query exception discloses data directory path",
-      "description": "A WFS stored query request with an overlong id returned an exception report containing the absolute data directory\npath.\n\nThis was reported as step 1 of an unauthenticated remote command execution chain, see\n[GHSA-hgm3-wq4h-8vvq](https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq).\n\n### Impact\n\nAn unauthenticated user learns the absolute data directory path. This is not harmful by itself, but other attacks\nneed it, for example to build `file:` references to data directory files.\n\n### Details\n\nThe stored query id is mapped to a file name in the data directory. An id longer than the file system name limit\nfailed with a file system error, and the WFS exception report included the error message with the full path.\n\n### Mitigation\n\nNone needed beyond upgrading; the path alone gives no access.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoS",
-      "severity": "medium",
-      "published": "2026-12-09T22:56:17+00:00",
-      "link": "https://github.com/advisories/GHSA-4v26-c537-jvxc"
-    },
-    {
-      "cve": "CVE-2026-129242",
-      "ghsa": "GHSA-9wf2-fcgq-vxhq",
-      "title": "GeoServer: Deserialization in JDBC user and role services allows administrator code execution",
-      "description": "The JDBC user group and role services read user and role property values with `ResultSet.getObject()`. An\nadministrator could configure a service backed by an uploaded HSQLDB database whose property values are serialized\nJava objects. These were deserialized when users or roles were loaded, executing code.\n\nThis was reported as step 5 of an unauthenticated remote command execution chain, see\n[GHSA-hgm3-wq4h-8vvq](https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq).\n\n### Impact\n\nAn administrator, or anyone who takes over an administrator session, can execute code with the operating system\nprivileges of the GeoServer process.\n\n### Details\n\n`JDBCUserGroupService` and `JDBCRoleService` read the property value column with `getObject()`. For an HSQLDB\n`OTHER` column the driver deserializes the value with an unrestricted `ObjectInputStream`. The JDBC security module\n",
-      "severity": "high",
-      "published": "2026-12-09T22:55:55+00:00",
-      "link": "https://github.com/advisories/GHSA-9wf2-fcgq-vxhq"
-    },
-    {
-      "cve": "CVE-2026-129311",
-      "ghsa": "GHSA-7h2h-f5h3-mjg5",
-      "title": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core",
-      "description": "### Summary\n\nIn the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Function` constructor and runs code in the process that runs the enclave. This was confirmed with the full default pipeline at all four security levels (`STRICT`, `SECURE`, `STANDARD`, `PERMISSIVE`).\n\n### Details\n\nAll references are to v2.18.0.\n\nThe engine attributes a callable to the realm of its innermost target, looking through Proxy and bound-function layers, and creates some objects on the callable's behalf in that realm: the resolving functions it passes to a `then` when a thenable is adopted, and the fallback prototype of `Reflect.construct`.\n\nThe membrane proxied host functions directly and ",
-      "severity": "critical",
-      "published": "2026-12-09T22:54:18+00:00",
-      "link": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5"
-    },
-    {
-      "cve": "CVE-2026-129310",
-      "ghsa": "GHSA-j3v4-xfqw-7r96",
-      "title": "Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core",
-      "description": "### Summary\n\nOn Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern.\n\n### Details\n\nAll references are to v2.18.0.\n\nV8 returns the same compiled functions for the same source text, and a `vm.Script` run in several contexts instantiates the same compiled functions in each. Once such a function has baseline code, a new closure of it in a later context is entered straight into that code. In V8 13.x, in builds without the V8 sandbox (which is what Node.js ships), a garbage collection that starts during that entry reads a stale register as a pointer and the process dies (`SIGSEGV` in `ClearStaleLeftTrimmedPointerVisitor`, below `Builtins",
-      "severity": "high",
-      "published": "2026-12-09T22:53:34+00:00",
-      "link": "https://github.com/advisories/GHSA-j3v4-xfqw-7r96"
-    },
-    {
-      "cve": "CVE-2026-126195",
-      "ghsa": "GHSA-3pfc-79r8-p8r7",
-      "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
-      "description": "### Summary\n\nRay is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to th",
-      "severity": "high",
-      "published": "2026-12-09T22:53:03+00:00",
-      "link": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7"
-    },
-    {
-      "cve": "CVE-2026-120709",
-      "ghsa": "GHSA-9vfc-p7x6-xxwh",
-      "title": "MapFish Print: Unauthenticated SSRF and File Read via mapfish-print Legends Icon URL",
-      "description": "The GeoServer printing extension (mapfish-print) allowed an unauthenticated print request to supply legend icon URLs that were fetched without checking the `hosts:` allowlist in the print `config.yaml`. This allowed server-side requests to arbitrary hosts and reading local image files with `file://` URLs.\n\nOnly print layouts containing a `!legends` block are affected. The default layouts shipped with GeoServer do not include `!legends`.\n\n### Impact\n\n* Server-side request forgery to any URL reachable from the GeoServer host, bypassing the `hosts:` allowlist.\n* Local image files (PNG, JPEG, GIF, TIFF, BMP) can be embedded in the generated PDF using `file://` URLs. Other files are not returned, but differing errors reveal whether a file exists.\n* Requires the printing extension to be installed and a print layout with `!legends`.\n\n### Details\n\nMap layer URLs are validated by `Config.validate",
-      "severity": "medium",
-      "published": "2026-12-09T22:52:41+00:00",
-      "link": "https://github.com/advisories/GHSA-9vfc-p7x6-xxwh"
-    },
-    {
-      "cve": "CVE-2026-120708",
-      "ghsa": "GHSA-9j5h-q8xc-hppq",
-      "title": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
-      "description": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal address or subnet to access\na given layer. However, when determining the request source IP, the module prioritized the client-supplied\n`X-Forwarded-For` header instead of the actual connection source address observed by the server.\n\n### Details\n\nWhen a request contained `X-Forwarded-For`, the ACL module took the first IP address from that header as the\n`sourceAddress`. Only when the header was absent did it use the remote address provided by the servlet container.\nA client could therefore choose the source IP value used to match ACL `addressRange` rules.\n\n### Impact\n\nWhen GeoServer is directly exp",
-      "severity": "high",
-      "published": "2026-12-09T22:50:59+00:00",
-      "link": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
-    },
-    {
-      "cve": "CVE-2026-120707",
-      "ghsa": "GHSA-37mm-jp7f-64jp",
-      "title": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
-      "description": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing requests, GeoFence trusted the user-supplied `X-Forwarded-For` header as the\nsource IP.\n\n### Impact\n\nAn unauthenticated attacker could spoof the source IP and bypass GeoFence source-address-based access control to read\nprotected map layer data.\n\nThis applies to installations where:\n- GeoServer has the GeoFence extension installed and enabled.\n- The administrator uses GeoFence `addressRange` / source-IP rules to protect layers or services.\n- GeoServer is directly exposed, or a front-end proxy does not sanitize or overwrite `X-Forwarded-For`.\n\nThe issue did not allow data writes, workspace managem",
-      "severity": "high",
-      "published": "2026-12-09T22:50:23+00:00",
-      "link": "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
-    },
-    {
-      "cve": "CVE-2026-120706",
-      "ghsa": "GHSA-5v3x-f56f-2xm8",
-      "title": "GeoServer: Unauthenticated SSRF and Arbitrary File Read via WPS Inline VRT to Native GDAL",
-      "description": "### Description\n\nThe WPS GeoTIFF input decoder wrote inline raster input to a temporary file, and offered it to every registered\nraster format to find a reader. When the GDAL extension and native GDAL are installed, this includes GDAL formats,\nwhich identify files by content.\n\nA GDAL virtual raster (VRT) document supplied inline, but declared as `image/tiff`, was therefore opened by native GDAL\nduring format detection. GDAL processes VRT source references while opening the document, including `/vsicurl/` URLs\nand local files.\n\nInline input contains no URL, so GeoServer URL checks are not applied.\n\n### Impact\n\nAn unauthenticated attacker could send a WPS Execute request that causes GeoServer to make HTTP requests to other\nservers (SSRF), and read local files accessible to the GeoServer process.\n\nThis applies to installations where:\n- The WPS extension is installed, and WPS allows anonymou",
-      "severity": "high",
-      "published": "2026-12-09T22:50:01+00:00",
-      "link": "https://github.com/advisories/GHSA-5v3x-f56f-2xm8"
-    },
-    {
-      "cve": "CVE-2026-120704",
-      "ghsa": "GHSA-wc3v-48j7-xf57",
-      "title": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "description": "GeoServer's JDBC user/group service, role service and authentication provider accepted an administrator supplied JDBC connection URL and DML/DDL property file paths without validation. Choosing the SQLite driver with the `enable_load_extension=true` connection parameter, together with a DML file containing `SELECT load_extension(...)`, loads a native library of the attacker's choice into the GeoServer process.\n\n### Impact\n\nAn administrator, or anyone with access to an administrator session, can execute arbitrary code as the user running GeoServer.\n\n* On Windows both the DML file and the extension library can be loaded from an SMB share (UNC path), so no files need to be staged on the server.\n* On other platforms the attacker must first place the DML file and library on the server file system.\n\n### Details\n\n`AbstractJDBCService.initializeDSFromConfig()` passed the configured driver class ",
-      "severity": "high",
-      "published": "2026-12-09T22:49:25+00:00",
-      "link": "https://github.com/advisories/GHSA-wc3v-48j7-xf57"
-    },
-    {
-      "cve": "CVE-2026-120703",
-      "ghsa": "GHSA-vv34-hm2r-7h59",
-      "title": "GeoServer JWT Headers Module Allows Low-Privilege Users to Forge Roles and Escalate to Administrator",
-      "description": "### Description\n\nThe JWT Headers community module identifies users and roles from JWT or JSON information in request headers.\n\nWhen configured with separate user identity and roles headers, the module validated the identity JWT (signature,\nexpiration and audience), but trusted the roles header without the same validation.\n\n### Impact\n\nA user with a valid low privilege identity JWT could send a forged roles header, including a role mapped to\n`ROLE_ADMINISTRATOR`, and obtain GeoServer administrator privileges.\n\nThis applies to installations where:\n- The JWT Headers community module is installed and enabled.\n- The filter validates the identity JWT, and reads roles from a different header.\n- A proxy in front of GeoServer does not remove or overwrite the roles header.\n\nThe default GeoServer configuration is not affected.\n\n### Mitigation\n\nConfigure the JWT Headers filter to read roles from the",
-      "severity": "high",
-      "published": "2026-12-09T22:48:08+00:00",
-      "link": "https://github.com/advisories/GHSA-vv34-hm2r-7h59"
-    },
-    {
-      "cve": "CVE-2026-120702",
-      "ghsa": "GHSA-8w5h-q76f-7mc7",
-      "title": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled",
-      "description": "### Description\n\nThe CSW extension DirectDownload operation can be disabled globally or per layer. When disabled, the\ndownload link was removed from CSW records, but a DirectDownload request for the layer still worked.\n\n### Impact\n\nA user able to access a file based raster layer can download its original raster files even when the\nadministrator has disabled DirectDownload for that layer. Layer access security is still enforced.\n\nOnly affects installations with the CSW extension installed.\n\n### Mitigation\n\nUse **Service security** to restrict the DirectDownload operation to administrators:\n\n```\ncsw.DirectDownload=ADMIN\n```\n\nAlternatively remove the CSW extension.\n\n### Resolution\n\nPatched for:\n\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7",
-      "severity": "high",
-      "published": "2026-12-09T22:47:38+00:00",
-      "link": "https://github.com/advisories/GHSA-8w5h-q76f-7mc7"
-    },
-    {
-      "cve": "CVE-2026-120701",
-      "ghsa": "GHSA-3x82-qq72-g4p3",
-      "title": "GeoServer: Unauthenticated SSRF via WPS `gs:DownloadMap` (`wps-download` extension)",
-      "description": "GeoServer's `wps-download` extension provides the `gs:DownloadMap` and `gs:DownloadAnimation` processes, used to build a composite map image from a list of layers. Layers can reference the local WMS, or a remote WMS server by giving the process a `Capabilities` URL. The `Capabilities` URL was fetched directly, with no restriction enforced.\n\n### Impact\n\nWith the `wps` and `wps-download` extensions installed, anyone who can access the WPS endpoint can issue outbound requests to any address reachable by GeoServer, including internal-only infrastructure that was never meant to be exposed.\n\nThis can be used to:\n\n* Scan the internal network to gain insight for further exploits\n* Access internal WMS services\n\n### Details\n\n`DownloadMapProcess.getServer()` fetched the caller supplied `Capabilities` URL without consulting URL Checks. The process is available to anonymous users unless WPS process s",
-      "severity": "high",
-      "published": "2026-12-09T22:47:14+00:00",
-      "link": "https://github.com/advisories/GHSA-3x82-qq72-g4p3"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-3hmc-phch-vq53",
-      "title": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver",
-      "description": "> Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n## Summary\n\nThe GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver.\n\nThe health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connectio",
-      "severity": "high",
-      "published": "2026-12-09T22:46:27+00:00",
-      "link": "https://github.com/advisories/GHSA-3hmc-phch-vq53"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-7w35-v7pm-5hfg",
-      "title": "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing Query Cost/Complexity Limits",
-      "description": "> Port of upstream [GHSA-ph52-67fq-75wj](https://github.com/advisories/GHSA-ph52-67fq-75wj) (CVE-2026-35441). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #476, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nDirectus' GraphQL endpoints (`/graphql` and `/graphql/system`) did not deduplicate resolver invocations within a single request. An authenticated user could exploit GraphQL aliasing to repeat an expensive relational query many times in a single request, forcing the server to execute a large number of independent complex database queries concurrently, multiplying database load linearly with the number of aliases. The existing token limit on GraphQL queries still permitted enough aliases for significant resource exhaustion, while the relational depth limit applied per alias without reducing the total number executed. Rate limiting is d",
-      "severity": "medium",
-      "published": "2026-12-09T22:46:11+00:00",
-      "link": "https://github.com/advisories/GHSA-7w35-v7pm-5hfg"
-    },
-    {
-      "cve": "CVE-2026-95856",
-      "ghsa": "GHSA-m9x7-h9px-p447",
-      "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner",
-      "description": "### Summary\nThe run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that configuration. A caller who controls fileName can inject arbitrary shell that runs in the CircleCI job, under the server's CircleCI token. In the documented \"Shared token (interim)\" remote deployment mode, the server requires no authentication, so the caller can be an unauthenticated network client.\n\n### Impact\nRemote command execution in the CircleCI runner of the configured account, reachable over the network with no credentials in the documented shared-token deployment. The injected shell runs with the server's CircleCI token ($CIRCLE_TOKEN) and every context/environment secret bound to the ",
-      "severity": "critical",
-      "published": "2026-12-09T22:41:41+00:00",
-      "link": "https://github.com/advisories/GHSA-m9x7-h9px-p447"
-    },
-    {
-      "cve": "CVE-2026-95855",
-      "ghsa": "GHSA-jwj7-74jh-p5c4",
-      "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
-      "description": "### Summary\nThe local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent.\n\n### Impact\nAn attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage.\n\n### Patches\nFixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_H",
-      "severity": "critical",
-      "published": "2026-12-09T22:41:15+00:00",
-      "link": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
-    },
-    {
-      "cve": "CVE-2026-95854",
-      "ghsa": "GHSA-8xjg-jpfh-5257",
-      "title": "CircleCI MCP Server: Missing destructiveHint annotations on destructive MCP tools",
-      "description": "### Summary\nThe MCP tools run_pipeline, rerun_workflow, and run_rollback_pipeline were not annotated with destructiveHint, meaning MCP clients and hosts had no machine-readable signal that invoking these tools could trigger irreversible or high-impact actions (e.g., re-running or rolling back a CI pipeline). Without this annotation, a client could invoke these tools without the confirmation or elevated-risk handling that host applications typically apply to destructive operations.\n\n### Impact\nAn MCP client or host that relies on tool annotations to gate user confirmation for destructive actions could allow these three tools to run without an appropriate warning, potentially triggering unintended pipeline reruns or rollbacks.\n\n### Patches\nAnnotations were added to run_pipeline, rerun_workflow, and run_rollback_pipeline marking them as destructive. See commit [394581e](https://github.com/C",
-      "severity": "medium",
-      "published": "2026-12-09T22:25:44+00:00",
-      "link": "https://github.com/advisories/GHSA-8xjg-jpfh-5257"
-    },
-    {
-      "cve": "CVE-2026-71484",
-      "ghsa": "GHSA-q786-2x7v-hqmc",
-      "title": "ContractCase: Unauthenticated Local gRPC Plugin Load RCE via Unsanitized dynamic import()",
-      "description": "### Summary\n\n`@contract-case/case-connector@0.29.1` starts an unauthenticated gRPC server on loopback when executed. The `LOAD_PLUGIN` request handler passes the caller-supplied `moduleNames` field directly into a Node.js dynamic `import()` call without any validation of the module specifier. Because Node.js 16+ supports `data:` URI ESM imports, a local attacker who can reach the loopback port (by scanning `127.0.0.1`/`[::1]`) can inject a `data:text/javascript,…` URI and execute arbitrary JavaScript inside the victim's `case-connector` Node.js process with its full OS privileges.\n\n### Details\n\nWhen `case-connector` starts it binds a gRPC server without authentication:\n\n```ts\n// packages/case-connector/src/connectors/grpc/contract-case-stream.mts:20-22\nserver.bindAsync(\n  `[::1]:0`,\n  ServerCredentials.createInsecure(),  // no auth\n  …\n);\n```\n\nThe server falls back to `127.0.0.1:0` if IP",
-      "severity": "high",
-      "published": "2026-12-09T22:25:15+00:00",
-      "link": "https://github.com/advisories/GHSA-q786-2x7v-hqmc"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-q27g-6v5j-m8v3",
-      "title": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations",
-      "description": "> Port of upstream [GHSA-j8xj-7jff-46mx](https://github.com/advisories/GHSA-j8xj-7jff-46mx) (CVE-2025-30225). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nWhen making many malformed transformation requests at once, at some point, all assets are being served as 403.\n\n### Details\nWhen I was investigating this issue, I have found that after a burst of malformed asset transformation requests, the amount of `sockets` held on [Agent on NodeHttpHandler](https://github.com/smithy-lang/smithy-typescript/blob/main/packages/node-http-handler/src/node-http-handler.ts#L189) was always equal to [`STORAGE_CLOUD_MAX_SOCKETS`](https://github.com/directus/directus/blob/main/packages/storage-driver-s3/src/index.ts#L89) making it impossible to have new connections causi",
-      "severity": "medium",
-      "published": "2026-12-09T22:23:37+00:00",
-      "link": "https://github.com/advisories/GHSA-q27g-6v5j-m8v3"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-hf4r-j8mx-g7pj",
-      "title": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests",
-      "description": "> Port of upstream [GHSA-rv78-qqrq-73m5](https://github.com/advisories/GHSA-rv78-qqrq-73m5) (CVE-2025-30350). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nThere's some tools that use Directus to sync content and assets.\nSome of those tools use HEAD method, like Shopify, to check the existence of files.\nAlthough, when making many HEAD requests at once, at some point, all assets are being served as 403.\n\n### Details\nWhen I was investigating this issue, I have found that after the burst of HEAD requests, the amount of `sockets` held on [Agent on NodeHttpHandler](https://github.com/smithy-lang/smithy-typescript/blob/main/packages/node-http-handler/src/node-http-handler.ts#L189) was always equal to [`STORAGE_CLOUD_MAX_SOCKETS`](https://github.com/directus",
-      "severity": "medium",
-      "published": "2026-12-09T22:22:59+00:00",
-      "link": "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-xmvp-c3mm-c5m6",
-      "title": "d9: Directus tokens are not redacted in Flow logs, exposing session credentials to all admin",
-      "description": "> Port of upstream [GHSA-f24x-rm6g-3w5v](https://github.com/advisories/GHSA-f24x-rm6g-3w5v) (CVE-2025-53886). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #465, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nWhen using Directus Flows with the WebHook trigger, all incoming request details are logged including security sensitive data like access and refresh tokens in cookies.\n\n### Impact\n\nMalicious admins with access to the logs can hijack the user sessions within the token expiration time of them triggering the Flow.",
-      "severity": "medium",
-      "published": "2026-12-09T22:22:01+00:00",
-      "link": "https://github.com/advisories/GHSA-xmvp-c3mm-c5m6"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-mpqv-hhgh-5rvm",
-      "title": "d9: Directus allows privilege escalation using Share feature",
-      "description": "> Port of upstream [GHSA-pmf4-v838-29hg](https://github.com/advisories/GHSA-pmf4-v838-29hg) (CVE-2025-24353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #443, released in `@wbce-d9/app` 11.2.1.\n\n### Summary\nWhen sharing an item, user can specify an arbitrary role. It allows user to use a higher-privileged role to see fields that otherwise the user should not be able to see.\n\n### Details\nSpecifying `role` on share should be available only for admins. The current flow has a security flaw.\n\nEach other role should allow to share only in the context of the same role. As there is no role hierarchy in Directus, it is impossible to tell which role is _higher_ or _lower_, so only admins should be able to specify the role for share.\n\nOptionally, instead of specifying a role, shareer* should be able to specify which fields (limited to fields shareer sees) are available on share",
-      "severity": "medium",
-      "published": "2026-12-09T22:21:28+00:00",
-      "link": "https://github.com/advisories/GHSA-mpqv-hhgh-5rvm"
-    },
-    {
-      "cve": "CVE-2026-113777",
-      "ghsa": "GHSA-h939-v5pf-p5xq",
-      "title": "Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays",
-      "description": "# Vulnerability Disclosure Report (Server-Side Prototype Pollution)\n---\n\n## Title\n\nServer-Side Prototype Pollution in `@saulx/utils@6.7.2` via `deepMerge()` and `deepMergeArrays()`\n\n---\n\n## Summary\n\n`@saulx/utils` versions `<= 6.7.2` are vulnerable to server-side prototype pollution (CWE-1321) in the\n`deepMergeArrays()` and `deepMerge()` functions within node.js environments. When either function processes an object\nderived from untrusted input via `JSON.pares()`, a `__proto__` key is recursively\nassigned onto `Object.prototype`, polluting the prototype of all objects in the running\nprocess. Depending on the consuming application, this can lead to denial of service, bypass\nof security logic that relies on default object properties, and where a gadget\nexists downstream, potentially remote code execution.\n\n---\n\n## Affected component\n\n- **Package:** `@saulx/utils` (npm)\n- **Affected version",
-      "severity": "high",
-      "published": "2026-12-09T22:21:07+00:00",
-      "link": "https://github.com/advisories/GHSA-h939-v5pf-p5xq"
-    },
-    {
-      "cve": null,
-      "ghsa": "GHSA-r4h7-v3cc-86rw",
-      "title": "d9: Directus is vulnerable to sensitive data exposure as user data is not being redacted when logged",
-      "description": "> Port of upstream [GHSA-x3vm-88hf-gpxp](https://github.com/advisories/GHSA-x3vm-88hf-gpxp) (CVE-2025-53885). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #438, released in `@wbce-d9/api` 12.6.2.\n\n### Summary\n\nWhen using Directus Flows to handle CRUD events for users it is possible to log the incoming data to console using the \"Log to Console\" operation and a template string. \n\n### Impact\n\nMalicious admins can log sensitive data from other users when they are created or updated.\n\n### Workarounds\nAvoid logging sensitive data to the console outside the context of development.",
-      "severity": "medium",
-      "published": "2026-12-09T22:20:40+00:00",
-      "link": "https://github.com/advisories/GHSA-r4h7-v3cc-86rw"
-    },
-    {
-      "cve": "CVE-2026-145479",
-      "ghsa": "GHSA-9v9p-pxh4-qxj9",
-      "title": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects",
-      "description": "### Summary\nOn file create, the `id` field is only auto-generated when empty, so a client-supplied `id` flows directly into the storage key. Delete and replace operate on the key **prefix**, not the exact key. By choosing a short or prefixing `id`, a caller with create permission can create a record whose deletion also removes unrelated objects sharing that prefix.\n\n### Details\n- `api/src/services/payload.ts:69-72`: the `uuid` special only generates a value on\n  create when none is supplied, so a client-provided `id` is kept.\n- `api/src/services/files.ts:79`: the storage key is `primaryKey + extension`.\n- `api/src/services/files.ts:69-71` (replace) and `:338-339` (delete): both iterate\n  `disk.list(<id>)` and delete every match, i.e. a prefix match.\n- `packages/storage-driver-local/src/index.ts:102,108-110`: the local driver's prefix\n  comparison is case-insensitive and recursive.\n\n### P",
-      "severity": "medium",
-      "published": "2026-12-09T22:20:00+00:00",
-      "link": "https://github.com/advisories/GHSA-9v9p-pxh4-qxj9"
-    },
-    {
-      "cve": "CVE-2026-115583",
-      "ghsa": "GHSA-96f3-j94p-x9jv",
-      "title": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
-      "description": "### Summary\nThere is a cross-site scripting (XSS) vulnerability in imgproxy's SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme URIs in `href` attributes on `<a>` elements. This means a malicious SVG containing a clickable link with a `javascript:` payload will pass through sanitization completely intact, and any downstream application that treats the output as safe HTML could expose its users to XSS.\n\n### Details\nThe problem is that the href-stripping logic in `svg.go` (lines 113–122) was written specifically to handle `<use>` elements — a known SVG attack vector — but the same dangerous pattern is possible on `<a>` elements too. When the server receives an SVG containing `<a href=\"javascript:...\">`, the sanitizer walks the element tree, checks whether t",
-      "severity": "medium",
-      "published": "2026-12-09T22:08:01+00:00",
-      "link": "https://github.com/advisories/GHSA-96f3-j94p-x9jv"
-    },
-    {
-      "cve": "CVE-2026-115581",
-      "ghsa": "GHSA-55vq-g34m-xp8f",
-      "title": "imgproxy: custom BMP loader heap buffer overflow causes remote process crash",
-      "description": "The decoder accepts arbitrary BMP bit depths for uncompressed `BI_RGB` input, routes every value greater than or equal to 24 through its 24/32-bit row generator, allocates a row buffer sized for at most four bytes per pixel, and then reads a row sized from the attacker-controlled bit depth. The inconsistent allocation and read invariants allow source-image bytes to be written beyond the native heap allocation.\n\nThere is a memory-safety defect by compiling the exact v4.0.11 loader with AddressSanitizer. At width 512, a valid 32-bpp BMP uses a 2,052-byte row buffer, reads 2,048 bytes, and completes normally. A matched 40-bpp input retains the same 2,052-byte allocation but performs a 2,560-byte write. ASan reports a 508-byte heap-buffer-overflow at the first byte after the allocation.\n\nThe terminal availability impact was reproduced using the immutable official v4.0.11 container image and ",
-      "severity": "high",
-      "published": "2026-12-09T22:06:33+00:00",
-      "link": "https://github.com/advisories/GHSA-55vq-g34m-xp8f"
-    },
-    {
-      "cve": "CVE-2026-123350",
-      "ghsa": "GHSA-52wv-cgfg-4j6x",
-      "title": "Kestra permits execution of soft-deleted flows",
-      "description": "### Summary\n\nDeleting a flow in Kestra (`DELETE /api/v1/{tenant}/flows/{namespace}/{id}`) is a **soft delete**: it writes a new flow revision with `deleted = true`. After deletion the flow disappears from the UI, from flow listings/search, and from `GET .../flows/{namespace}/{id}` (which returns `404`).\n\nHowever, the execution-creation path resolves the flow through `FlowService.getFlowIfExecutableOrThrow` → `FlowRepositoryInterface.findByIdWithoutAcl`, and that repository method **hard-codes `allowDeleted = true`**. The \"latest revision\" it returns is therefore the deleted one, and `getFlowIfExecutableOrThrow` - which rejects *disabled* and *invalid* flows but has **no check for the deleted state** - returns it, and the flow is executed normally.\n\nConsequently, a flow an operator has deleted **remains fully executable** via the execution API: its tasks run, its logic executes, and it co",
-      "severity": "medium",
-      "published": "2026-12-09T22:02:40+00:00",
-      "link": "https://github.com/advisories/GHSA-52wv-cgfg-4j6x"
-    },
-    {
-      "cve": "CVE-2026-123349",
-      "ghsa": "GHSA-6wcq-4vx6-rx53",
-      "title": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
-      "description": "### Summary\n\nKestra's webhook-trigger execution endpoint, `GET|POST|PUT /api/v1/{tenant}/executions/webhook/{namespace}/{id}/{key}`, is intentionally **unauthenticated** (its path prefix is listed in `kestra.server.basic-auth.open-urls` so external systems can fire webhooks). However, before it validates the secret webhook `key`, it first looks up the flow and returns a **different error message depending on whether the flow exists**:\n\n- Flow does **not** exist → `HTTP 404 {\"message\":\"Not Found: Flow not found\"}`\n- Flow **exists** (wrong/absent webhook key) → `HTTP 404 {\"message\":\"Not Found: Webhook not found\"}`\n\nBecause this endpoint requires no credentials, an unauthenticated network attacker can use this observable response discrepancy as an **oracle to enumerate the complete flow and namespace inventory** of a Kestra instance - namespace names and flow IDs - without ever authenticati",
-      "severity": "medium",
-      "published": "2026-12-09T22:02:26+00:00",
-      "link": "https://github.com/advisories/GHSA-6wcq-4vx6-rx53"
-    },
-    {
-      "cve": "CVE-2026-122262",
-      "ghsa": "GHSA-wq8c-j948-fxjx",
-      "title": "Kestra: Verbose error messages leak the internal SQL query and database schema",
-      "description": "### Summary\n\nMultiple JDBC-backed list/search endpoints in Kestra's REST API accept a client-supplied `sort=<field>:<direction>` query parameter and pass `<field>` straight into a jOOQ `ORDER BY` clause **without validating it against a whitelist of sortable columns**. When the field is not a real database column, the underlying PostgreSQL query throws a jOOQ `DataAccessException`, and Kestra's global error handler appends the raw exception message (`e.getMessage()`) to the HTTP 500 body for every unhandled `Throwable`. An authenticated user therefore receives:\n\n- the **full internal SQL statement** (SELECT list, `FROM` table, `WHERE` predicate structure including the multi-tenancy `tenant_id` predicate, window functions, pagination), and\n- the **PostgreSQL error** revealing exact table and column names, plus a **column-existence oracle** (`ERROR: column \"x\" does not exist` → 500 vs. `HT",
-      "severity": "medium",
-      "published": "2026-12-09T22:01:40+00:00",
-      "link": "https://github.com/advisories/GHSA-wq8c-j948-fxjx"
     }
   ]
 }
