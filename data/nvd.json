@@ -1,12 +1,147 @@
 {
   "feed": "nvd",
-  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-09T23%3A00%3A00.000&pubEndDate=2026-12-12T12%3A31%3A26.000&resultsPerPage=200&startIndex=1244",
-  "fetched_at": "2026-12-12T12:31:26+00:00",
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-09T23%3A00%3A00.000&pubEndDate=2026-12-12T16%3A58%3A28.000&resultsPerPage=200&startIndex=1259",
+  "fetched_at": "2026-12-12T16:58:28+00:00",
   "window_days": 3,
   "window_start": "2026-12-10",
   "window_end": "2026-12-12",
   "count": 200,
   "items": [
+    {
+      "cve": "CVE-2026-9020",
+      "title": "CVE-2026-9020",
+      "description": "The Simple User Registration plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 6.8 This is due to a missing role validation on the wp_field array before it is passed to wp_insert_user() in WPR_Register::create_user(), allowing the attacker-supplied 'role' key to be accepted without restriction. This makes it possible for unauthenticated attackers to register accounts with arbitrary roles, including administrator, leading to full site compromise.",
+      "published": "2026-12-12T13:19:01.040",
+      "last_modified": "2026-12-12T13:19:01.210",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-9020"
+    },
+    {
+      "cve": "CVE-2026-76575",
+      "title": "CVE-2026-76575",
+      "description": "The Jetpack – WP Security, Backup, Speed, & Growth plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'fieldwrapperclasses' Shortcode Attribute in all versions up to, and including, 16.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wp_kses_post() sanitization applied on save is insufficient to neutralize payloads that use single quotes without angle brackets (e.g. class-breaking event-handler injections), allowing the malicious value to persist in storage and execute at render time.",
+      "published": "2026-12-12T13:19:00.820",
+      "last_modified": "2026-12-12T13:19:00.993",
+      "cvss": 6.4,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76575"
+    },
+    {
+      "cve": "CVE-2026-150420",
+      "title": "CVE-2026-150420",
+      "description": "A vulnerability has been found in Wavlink WL-WN570HA1B, WL-WN570HA2 and WL-WN575A3-B M_V260622/A3_V260724. This affects an unknown function of the file /cgi-bin/upload_settings.cgi of the component Upload Settings. The manipulation of the argument token leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-12T13:19:00.307",
+      "last_modified": "2026-12-12T13:19:00.550",
+      "cvss": 7.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150420"
+    },
+    {
+      "cve": "CVE-2026-150419",
+      "title": "CVE-2026-150419",
+      "description": "A flaw has been found in WireMock up to 3.13.2/4.0.0-beta.44. The impacted element is the function getBinaryFileNamed/getTextFileNamed of the file src/main/java/com/github/tomakehurst/wiremock/common/ClasspathFileSource.java. Executing a manipulation of the argument bodyFileName can lead to path traversal. The attack may be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-12T13:18:59.983",
+      "last_modified": "2026-12-12T13:19:00.260",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150419"
+    },
+    {
+      "cve": "CVE-2026-150418",
+      "title": "CVE-2026-150418",
+      "description": "A vulnerability was detected in WPManageNinja FluentSnippets Plugin up to 10.58 on WordPress. The affected element is the function isDisabled of the file app/Hooks/Handlers/CodeHandler.php of the component Safe Mode Secret Check. Performing a manipulation of the argument snippet_secret results in improper check for unusual conditions. The attack may be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-12T13:18:59.717",
+      "last_modified": "2026-12-12T13:18:59.947",
+      "cvss": 5.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150418"
+    },
+    {
+      "cve": "CVE-2026-150417",
+      "title": "CVE-2026-150417",
+      "description": "A security vulnerability has been detected in MinIO up to RELEASE.2025-10-15T17-29-55Z. Impacted is the function ServerUpdateHandler of the file cmd/admin-handlers.go of the component Admin API Serverupdate Endpoint. Such manipulation of the argument updateURL leads to insufficient verification of data authenticity. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-12T13:18:59.417",
+      "last_modified": "2026-12-12T13:18:59.680",
+      "cvss": 4.7,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150417"
+    },
+    {
+      "cve": "CVE-2026-150116",
+      "title": "CVE-2026-150116",
+      "description": "A flaw was found in Red Hat OpenShift, where a TemplateInstance with a username-only requester can omit the OpenShift OAuth scope identity. The controller can subsequently perform authorization checks without the caller's OAuth scope restriction, allowing actions outside the token's role scope but limited to the user's existing RBAC permissions.",
+      "published": "2026-12-12T13:18:59.180",
+      "last_modified": "2026-12-12T13:18:59.340",
+      "cvss": 3.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150116"
+    },
+    {
+      "cve": "CVE-2026-148820",
+      "title": "CVE-2026-148820",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Extend Themes Kubio AI Page Builder kubio allows Cross Site Request Forgery.This issue affects Kubio AI Page Builder: from n/a through 2.9.5.",
+      "published": "2026-12-12T13:18:59.000",
+      "last_modified": "2026-12-12T13:18:59.143",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148820"
+    },
+    {
+      "cve": "CVE-2026-148733",
+      "title": "CVE-2026-148733",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in WebAppick Discount Rules for WooCommerce – Disco | Dynamic Pricing, Conditions, Bulk, Bundle, BOGO disco allows Cross Site Request Forgery.This issue affects Discount Rules for WooCommerce – Disco | Dynamic Pricing, Conditions, Bulk, Bundle, BOGO: from n/a before 1.4.36.",
+      "published": "2026-12-12T13:18:58.810",
+      "last_modified": "2026-12-12T13:18:58.963",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148733"
+    },
+    {
+      "cve": "CVE-2026-148727",
+      "title": "CVE-2026-148727",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Compete Themes Tracks tracks allows Stored XSS.This issue affects Tracks: from n/a before 1.83.",
+      "published": "2026-12-12T13:18:58.637",
+      "last_modified": "2026-12-12T13:18:58.780",
+      "cvss": 6.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148727"
+    },
+    {
+      "cve": "CVE-2026-148723",
+      "title": "CVE-2026-148723",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in WP ManageNinja LLC Fluent Booking fluent-booking allows Cross Site Request Forgery.This issue affects Fluent Booking: from n/a before 2.7.0.",
+      "published": "2026-12-12T13:18:58.450",
+      "last_modified": "2026-12-12T13:18:58.600",
+      "cvss": 8.8,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148723"
+    },
+    {
+      "cve": "CVE-2026-148645",
+      "title": "CVE-2026-148645",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pluginkollektiv Snitch snitch allows Stored XSS.This issue affects Snitch: from n/a before 1.2.2.",
+      "published": "2026-12-12T13:18:58.263",
+      "last_modified": "2026-12-12T13:18:58.423",
+      "cvss": 7.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148645"
+    },
+    {
+      "cve": "CVE-2026-132253",
+      "title": "CVE-2026-132253",
+      "description": "The wpDataTables – WordPress Data Table, Dynamic Tables & Table Charts Plugin plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 6.6.1.2 via the excelBasedConstruct function. This is due to missing file extension and content-type validation on the attacker-supplied source URL, combined with an unconditional file_put_contents write before the reader validates the response body. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has used the plugin's built-in Permissions screen to delegate the edit_tables or create_tables capability to a lower-privileged role such as Subscriber.",
+      "published": "2026-12-12T13:18:58.007",
+      "last_modified": "2026-12-12T13:18:58.220",
+      "cvss": 7.5,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132253"
+    },
+    {
+      "cve": "CVE-2026-121654",
+      "title": "CVE-2026-121654",
+      "description": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmplz_download_to_site() fetches the attacker's server bytes server-side (no MIME check) and cmplz_create_webp() hands them to wp_get_image_editor()->save(image/webp). On an ImageMagick-6 stack with the SVG coder enabled, Imagick decodes the attacker SVG by magic bytes and its <image xlink:href=\"text:/path\"> renders the named local file's text into a web-served .webp, which the unauthenticated attacke",
+      "published": "2026-12-12T13:18:57.777",
+      "last_modified": "2026-12-12T13:18:57.967",
+      "cvss": 8.1,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121654"
+    },
+    {
+      "cve": "CVE-2025-11982",
+      "title": "CVE-2025-11982",
+      "description": "The Export All URLs plugin for WordPress is vulnerable to CSV Injection in all versions up to, and including, 5.1 via post content. This makes it possible for authenticated attackers, with Contributor-level access and above, to embed untrusted input into post content that will appear in exported CSV files, which can result in code execution when these files are downloaded and opened on a local system with a vulnerable configuration.",
+      "published": "2026-12-12T13:18:56.183",
+      "last_modified": "2026-12-12T13:18:57.667",
+      "cvss": 2.6,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-11982"
+    },
     {
       "cve": "CVE-2026-92614",
       "title": "CVE-2026-92614",
@@ -1671,145 +1806,10 @@
       "last_modified": "2026-12-11T20:18:37.043",
       "cvss": 5.3,
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150353"
-    },
-    {
-      "cve": "CVE-2026-150352",
-      "title": "CVE-2026-150352",
-      "description": "Incus before 7.7.0 contains a memory exhaustion vulnerability that allows restricted clients to crash incusd by sending unbounded JSON or symlink target bodies to upload endpoints. Attackers can send repeated or concurrent oversized requests to instance creation, custom volume creation, or file upload endpoints to exhaust host memory and kill the daemon.",
-      "published": "2026-12-11T20:18:36.640",
-      "last_modified": "2026-12-11T20:18:36.830",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150352"
-    },
-    {
-      "cve": "CVE-2026-150351",
-      "title": "CVE-2026-150351",
-      "description": "Incus before 7.7.0 contains an information disclosure vulnerability that exposes the live migration state connection secret in operation events and operation queries. Clients able to view a project's events or operations but not its instances can use the secret to connect to the migration websocket and obtain the instance's checkpointed runtime state.",
-      "published": "2026-12-11T20:18:36.387",
-      "last_modified": "2026-12-11T23:17:53.260",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150351"
-    },
-    {
-      "cve": "CVE-2026-150350",
-      "title": "CVE-2026-150350",
-      "description": "Incus before 7.7.0 contains an authorization bypass vulnerability that allows restricted clients to create custom volumes in the default project by importing instance backups declaring dependent disk volumes. Attackers in projects with features.storage.volumes disabled can bypass project restrictions, including block.create_options passed to the filesystem formatter running as root on block storage pools.",
-      "published": "2026-12-11T20:18:36.160",
-      "last_modified": "2026-12-11T20:18:36.347",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150350"
-    },
-    {
-      "cve": "CVE-2026-150349",
-      "title": "CVE-2026-150349",
-      "description": "Incus before 7.7.0 contains a server-side request forgery vulnerability that allows clients in restricted projects to make incusd connect to arbitrary URLs through push mode migration, backup upload targets and image exports. Attackers can supply target URLs and certificates to probe internal services via operation errors and send crafted HTTP PUT or POST requests to loopback or internal addresses.",
-      "published": "2026-12-11T20:18:35.900",
-      "last_modified": "2026-12-11T20:18:36.130",
-      "cvss": 5.3,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150349"
-    },
-    {
-      "cve": "CVE-2026-150348",
-      "title": "CVE-2026-150348",
-      "description": "Incus before 7.7.0 contains a memory exhaustion vulnerability in its built-in S3 server that allows bucket key holders to crash incusd by declaring oversized aws-chunked chunk sizes. Attackers can send requests with large chunk headers that trigger unbounded buffer allocation, terminating the daemon and interrupting the API for all projects.",
-      "published": "2026-12-11T20:18:35.687",
-      "last_modified": "2026-12-11T20:18:35.867",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150348"
-    },
-    {
-      "cve": "CVE-2026-150347",
-      "title": "CVE-2026-150347",
-      "description": "Incus before 7.7.0 contains a configuration injection vulnerability that allows restricted project users to add arbitrary QEMU configuration through an unvalidated virtual machine disk device guest path. Attackers can embed a quote and line break in the path to inject entries such as a root QEMU control monitor, bypassing restricted.virtual-machines.lowlevel.",
-      "published": "2026-12-11T20:18:35.467",
-      "last_modified": "2026-12-11T23:17:53.100",
-      "cvss": 7.4,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150347"
-    },
-    {
-      "cve": "CVE-2026-150346",
-      "title": "CVE-2026-150346",
-      "description": "Incus before 7.7.0 fails to enforce the block.create_options restriction on instance root volumes, allowing restricted project users to pass arguments to a root-run filesystem formatter. Attackers can set the option through root disk initial. values, crafted instance backups, or migration source volume configuration to read host files on block-backed pools.",
-      "published": "2026-12-11T20:18:35.283",
-      "last_modified": "2026-12-11T20:18:35.433",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150346"
-    },
-    {
-      "cve": "CVE-2026-150345",
-      "title": "CVE-2026-150345",
-      "description": "LXC Incus before 7.7.0 contains an unbounded memory allocation vulnerability that allows authenticated migration clients or peers to exhaust daemon memory by sending oversized migration messages. Attackers can send repeated or concurrent large messages over migration websockets lacking read limits to get the daemon killed, interrupting the API for every project.",
-      "published": "2026-12-11T20:18:35.087",
-      "last_modified": "2026-12-11T20:18:35.247",
-      "cvss": 7.1,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150345"
-    },
-    {
-      "cve": "CVE-2026-150344",
-      "title": "CVE-2026-150344",
-      "description": "Incus before 7.7.0 miscomputes device numbers for the container tpm resource manager node (pathrm), allowing containers to access another TPM's resource manager. Clients able to add tpm devices in restricted projects can attach enough devices to reach TPM index 244, gaining access to the host's or another instance's TPM index 0.",
-      "published": "2026-12-11T20:18:34.873",
-      "last_modified": "2026-12-11T20:18:35.050",
-      "cvss": 8.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150344"
-    },
-    {
-      "cve": "CVE-2026-150343",
-      "title": "CVE-2026-150343",
-      "description": "Incus before 7.7.0 fails to check bridged NIC ipv4.routes, ipv6.routes and external route keys against project restrictions, allowing restricted project users to add arbitrary host routes. Attackers can route prefixes such as DNS resolvers, management endpoints or other projects' networks to their instance to read, alter or drop traffic.",
-      "published": "2026-12-11T20:18:34.677",
-      "last_modified": "2026-12-11T23:17:52.940",
-      "cvss": 6.4,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150343"
-    },
-    {
-      "cve": "CVE-2026-150342",
-      "title": "CVE-2026-150342",
-      "description": "Incus before 7.7.0 contains multiple certificate trust handling flaws that allow restricted or revoked TLS clients to gain unrestricted access to the server. Attackers can renew certificates mid-request, edit their own project restrictions, or spoof cluster forwarding identity headers to obtain root-equivalent control of every project and instance.",
-      "published": "2026-12-11T20:18:34.470",
-      "last_modified": "2026-12-11T20:18:34.643",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150342"
-    },
-    {
-      "cve": "CVE-2026-150341",
-      "title": "CVE-2026-150341",
-      "description": "Incus before 7.7.0 contains an authentication bypass vulnerability that allows remote attackers to access the API by presenting any JWT signed by the configured OIDC issuer when oidc.audience is unset. Attackers can replay tokens issued to other applications, userless tokens, or ID tokens, or claim unverified email addresses, to gain full control of the Incus server or impersonate users.",
-      "published": "2026-12-11T20:18:34.257",
-      "last_modified": "2026-12-11T20:18:34.437",
-      "cvss": 9.2,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150341"
-    },
-    {
-      "cve": "CVE-2026-150340",
-      "title": "CVE-2026-150340",
-      "description": "Incus before 7.7.0 contains a path traversal and symlink-following vulnerability that allows project-scoped clients to read and write arbitrary host files as root through backups, image publishing, storage volumes and migration. Attackers can swap directories for symlinks during volume walks, abuse unvalidated image fingerprints or snapshot names, or race unpacks to fully compromise the host and its instances.",
-      "published": "2026-12-11T20:18:34.023",
-      "last_modified": "2026-12-11T20:18:34.223",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150340"
-    },
-    {
-      "cve": "CVE-2026-150339",
-      "title": "CVE-2026-150339",
-      "description": "Incus incusd before 7.7.0 lets users confined to restricted projects reach the host because disk, unix and TPM device paths may contain '..', root-run QEMU tools follow guessed disk formats and QCOW2 backing files, and raw.idmap can bypass ID restrictions. Attackers, including local incus-user users, can mount host directories, read host files or Ceph RBD images, and gain host root.",
-      "published": "2026-12-11T20:18:33.763",
-      "last_modified": "2026-12-11T23:17:52.790",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150339"
-    },
-    {
-      "cve": "CVE-2026-150338",
-      "title": "CVE-2026-150338",
-      "description": "Incus before 7.7.0 contains a configuration injection vulnerability that allows clients to bypass project restrictions by shipping a liblxc configuration file in an image or backup volume. Attackers can create a container from a crafted image, even in restricted projects, or race profile renames to store raw.lxc and run commands as root on the host.",
-      "published": "2026-12-11T20:18:33.543",
-      "last_modified": "2026-12-11T20:18:33.733",
-      "cvss": 9.9,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150338"
     }
   ],
-  "total_results": 1444,
+  "total_results": 1459,
   "truncated": true,
   "selection": "latest_published",
-  "start_index": 1244
+  "start_index": 1259
 }
